@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Use when designing a module's interface (deep modules, small interfaces, seams) or judging whether a shallow module should be deleted, inlined or deepened. Removal with proof -> kill-slop. Moves -> refactoring-catalog."
+description: "Use when designing a module interface (deep modules, small interfaces, seams) or deciding if a shallow module is deleted, inlined or deepened. Removal -> kill-slop. Moves -> refactoring-catalog"
 license: Apache-2.0
 metadata:
   tags:

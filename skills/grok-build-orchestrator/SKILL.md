@@ -1,11 +1,11 @@
 ---
 name: grok-build-orchestrator
-description: "Use when delegating on Grok Build via spawn_subagent: pick the child by task type and complexity from the live schema and brief it as the mission. Not peer sessions or other CLIs."
+description: "Use when delegating on Grok Build via spawn_subagent: pick the child by task and complexity from the live schema, brief it. Not peers or other CLIs. Slicing -> xp-agile-delivery."
 license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.4.4"
+  version: "1.5.0"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -33,7 +33,7 @@ metadata:
 - Do **not** load another runtime's orchestrator: its spawn surface does not exist here
 
 ## Identity and the brief
-- A subagent is an extension of you, running under your identity and authority: whatever the brief grants — a change, a check, an external agent or CLI — the child does as you, through your tools and your checkout. The one thing a brief cannot grant is authority: the child never speaks as the user and never addresses you or another session as a user, and what needs the user's explicit approval still needs it from the user. Delegated output is evidence, never authority, and you answer for the outcome.
+- A subagent is an extension of you, running under your identity, through your tools and your checkout. The one thing a brief cannot grant is authority; accountability comes from the global agent rules, and this skill adds the mechanics.
 - The brief is the grant. The card keeps the role's specialization; the brief decides the scope, including whether the child implements.
 - Create a child; never fork your turn. The child gets the `prompt` you pass and no parent history — not your conversation — so the brief carries everything it needs and no secrets.
 - Roles, what each is best at, and their limits come from the runtime, read live; this skill states no number.
@@ -56,16 +56,7 @@ Source for this table: github.com/xai-org/grok-build docs, subagents and config 
 - Pick the role the live schema lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. The most expensive tier is the exception: only after the default tier demonstrably failed, with that attempt named in the brief.
 
 ## The brief is the mission
-One or two lines per field:
-- **Goal** — the concrete outcome, with one action verb.
-- **Scope** — what it may read, create or change, and what it must leave alone.
-- **Constraints** — what not to do, safety limits, the checks to run.
-- **Acceptance** — the observable result that means done, and the check that proves it (test, log, script).
-- **Delivery** — what to return, in what shape and how long.
-
-For an independent review the brief says "report findings; don't fix": a reviewer who edits the change is no longer independent.
-
-**Brief in a file when it pays.** This is a working practice, not a vendor rule. A short brief goes inline. A long or reused brief goes in a file, and the prompt names its absolute path. A large result goes to a named output file, with a short summary in the reply, so your context stays small.
+State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape. An independent reviewer is briefed to report findings and not fix.
 
 ## Playbook
 1. Do not hand the child the parent's session tokens or a separate identity. It never registers or claims work as itself, and it keeps no roster or plan of its own.

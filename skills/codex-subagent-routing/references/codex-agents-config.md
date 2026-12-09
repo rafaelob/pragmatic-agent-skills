@@ -48,9 +48,11 @@ Official custom agents are standalone TOML files:
 - project: `.codex/agents/`
 
 Each file is one agent. Required fields on 2026-09-15: `name`,
-`description`, `developer_instructions`. Optional session keys (model,
-effort, sandbox, MCP, skills) may appear; omitted keys inherit from the
-parent. The `name` field is the identity, not the filename. A custom
+`description`, `developer_instructions`. Optional keys include model, `model_reasoning_effort` and skills; omitted keys
+inherit from the parent. Per the docs (read 2026-12-08), `sandbox_mode`,
+`approval_policy`, `model_provider` and `mcp_servers` in an agent file do NOT
+override the parent, so a card cannot narrow MCP or sandbox; which side wins on
+the installed build is UNVERIFIED until a real spawn shows it. The `name` field is the identity, not the filename. A custom
 file whose `name` matches one of the runtime's built-in agents wins over
 the built-in; the built-ins are whatever the live schema lists.
 

@@ -6,7 +6,7 @@ compatibility: Any coding agent on a git repository. Uses the worktree and clean
   repository declares (AGENTS.md or README); without any, plain git.
 metadata:
   author: coding-agent
-  version: "1.4.9"
+  version: "1.5.1"
   category: ci-cd
   subcategory: build-pipelines
   vendor: universal
@@ -16,7 +16,7 @@ metadata:
   output_format: markdown
   modality: text
   short-description: Census, ownership, merge order and disposal of worktrees on a shared tree
-  freshness: 2026-09
+  freshness: 2026-12
   tags:
   - git
   - worktree
@@ -29,7 +29,7 @@ metadata:
 
 Read the project's concurrency policy (its AGENTS.md or README) and run `git worktree list` before creating a tree. Use the harness's native isolation and the worktree tooling the repository declares; with none, plain `git worktree`. A second persistent writer may need a separate tree; do not generalize one project's rule to every harness or native child session.
 
-Confirm owner, branch, base and intended write scope. A directory without a current owner is not disposable. Preserve unknown ownership and pending staged/unstaged work. Do not edit trunk and a slice concurrently as if they were the same workspace.
+Confirm owner, branch, base and intended write scope. A directory without a current owner is not disposable. Preserve unknown ownership and pending staged/unstaged work. Do not edit trunk and a slice concurrently as if they were the same workspace. A native child session of yours writes in your tree; only a second concurrent writer takes a linked worktree, never a clone. Before you write a file that another writer also edits, re-read it right before the edit and keep your diff narrow.
 
 When the project's agent protocol declares its own verbs to open, close, census and reap trees, use them instead of raw git. A raw `git worktree remove` needs an absolute literal path.
 
@@ -37,9 +37,9 @@ When the project's agent protocol declares its own verbs to open, close, census 
 Run fast affected checks within the working slice, then commit through the project's declared commit path (plain `git commit` of explicit paths if none).
 Do not create a worktree, dependency environment and service stack per micro-task. Do not build a new lifecycle daemon or lock registry. If git or native tooling refuses, investigate the specific owner/state conflict rather than bypassing it.
 
-After integration or explicit abandonment, remove only resources whose ownership and preservation are established: commit what is yours, `git worktree remove <path>` without `--force`, then `git branch -d <branch>`. A tree that holds a junction or symlink (a linked `node_modules`, a shared venv) goes through the repository's reaping verb, which unlinks links first: a raw `git worktree remove` can descend through a junction and delete its target. At close, dispose of your own scratch and temporary runs through the repository's declared cleanup tooling; never another agent's, and never by age alone (age or absence of a visible process is not deletion authority). Stop after the requested lifecycle transition is complete and its readback is confirmed, not after a cleanup sweep across the machine.
+After integration or explicit abandonment, remove only resources whose ownership and preservation are established: commit what is yours, `git worktree remove <path>` without `--force`, then `git branch -d <branch>`. A tree that holds a junction or symlink (a linked `node_modules`, a shared venv), or any leftover of your own, a retired seat's or an ownerless one, goes through the repository's ONE cleanup route: it unlinks links first (a raw `git worktree remove` can descend through a junction and delete its target) and preserves before it removes (commits pinned, unproven bytes copied to custody), so it needs no extra order, flag or ceremony. At close, dispose of your own scratch and temporary runs through the repository's declared cleanup tooling; never another agent's, and never by age alone (age or absence of a visible process is not deletion authority). Stop after the requested lifecycle transition is complete and its readback is confirmed, not after a cleanup sweep across the machine. Report the exact state: path, branch, what was removed, and what was left in place because its ownership was not established.
 
-**Hard rule:** never touch a tree you do not own, discard uncommitted work or force a removal (operating rules §7): git refuses an unmerged branch or a dirty tree on purpose. Which destructive commands are refused is the guard's call and the project's agent protocol, not this skill's. A junction or symlink inside a tree is unlinked by the reaping verb, as above. With no supported tool for a leftover, first check that no path in it is a junction or symlink (`Get-ChildItem -Force -Recurse -Attributes ReparsePoint` on Windows, `find -type l` elsewhere), since a recursive delete through one removes its target; then delete it file by file naming each path. If a link is present, the inspection is incomplete or the repository's tool refuses, preserve the tree and report it; never bypass a guard that refuses.
+**Boundary:** never touch a tree you do not own, discard another writer's uncommitted work or force a removal git refused (operating rules §7): git refuses an unmerged branch or a dirty tree on purpose. Which destructive commands are refused is the guard's call and the project's agent protocol, not this skill's. A junction or symlink inside a tree is unlinked by the reaping verb, as above. With no supported tool for a leftover, first check that no path in it is a junction or symlink (`Get-ChildItem -Force -Recurse -Attributes ReparsePoint` on Windows, `find -type l` elsewhere), since a recursive delete through one removes its target; then delete it file by file naming each path. If a link is present or the inspection is incomplete, preserve the tree and report it. A refusal that names a real loss (bytes, ownership, a secret) is a finding to report. A refusal that names none is a defect of the tool: report it verbatim to the tool's owner, never ask for an order to get past it and never route around it.
 
 When the integration itself conflicts, use a merge-conflict skill if one is installed.
 
@@ -55,4 +55,4 @@ A linked worktree shares the object store and costs the checkout alone. A CLONE 
 Creating a tree also costs time: measure it in a large repository before you plan around it. Reuse your own clean tree before opening another. Run the creation in the background with a deadline above its measured duration and never kill it midway: a half-created tree is left locked. If it was interrupted, confirm the original process has stopped, then rerun the same command of the repository's tooling instead of repairing the tree by hand.
 
 ## When a second tree is justified at all
-Never open one for a task that merely feels big. Close it the ordinary way: commit, remove unforced, delete the merged branch. A repository's census or reaping tool is for the tree that will NOT come out clean, not the first thing to reach for.
+Never open one for a task that merely feels big. Close it the ordinary way: commit, remove unforced, delete the merged branch. The repository's cleanup route is for what that leaves behind: your own, retired or ownerless trees and loose residue.

@@ -1,10 +1,10 @@
 ---
 name: pragmatic-engineering
-description: "Use when a design trade-off needs a choice: simplest thing, reversibility, tracer bullet, estimate, \"is this over-engineered?\". Proven removal -> kill-slop. Interfaces -> codebase-design. Slices -> xp-agile-delivery."
+description: "Use when a trade-off needs a call: simplest thing, reversibility, tracer bullet, estimate, \"is this over-engineered?\". Removal -> kill-slop. Interfaces -> codebase-design. Slices -> xp-agile-delivery"
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: 1.1.0
+  version: 1.1.1
   category: domain-expertise
   subcategory: frameworks
   vendor: universal
@@ -13,7 +13,7 @@ metadata:
   audience: developer
   output_format: markdown
   modality: text
-  freshness: 2026-10
+  freshness: 2026-12
   short-description: Everyday engineering trade-offs, from Pragmatic Programmer ideas plus XP values
   tags:
   - pragmatic-programmer
@@ -35,10 +35,10 @@ How a coding agent makes everyday trade-offs: what to build, how much, how rever
 Stop exploring once a step settles the choice, but always price the undo (step 2) before acting, and run steps 4 and 5 on what you do.
 
 1. **Name the consumer and the outcome.** Who uses the result, and what observable thing proves it works? A present requirement or caller justifies work; a hypothetical one does not.
-2. **Price the undo.** Easy to reverse: decide fast, take the smaller step. Hard to reverse (public API, data format, schema, deletion, shared state): narrow the step and state the rollback first.
-3. **Spend the cheapest effort that removes the biggest uncertainty.** Need a real implementation to grow from: tracer bullet. Need an answer you will throw away: prototype. Nothing unknown: just do it.
+2. **Price the undo.** Easy to reverse: decide fast, take the smaller step. Hard to reverse (public API, data format, schema, deletion, shared state): narrow the step and state the rollback first. Decide reversible details yourself; ask only what the user alone can settle, and pause only the work that depends on the answer.
+3. **Spend the cheapest effort that removes the biggest uncertainty.** Need a real implementation to grow from: tracer bullet. Need an answer you will throw away: prototype. Nothing unknown: just do it. Hand independent exploration to a helper only when it removes a real uncertainty faster than doing it yourself; delegating is never required. For a step change, read [Ambitious missions](references/ambitious-missions.md) before picking what to improve.
 4. **Get feedback from the real path** (test, command, rendered result) before the next step.
-5. **Leave the touched area no worse**, and report what you left undone.
+5. **Leave the touched area no worse**, and report the outcome first: what changed, what you verified, and what you left undone or could not confirm (mark that **UNVERIFIED**).
 
 ## Principle to behaviour
 
@@ -82,6 +82,7 @@ An extra found in a diff is stripped with `kill-slop`, keeping the behaviour.
 
 - "We might need it later" with no named consumer.
 - A flag, layer or config key with one caller and one possible value.
+- A shim, alias, compatibility layer or versioned copy (`name_v2`, `-new`) with no consumer today: change in place, git keeps history.
 - A copied block whose knowledge now lives in two places.
 - A spike that grows tests, config and users without a decision to promote it.
 - A TODO, comment or skipped test standing in for a decision about debt on the path you are changing.

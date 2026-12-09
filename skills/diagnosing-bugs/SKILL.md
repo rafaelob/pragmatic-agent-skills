@@ -11,7 +11,7 @@ metadata:
   - regression
   - code-quality
   - user_level:intermediate
-  version: "1.5.5"
+  version: "1.5.6"
   author: coding-agent
   category: code-quality
   subcategory: analysis
@@ -53,7 +53,7 @@ When the defect is reproducible, strengthen the existing behavioral test that sh
 
 If reproduction is unavailable, continue useful permitted static investigation and report the limit. Static reasoning can demonstrate some defects, but it does not demonstrate runtime recovery. Do not manufacture a failing test unrelated to the symptom or claim a runtime fix from a plausible patch alone.
 
-After the correction, check the original scenario and directly related risk, then run applicable project gates. Search for siblings only when the same causal mechanism plausibly applies. Remove owned temporary instrumentation; retain the regression and a brief explanation in the current work item. Do not turn every bug into a whole-repository audit.
+After the correction, check the original scenario and directly related risk, then run applicable project gates. Search for siblings only when the same causal mechanism plausibly applies. Remove owned temporary instrumentation; retain the regression and a brief explanation in the current work item. Do not turn every bug into a whole-repository audit. Independent read-only evidence gathering (logs of several services, bisect candidates) may go to helpers when the runtime offers them; the hypothesis and the single-cause conclusion stay with you. Report the cause with the observation that discriminates it, the fix and its regression, and what was not reproduced; a cause held only by reasoning is marked UNVERIFIED.
 
 When the cause is already established and the fix needs its failing test first, use `tdd`; for a Windows-only path, quoting or encoding failure, use `windows-shell-interop`.
 

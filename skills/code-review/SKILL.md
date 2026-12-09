@@ -14,7 +14,7 @@ metadata:
   - architecture-review
   - commit-hygiene
   - user_level:advanced
-  version: "2.4.8"
+  version: "2.4.9"
   author: rafael
   category: code-quality
   subcategory: quality-validation
@@ -45,7 +45,7 @@ Ask what failure each new test detects, whether it exercises production behavior
 
 Request a targeted additional check only for a concrete uncovered risk. Evidence from a different environment cannot prove that environment's integration.
 
-Report the material findings and limits. A read-only review does not authorize edits, CI changes or remote scans. A review report is not a replacement for the project's release decision.
+Lead with the verdict and the material findings, then the limits: what you read and what you could not (an unreadable diff, tests not run, a branch that moved), each marked UNVERIFIED. A task or environment problem (a missing base, a diff that does not match its description, a tree you did not make dirty) is reported, not guessed around. For a change at a security boundary (authentication, authorization, input handling, secrets), ask whether it stops the case it must stop (an unauthorized caller, hostile input, a leaked value) on the real path; depth belongs to `security-review`. A large diff may be split by surface among readers when the runtime offers them; whoever reports answers for each finding and re-checks it against the code. A read-only review does not authorize edits, CI changes or remote scans. A review report is not a replacement for the project's release decision.
 
 See [an optional finding example](assets/finding-example.md) when a substantive defect needs a structured explanation. Read `references/CODE_REVIEW_CHECKLIST.md` for an optional Fowler smell baseline, consulted only when the change at hand suggests one.
 

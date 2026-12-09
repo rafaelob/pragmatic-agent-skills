@@ -1,6 +1,6 @@
 ---
 name: legacy-code-change
-description: "Use to change code that has no trusted tests, whether a fix, a feature or a refactor request: characterize, cut the smallest seam, red then green. Trusted tests, structure only -> refactoring-catalog. New code -> tdd."
+description: "Use to change code that has no trusted tests (fix, feature or refactor): characterize, cut the smallest seam, red then green. Trusted tests, structure only -> refactoring-catalog. New code -> tdd."
 license: Apache-2.0
 metadata:
   author: coding-agent

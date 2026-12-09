@@ -1,11 +1,11 @@
 ---
 name: kimi-cli-orchestrator
-description: "Use when delegating on Kimi Code CLI: pick the child from its native agent files by task type and complexity, brief it as the mission. Not another runtime's orchestrator, a peer session or another CLI."
+description: "Use when delegating on Kimi Code CLI: pick the child from its native agent files by task type and complexity, brief it as the mission. Not a peer or another CLI. Slicing -> xp-agile-delivery."
 license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.3.3"
+  version: "1.4.0"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -31,7 +31,7 @@ metadata:
 - Do **not** load another runtime's orchestrator: its spawn surface does not exist here
 
 ## Identity and the brief
-- A subagent is an extension of you, running under your identity and authority: whatever the brief grants — a change, a check, an external agent or CLI — the child does as you, through your tools and your checkout. The one thing a brief cannot grant is authority: the child never speaks as the user and never addresses you or another session as a user, and what needs the user's explicit approval still needs it from the user. Delegated output is evidence, never authority, and you answer for the outcome.
+- A subagent is an extension of you, running under your identity, through your tools and your checkout. The one thing a brief cannot grant is authority; accountability comes from the global agent rules, and this skill adds the mechanics.
 - The brief is the grant. The card keeps the child's specialization; the brief decides the scope, including whether the child implements.
 - Create a child; never fork your turn. The child sees only the task description you pass — not your conversation — and only its final result comes back, so the brief carries everything it needs and no secrets.
 - Roles, what each is best at, and their limits come from the runtime, read live; this skill states no number.
@@ -54,16 +54,7 @@ Source for this table: moonshotai.github.io/kimi-code (customization/agents and 
 - Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. The most expensive tier is the exception: only after the default tier demonstrably failed, with that attempt named in the brief. Use the generic agent only when no specialist fits.
 
 ## The brief is the mission
-One or two lines per field:
-- **Goal** — the concrete outcome, with one action verb.
-- **Scope** — what it may read, create or change, and what it must leave alone.
-- **Constraints** — what not to do, safety limits, the checks to run.
-- **Acceptance** — the observable result that means done, and the check that proves it (test, log, script).
-- **Delivery** — what to return, in what shape and how long; its last message is the result.
-
-For an independent review the brief says "report findings; don't fix": a reviewer who edits the change is no longer independent.
-
-**Brief in a file when it pays.** This is a working practice, not a vendor rule. A short brief goes inline. A long or reused brief goes in a file, and the prompt names its absolute path. A large result goes to a named output file, with a short summary in the reply, so your context stays small.
+State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape (its last message is the result). An independent reviewer is briefed to report findings and not fix.
 
 ## Playbook
 1. Spawn only through Kimi's own child surface. Confirm the installed command first. Keep working after dispatch; let the concurrency limit bound what you launch.

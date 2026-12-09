@@ -6,7 +6,7 @@ compatibility: Any AI coding agent (Claude Code, Codex CLI, Cursor, Windsurf, Ge
   diff or change description; collect mode also requires a runnable test toolchain.
 metadata:
   author: rafael
-  version: "1.7.5"
+  version: "1.7.6"
   category: process-automation
   subcategory: sop-workflows
   vendor: universal
@@ -42,7 +42,7 @@ Read the diff, acceptance, declared runner and applicable verification policy. I
 ## Select the smallest adequate proof
 First inspect existing affected tests. Add or extend a test only for a distinct uncovered failure, invariant or contract (writing the test → `tdd`; pruning existing ones → `test-audit`). Use unit/domain checks for local rules; component tests for local interaction; a real integration for the collaborator behavior at issue; browser journeys for browser-dependent or cross-boundary outcomes. These are choices, not a ladder whose every rung must run.
 
-A copy-only UI edit does not by itself require UI→API→database. Verify its render, overflow or accessible name as relevant. Config syntax does not prove effective precedence or runtime behavior; test those only where affected. A mocked provider can prove local recovery logic, not that provider's live API. An absent required real integration is NO_VERDICT, not a mocked substitute.
+A copy-only UI edit does not by itself require UI→API→database. Verify its render, overflow or accessible name as relevant. Config syntax does not prove effective precedence or runtime behavior; test those only where affected. A mocked provider can prove local recovery logic, not that provider's live API; the same holds for a database, queue, cache or auth claim, where a mock isolates a unit and proves none of them. A changed security boundary is exercised on the real path with the case it must stop (an unauthorized caller, hostile input, a leaked secret); a passing happy path says nothing about it. An absent required real integration is NO_VERDICT, not a mocked substitute.
 
 ## Execute precisely
 Use the project's existing runner, lock and environment. Preserve exit status and runner summaries. A deliberately empty lint result may be valid; an empty test suite proves no behavior.

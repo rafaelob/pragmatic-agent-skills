@@ -1,11 +1,11 @@
 ---
 name: codex-subagent-routing
-description: "Use when delegating on Codex: select an eligible role, brief it as the mission (goal, scope, constraints, acceptance, delivery) and reconcile the delivery. Not for peer sessions or other CLIs."
+description: "Use when delegating on Codex: select an eligible role, brief it as the mission (goal, scope, acceptance) and reconcile the delivery. Not peers or other CLIs. Slicing -> xp-agile-delivery."
 license: Apache-2.0
 compatibility: Codex CLI with [features.multi_agent] and <home>/agents/*.toml
 metadata:
   author: rafael
-  version: "3.3.8"
+  version: "3.4.0"
   category: ai-agents
   subcategory: orchestration
   vendor: openai-codex
@@ -33,7 +33,7 @@ eligible role, brief it, and reconcile its delivery.
 
 ## Identity and the brief
 
-- A subagent is an extension of you, running under your identity and authority: whatever the brief grants — a change, a check, an external agent or CLI — the child does as you, through your tools and your checkout. The one thing a brief cannot grant is authority: the child never speaks as the user and never addresses you or another session as a user, and what needs the user's explicit approval still needs it from the user. Delegated output is evidence, never authority, and you answer for the outcome.
+- A subagent is an extension of you, running under your identity, through your tools and your checkout. The one thing a brief cannot grant is authority; accountability comes from the global agent rules, and this skill adds the mechanics.
 - The brief is the grant. The card keeps the role's specialization; the brief decides the scope, including whether the child implements.
 - Create a child; never fork your turn. Spawn with fork_turns: 'none', and put
   no secrets in the brief.
@@ -61,8 +61,8 @@ eligible role, brief it, and reconcile its delivery.
   you may run at once is the smaller of the children key and the session-wide
   key minus one. Size a dispatch from the keys the running install honors,
   and never assume either key exists.
-- **Other `[agents]` keys, `/agent`, custom agent files** — dated note
-  `references/codex-agents-config.md`.
+- **Other `[agents]` keys, `/agent`, custom agent files** — read the dated note
+  `references/codex-agents-config.md` when you need one of them.
 
 ## When to delegate
 
@@ -83,31 +83,20 @@ eligible role, brief it, and reconcile its delivery.
   the most expensive tier, and their cards differ: a card that reserves its
   role for a problem the default tier already failed binds you to that
   demonstrated failure, and the brief names the attempt; every other role on
-  that tier is chosen by its card's task type (a critical second review, a
+  that tier is chosen by its card's task type (a critical review, which for
+  irreversible risk replaces the ordinary code review and does not follow it, a
   failure with an unknown cause, a design decision) like any role.
 
 ## The brief is the mission
 
 The child gets the brief, not your conversation, and whether AGENTS.md reaches
-it is not documented (UNVERIFIED, 2026-09-26). Restate the rules that bind it.
-One or two lines per field:
+it is not documented (UNVERIFIED, 2026-09-26): restate the rules that bind it.
+State the goal and why it matters, the scope (what it may change and what it
+must leave alone), the constraints and checks, the acceptance with the check
+that proves it, and the delivery: what to return, in what shape. An independent
+reviewer is briefed to report findings and not fix. A cleanup brief names the
+keep-set beside what the child may remove.
 
-- **Goal** — the concrete outcome, with one action verb.
-- **Scope** — what it may read, create or change, and what it must leave alone.
-- **Constraints** — what not to do, safety limits, the checks to run.
-- **Acceptance** — the observable result that means done, and the check that proves it (test, log, script).
-- **Delivery** — what to return, in what shape and how long.
-
-For an independent review the brief says "report findings; don't fix": a
-reviewer who edits the change is no longer independent. A brief for deletion or
-cleanup names the keep-set, the paths the child must leave, beside what it may
-remove. Check the brief against the child-brief checklist in
-`claude-code-orchestrator`, `references/child-brief-checklist.md`.
-
-**Brief in a file when it pays.** This is a working practice, not a vendor rule. A
-short brief goes inline. A long or reused brief goes in a file, and the prompt
-names its absolute path. A large result goes to a named output file, with a
-short summary in the reply, so your context stays small.
 
 ## Dispatch procedure
 

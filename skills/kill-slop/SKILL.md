@@ -1,11 +1,11 @@
 ---
 name: kill-slop
-description: "Use to remove unneeded code, dependencies, abstractions or dead code, with proof; keep behavior. Not repo junk files. Module shape -> codebase-design. Trade-off -> pragmatic-engineering. PR review -> code-review."
+description: "Use to remove unneeded code, dependencies, abstractions or dead code, with proof; keep behavior. Not junk files. Module shape -> codebase-design. Trade-off -> pragmatic-engineering. PRs -> code-review"
 license: Apache-2.0
 compatibility: Python 3.13+ and git. Windows-safe checker is scripts/check_diff.py.
 metadata:
   author: coding-agent
-  version: "1.6.3"
+  version: "1.6.4"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -38,11 +38,11 @@ metadata:
 
 # Kill slop
 
-Force a minimal, merge-ready diff. Prefer the smallest change that fully solves the stated task. Junk files in the repo (logs, scratch, stale artifacts) are out of scope: that is the owner's command `/exhaustive-repo-cleanup-audit`, which you cannot load, so ask the owner to run it.
+Force a minimal, merge-ready diff. Prefer the smallest change that fully solves the stated task. Junk files in the repo (logs, scratch, stale artifacts) are out of scope: that is the owner's explicit-call skill `exhaustive-repo-cleanup-audit`, which you cannot load, so ask the owner to run it.
 
 ## Dead-code finders
 
-Run the finders on the diff's files; go repo-wide only on an explicit "remove dead code" request. Delete only code proven dead: no hit from `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations, and the tests stay green after the deletion. A finder nominates; it never authorizes "delete everything flagged."
+Run the finders on the diff's files; go repo-wide only on an explicit "remove dead code" request. Delete only code proven dead: no hit from `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations, and the tests stay green after the deletion. A finder nominates; it never authorizes "delete everything flagged." When a finder or the tests cannot run, the candidate stays and the gap is reported as UNVERIFIED: unknown is never treated as dead.
 
 - Python: `ruff check --select F401,F811,F841,ERA001`, then `vulture <src> --min-confidence 80`; whitelist proven false positives in a file, never inline.
 - TypeScript/JavaScript: `knip` (unused files, exports, dependencies); `tsc --noEmit` with `noUnusedLocals`/`noUnusedParameters` when the project enables them. Use the ecosystem's own equivalent elsewhere.

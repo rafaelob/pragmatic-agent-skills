@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Use when about to write code and its tests for a feature or bugfix and no failing test exists yet: routine test authoring, red-green-refactor. Pruning existing tests -> test-audit. Layers -> layered-testing-executor."
+description: "Use when about to write code and its tests for a feature or bugfix and no failing test exists yet: red-green-refactor. Pruning tests -> test-audit. Layers -> layered-testing-executor"
 license: Apache-2.0
 metadata:
   tags:
@@ -11,7 +11,7 @@ metadata:
   - mocking
   - tracer-bullet
   - pytest
-  version: "1.6.1"
+  version: "1.7.0"
   author: coding-agent
   category: code-quality
   subcategory: quality-validation
@@ -21,7 +21,7 @@ metadata:
   audience: developer
   output_format: markdown
   modality: text
-  freshness: 2026-06
+  freshness: 2026-12
   upstream: https://github.com/mattpocock/skills
   upstream_mode: adapted
   upstream_baseline_commit: 3f599139104dfceabc7754eeb91319802f85e042
@@ -51,7 +51,7 @@ Add or extend a focused case for the next meaningful distinction that survives t
 
 Observe RED for the intended behavior. A missing runtime, unrelated import error or no tests collected is a setup problem, not useful RED. For a known bug, demonstrate the regression with the smallest representative input where feasible: the test must fail on the pre-fix code, for the reason the bug exists, and pass after the fix. One that never failed proves the mock, not the fix. When the pre-fix failure cannot be reproduced (the old environment is gone, or the failure is nondeterministic), say so as a weaker-evidence limit instead of claiming a red that was never observed. One regression at the owner boundary covers the bug; do not replay it at every layer it crosses.
 
-Implement the simplest change that satisfies the case and existing contracts. Test doubles are useful at the boundary outside the assertion's scope; do not mock away the persistence, authorization or transport behavior you claim to test. See [when to mock](references/mocking.md) when the boundary is unclear. Do not unit-test framework primitives or private helpers.
+Implement the simplest change that satisfies the case and existing contracts. Test doubles are useful at the boundary outside the assertion's scope; do not mock away the persistence, authorization or transport behavior you claim to test. A mock isolates a unit and nothing more: a database, queue, cache, auth or provider claim needs the real integration, and a changed security boundary gets the case it must stop (unauthorized access, hostile input) through the real path. See [when to mock](references/mocking.md) when the boundary is unclear. Do not unit-test framework primitives or private helpers.
 
 Refactor while green when a local change improves clarity or reduces current coupling. See [refactor candidates](references/refactoring.md) for concrete signals once tests are green. Keep structural moves distinguishable from changed behavior; no mandatory new architecture or reviewer for each rename.
 
@@ -61,5 +61,7 @@ Add a case only for a distinct rule, boundary, failure or historical escape; a p
 A spike may use test-during exploration, with the production contract verified before merge; it is not permission to postpone all testing. Stop when accepted behavior and material risks are covered, not when every imagined input has an example.
 
 See [useful test examples](references/useful-test-examples.md) when deciding between a behavioral assertion and an implementation mirror.
+
+Run the delta: the new or touched test file or `-k` expression plus the regression it affects, not the whole suite unless the user asks, and the formatter and linter on the touched files. Report the command and rc of the RED and the GREEN you observed. A check that could not run, or collected nothing, is **UNVERIFIED**.
 
 For choosing which layers a finished change must run, use `layered-testing-executor`; when the failure's cause is still unknown, use `diagnosing-bugs`; when the code to change has no trusted tests, use `legacy-code-change`.

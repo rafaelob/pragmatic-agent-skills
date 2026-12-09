@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Claude Code CLI with subagents
 metadata:
   author: rafael
-  version: "2.10.10"
+  version: "2.10.12"
   category: ai-agents
   subcategory: orchestration
   vendor: claude-code
@@ -57,13 +57,11 @@ routing mechanics; authority and accountability are in the operating rules (§7)
 
 ## When to delegate
 
-- Look for parallelism at every plan and phase change: split independent
-  investigations, implementations, tests and reviews into children with
-  disjoint ownership when each gains speed, coverage or quality worth its brief
-  and review, up to the concurrency limit only for work that is actually
-  independent — never by routine, never as a quota. Good candidates: a verbose
-  search, a self-contained change, a check whose output would flood your
-  context. N children cost roughly N× the tokens.
+- Work your own tier already covers stays inline unless a child buys something
+  concrete: an isolated context for noisy output (a verbose search, a check
+  whose output would flood your context), parallel work with disjoint ownership
+  up to the concurrency limit, or the independence a required review needs.
+  Never by routine, never as a quota. N children cost roughly N× the tokens.
 - Keep inline: quick edits, sequential steps that share context (plan →
   implement → test), and work that needs back-and-forth with the user.
 - Route by task type and complexity at the best cost-benefit, reading the card;
@@ -81,8 +79,9 @@ routing mechanics; authority and accountability are in the operating rules (§7)
   implementation goes to the stronger tier first. The stronger tier is also
   the default for planning (cutting slices), architecture and interface/UX
   decisions, implementation whose design the brief leaves open, integrating
-  two or more separate deliverables, a code review or an adversarial second
-  review, debugging with no known cause yet, schema/migration work, and
+  two or more separate deliverables, a code review (for a change with
+  irreversible risk, one critical review replaces the ordinary code review and
+  does not follow it), debugging with no known cause yet, schema/migration work, and
   security review; it implements other settled work only after a cheaper
   worker failed it.
   The dearest tier only takes a problem you demonstrably failed to solve, that
@@ -100,7 +99,8 @@ conversation does not (code.claude.com/docs/en/sub-agents, 2026-09-26). The
 brief therefore carries the whole mission, one or two lines per field:
 
 - **Goal** — the concrete outcome, with one action verb: implement, fix,
-  measure, locate. "Look at" and "suggest" return advice, not an artifact.
+  measure, locate. "Look at" and "suggest" return advice, not an artifact. Say
+  why it matters: the reason lets the child make the calls the brief did not foresee.
 - **Scope** — what it may read, create or change, and what it must leave alone.
 - **Constraints** — what not to do, safety limits, the checks to run.
 - **Acceptance** — the observable result that means done, and the check that proves it (test, log, script).
@@ -125,8 +125,7 @@ stashes, restores or removes through git: you integrate. A child that ran
 `git rm` left a staged deletion that blocked its parent's merge (measured
 2026-10-04).
 
-**Brief in a file when it pays.** This is a working practice, not a vendor rule. A
-short brief goes inline. A long or reused brief goes in a file, and the prompt
+**Brief in a file when it pays.** A short brief goes inline. A long or reused brief goes in a file, and the prompt
 names its absolute path. A large result goes to a named output file, with a
 short summary in the reply, so your context stays small.
 
@@ -147,7 +146,7 @@ short summary in the reply, so your context stays small.
 - Trust the report only within the child's brief. Review the final artifact
   against acceptance, interfaces and risk, and tie each claimed check to the
   exact revision or configuration it proves.
-- Verify a subagent's effective model from the runtime's request log, never from the model's self-report.
+- When auditing routing or a suspected tier mismatch, verify a subagent's effective model from the runtime's request log, never from the model's self-report.
 - Reconcile two or more overlapping deliveries through one integrating review,
   briefed to report findings and not fix, before any of them is integrated.
   That does not replace independent review of a risky change.

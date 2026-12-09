@@ -1,10 +1,10 @@
 ---
 name: test-audit
-description: "Use when a test's value is in doubt or to audit and prune low-value, implementation-coupled or duplicate tests already in the suite. Writing a new test -> tdd. Layer choice -> layered-testing-executor."
+description: "Use when a test's value is in doubt or to audit and prune low-value, implementation-coupled or duplicate tests already in the suite. New test -> tdd. Layer choice -> layered-testing-executor."
 license: Apache-2.0
 metadata:
   author: rafael
-  version: "1.2.1"
+  version: "1.3.0"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -13,7 +13,7 @@ metadata:
   audience: developer
   output_format: markdown
   modality: text
-  freshness: 2026-09
+  freshness: 2026-12
   short-description: Audit and prune low-value tests with evidence
   tags:
   - testing
@@ -46,6 +46,7 @@ An audit hunts existing tests that match one; `tdd`'s gate refuses a new test th
 - fixtures that supply the ordering, receipt or callback the owner should produce, or persistence asserted against a store the path never writes;
 - capability tests that restate declared flags without exercising the delivery the flag promises;
 - negative controls that pass for an unrelated reason, such as a denial from a different guard or a rejection the path never reaches;
+- gates that report PASS having examined nothing (empty input, zero tests collected, zero items scanned) or that turn a skip or a timeout into green;
 - names or setups that promise more than the input exercises.
 
 ## Value bar
@@ -74,7 +75,7 @@ Static or slow is not a deletion reason. A test that resembles the implementatio
 
 ## Discovery
 
-Read-only, with evidence reported before any edit. A few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns. On a broad scope, split by area (core, adapters, UI and scripts, a cross-cutting pattern sweep) only when independent readers are available.
+Read-only, with evidence reported before any edit. A few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns. On a broad scope, decide whether independent readers cut elapsed time enough to split by area (core, adapters, UI and scripts, a cross-cutting pattern sweep); delegating is never required, and each reader returns the evidence fields below, not a verdict.
 
 Fill every field before deleting a candidate; a missing field means it is not ready:
 
@@ -101,11 +102,11 @@ Do not edit while a test run is in flight in the same checkout. Validate:
 3. Run the repo's formatter on the touched files, then `git diff --check`.
 4. Read `git diff --numstat` and report production LOC separately from test and test-support LOC.
 
-Hand off:
+Hand off, outcome first (what was removed, net production LOC) and then the evidence:
 
 - root cause and the junk categories removed;
 - production simplifications unlocked;
 - retained false positives, and why they stay valuable;
-- checks actually run, with exit status, and any gap named;
+- checks actually run, with exit status, and any gap named (a check that could not run, or examined nothing, is **UNVERIFIED**);
 - production LOC versus test LOC;
 - named follow-ups.

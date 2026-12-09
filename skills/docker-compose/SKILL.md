@@ -4,7 +4,7 @@ description: "Use when a change must run against the repo's own Compose project 
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "2.4.7"
+  version: "2.4.8"
   category: infrastructure
   subcategory: cloud-ops
   vendor: universal
@@ -36,6 +36,8 @@ metadata:
 3. **One-offs:** use `docker compose -p <project> run --rm <service> <cmd>` in the SAME project, so nothing is left behind. For a long test step, give the command its own deadline (for example `timeout <s> pytest …`) shorter than any outer lock wall, so the container dies with it.
 4. **A tool the stack lacks** becomes a service in the repo's compose (with a profile such as `profiles: [tools]` when it should not start by default), never an ad-hoc `docker run`.
 5. **Cleanup:** stop and remove only what you created (`run --rm` does it for one-offs). Never `docker compose down -v` or `docker system prune` on a shared stack. Check `docker system df` before adding images or volumes.
+
+If the repo's own stack cannot come up (daemon unreachable, a port or volume held by another owner), report the blocker with the command and its output: a second project, a loose `docker run`, `--force-recreate` or a prune is the workaround this skill rules out. Publish host ports on loopback (`127.0.0.1:<host>:<container>`) unless another machine must reach the stack, which is the owner's decision.
 
 Read the canonical Compose files, wrappers, project identity, profiles, env-file order and runner. Files may live outside the root; absence of a root file does not prove no Compose workflow exists.
 

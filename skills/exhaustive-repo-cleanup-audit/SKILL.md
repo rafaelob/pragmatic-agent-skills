@@ -13,7 +13,7 @@ metadata:
   - junk-files
   - filesystem-inventory
   - user_level:intermediate
-  version: "1.5.2"
+  version: "1.5.3"
   author: coding-agent
   category: code-quality
   subcategory: quality-validation
@@ -80,6 +80,9 @@ Nominate only, with `kill-slop`'s finders and false-positive checks; deleting co
 ```markdown
 # Cleanup Audit
 
+## Outcome
+- One line: removed (or would remove) N, candidates needing proof N, coverage complete or not, what could not be verified.
+
 ## Coverage
 - Workspace, branch, date, command/tool path; git-visible and filesystem inventories.
 - Regular files read, bytes read, read/enumeration errors; explicit exclusions and why.
@@ -113,4 +116,4 @@ Read the repository's AGENTS.md or README for paths it declares as live state, c
 
 ## Validation
 
-Before finishing: `git show --stat <removal commit>` lists exactly the tracked removals reported, the build or check that could reference each file ran green on it, and each untracked deletion is reported with its class. A question changed nothing. Check the report has both the coverage and judgment layers, and that no secret material was printed.
+Before finishing: `git show --stat <removal commit>` lists exactly the tracked removals reported, the build or check that could reference each file ran green on it, and each untracked deletion is reported with its class. A question changed nothing. Check the report has both the coverage and judgment layers, and that no secret material was printed. An enumeration that returned zero files or failed on part of the tree is reported as not covered, never as a clean audit.
