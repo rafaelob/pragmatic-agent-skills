@@ -1,11 +1,11 @@
 ---
 name: gemini-cli-orchestrator
-description: "Use when delegating on Antigravity (Gemini family): pick the child from the dispatch schema by task and complexity, brief it, verify its work. Not the Gemini CLI. Slicing -> xp-agile-delivery."
+description: "Use when delegating on Antigravity (Gemini family): pick the child from the dispatch schema by task and complexity, brief it, verify its work. Not the Gemini CLI. Slicing -> pragmatic-engineering."
 license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.4.0"
+  version: "1.6.0"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -57,10 +57,11 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and children editing the same code at once conflict. Keep simple, sequential or interactive work yourself.
-- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. A child that failed is re-briefed or replaced by another listed specialist: never escalated by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder (each description names its rung), start at the first rung that fits and move one rung up only after a failure the brief names; never skip a rung. Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
 
 ## Model routing
-- **Cards name a tier word, never a model id.** A card's `model` takes `inherit` (the session's model) or `flash`; an id or an unknown word makes the card vanish ("unknown agent"), and no setting remaps a tier. Support roles are `flash` and every other card is `inherit`.
+- **Cards name a tier word, never a model id.** A card's `model` takes `inherit` (the session's model) or `flash`; an id or an unknown word makes the card vanish ("unknown agent"), and no setting remaps a tier. Read each card's own `model`: the cards that locate code or carry mechanical volume are `flash`, every other card is `inherit`.
 - **The session picks the model and the effort** (`--model`, `--effort`), and children spawned from it run on it. Cheap volume work is a separate agy session on the routine tier, not a `flash` child: hand it the brief like any delegated mission and treat its result as evidence.
 - Which model id each tier resolves to, and which session model the owner chose for which kind of work, are perishable: read them in the machine provider-facts note and re-measure after an agy upgrade.
 
@@ -76,7 +77,7 @@ State the goal and why it matters, the scope (what it may change and what it mus
 
 ## Do not
 - Route Antigravity children through another runtime's spawn surface
-- Write a model id in a card, or escalate a child to `pro`; the support roles are `model: flash` and every other card is `model: inherit`
+- Write a model id in a card, or escalate a child to `pro`; each card's `model` is `flash` or `inherit`, as the card states
 - Pass `Workspace: branch` or `share`
 - Infer this spawn surface on the separate Gemini CLI
 

@@ -4,7 +4,7 @@ description: "Use when a test's value is in doubt or to audit and prune low-valu
 license: Apache-2.0
 metadata:
   author: rafael
-  version: "1.3.0"
+  version: "1.4.0"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -53,7 +53,7 @@ An audit hunts existing tests that match one; `tdd`'s gate refuses a new test th
 
 A test pays for its upkeep by protecting behavior, a credible regression or an independent contract. In an audit, a test that must change for a behavior-preserving reorganization is suspect, not automatically deletable; `tdd`'s gate still refuses new ones like it.
 
-Before judging a candidate, read the repo's instruction files, then the whole test and its production owner: entry point, callers, callees, sibling implementations, overlapping tests and the history of why it exists. When the test claims behavior of a dependency, read the dependency's source or types.
+Before judging a candidate, read the repo's instruction files, then the whole test and its production owner: entry point, callers, callees, sibling implementations, and overlapping tests; read its history only when the deletion is still ambiguous. When the test claims behavior of a dependency, read the dependency's source or types.
 
 ## Retention bar
 
@@ -75,17 +75,15 @@ Static or slow is not a deletion reason. A test that resembles the implementatio
 
 ## Discovery
 
-Read-only, with evidence reported before any edit. A few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns. On a broad scope, decide whether independent readers cut elapsed time enough to split by area (core, adapters, UI and scripts, a cross-cutting pattern sweep); delegating is never required, and each reader returns the evidence fields below, not a verdict.
+Read-only, with evidence reported before any edit. A few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns. On a broad scope, decide whether independent readers cut elapsed time enough to split by area (core, adapters, UI and scripts, a cross-cutting pattern sweep); delegating is never required, and each reader returns the three items below, not a verdict.
 
-Fill every field before deleting a candidate; a missing field means it is not ready:
+Before deleting a candidate, state three things; a missing one means it is not ready:
 
-- exact test name and location;
-- the failure it can actually detect;
-- non-test callers of the production or support seam it covers;
-- the stronger surviving owner-boundary proof, or why none is needed;
-- history: why the test or seam exists;
-- the production or test-support deletion it unlocks;
-- risk, and the focused command that validates it.
+- the coverage lost: the test's name and location, and the failure it can actually detect;
+- the proof that survives: the stronger owner-boundary test, or why none is needed;
+- the focused command that validates the deletion.
+
+Add the seam's non-test callers, its history and the production code the deletion unlocks only when the deletion is ambiguous or unlocks one.
 
 ## Edit shape
 

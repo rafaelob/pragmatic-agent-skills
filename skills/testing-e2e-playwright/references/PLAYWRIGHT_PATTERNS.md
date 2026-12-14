@@ -47,7 +47,7 @@ e2e/
 ```
 
 ### POM rules
-- One class per page/major component.
+- A page object only where several tests share the same page or component; otherwise inline locators.
 - Encapsulate selectors and user actions.
 - Methods return void or the next page object (for navigation).
 - Do NOT put assertions in POMs -- keep them in test files.
@@ -101,50 +101,38 @@ const token = await getTestToken({ role: 'admin' });
 await page.context().addCookies([{ name: 'session', value: token, url: baseURL }]);
 ```
 
-## CI Setup Patterns
+## Changed-flow example: failed save, kept input, retry, persisted readback
 
-### GitHub Actions (complete example)
-```yaml
-name: E2E Tests
-on: [push]
-jobs:
-  e2e:
-    runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v<CURRENT_VERSION>-noble  # pin to your project's Playwright version
-    steps:
-      - uses: actions/checkout@<full-sha>  # current major v7 (v7.0.1, GitHub releases 2026-10-12); pin to full SHA
-      - uses: actions/setup-node@<full-sha>  # current major v7 (v7.1.0, GitHub releases 2026-10-12); pin to full SHA
-        with:
-          node-version-file: '.node-version'  # commit a line verified as Active/Maintenance LTS
-      - run: npm ci
-      - run: npx playwright test
-        env:
-          CI: true
-          BASE_URL: http://app:3000
-      - uses: actions/upload-artifact@<full-sha>  # current major v7; pin to full SHA
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 14
+```typescript
+test('a rejected save keeps the input and a retry persists it', async ({ page }) => {
+  await page.goto('/settings/profile');
+  await page.getByLabel('Display name').fill('Ada Lovelace');
+
+  // fail the first save at the network boundary; later requests go through
+  let failed = false;
+  await page.route('**/api/profile', (route) => {
+    if (route.request().method() === 'PUT' && !failed) {
+      failed = true;
+      return route.fulfill({ status: 500, json: { error: 'unavailable' } });
+    }
+    return route.continue();
+  });
+
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('alert')).toContainText(/could not save/i);
+  await expect(page.getByLabel('Display name')).toHaveValue('Ada Lovelace'); // input preserved
+
+  await page.getByRole('button', { name: 'Save' }).click(); // retry
+  await expect(page.getByRole('status')).toContainText(/saved/i);
+
+  await page.reload(); // readback from the backend, not the page state
+  await expect(page.getByLabel('Display name')).toHaveValue('Ada Lovelace');
+});
 ```
 
-### Sharding for large suites
-```yaml
-strategy:
-  fail-fast: false
-  matrix:
-    shard: [1/4, 2/4, 3/4, 4/4]
-steps:
-  - run: npx playwright test --shard=${{ matrix.shard }}
-```
+The mocked 500 proves the UI's handling of a failure; the readback after reload proves the real backend stored the value. Run the same flow once without the route to prove the success path.
 
-### Merge sharded reports
-```yaml
-- name: Merge reports
-  run: npx playwright merge-reports --reporter=html ./all-blob-reports
-```
+Sharding a large suite is a runner flag: `npx playwright test --shard=1/4`; merge the blob reports with `npx playwright merge-reports`. A project that runs its tests in a hosted pipeline keeps its own configuration.
 
 ## Accessibility with axe-core
 
@@ -181,6 +169,11 @@ async function checkAccessibility(page: Page) {
 ```
 
 `.exclude('<selector>')` is an exception, not a default: it stops every rule from running on that element and its descendants (Playwright accessibility-testing page, checked 2026-11-03). Use it only for a third-party widget you cannot change, comment the owner and reason, and verify the widget's keyboard and label behavior separately.
+
+## Server lifecycle
+
+- Bind the app under test to `127.0.0.1`.
+- Record the PID of the process you launch and stop only that process by its exact PID. Never kill by name or by port: another run may own that process or port.
 
 ## Official Documentation Links
 - Playwright docs: https://playwright.dev/docs/
