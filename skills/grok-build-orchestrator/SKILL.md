@@ -1,11 +1,11 @@
 ---
 name: grok-build-orchestrator
-description: "Use when delegating on Grok Build via spawn_subagent: pick the child by task and complexity from the live schema, brief it. Not peers or other CLIs. Slicing -> xp-agile-delivery."
+description: "Use when delegating on Grok Build via spawn_subagent: pick the child by task and complexity from the live schema, brief it. Not peers or other CLIs. Slicing -> pragmatic-engineering."
 license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.5.0"
+  version: "1.6.1"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -54,6 +54,7 @@ Source for this table: github.com/xai-org/grok-build docs, subagents and config 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and overlap serializes. Keep simple work, work that needs tight back-and-forth with the user, and work whose setup costs more than the parallelism saves.
 - Pick the role the live schema lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. The most expensive tier is the exception: only after the default tier demonstrably failed, with that attempt named in the brief.
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
 
 ## The brief is the mission
 State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape. An independent reviewer is briefed to report findings and not fix.

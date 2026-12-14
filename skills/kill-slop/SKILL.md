@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Python 3.13+ and git. Windows-safe checker is scripts/check_diff.py.
 metadata:
   author: coding-agent
-  version: "1.6.4"
+  version: "1.7.1"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -38,47 +38,31 @@ metadata:
 
 # Kill slop
 
-Force a minimal, merge-ready diff. Prefer the smallest change that fully solves the stated task. Junk files in the repo (logs, scratch, stale artifacts) are out of scope: that is the owner's explicit-call skill `exhaustive-repo-cleanup-audit`, which you cannot load, so ask the owner to run it.
+Keep the diff focused on the requested behavior. Leave unrelated repository cleanup outside this task.
 
-## Dead-code finders
+## Dead code
 
-Run the finders on the diff's files; go repo-wide only on an explicit "remove dead code" request. Delete only code proven dead: no hit from `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations, and the tests stay green after the deletion. A finder nominates; it never authorizes "delete everything flagged." When a finder or the tests cannot run, the candidate stays and the gap is reported as UNVERIFIED: unknown is never treated as dead.
+Delete only code proven dead: no hit from `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations, and the tests stay green after the deletion. That caller search is the proof. The project's own checker (unused-import/variable lint rules, `vulture`, `knip`, a compiler's `noUnused*` flags) may nominate candidates but is not required and never authorizes "delete everything flagged"; use the project's declared tooling, never a `uvx`/`npx`/`dlx` stand-in. A candidate you cannot prove stays, and the gap is reported as UNVERIFIED: unknown is never treated as dead. Go repo-wide only on an explicit "remove dead code" request.
 
-- Python: `ruff check --select F401,F811,F841,ERA001`, then `vulture <src> --min-confidence 80`; whitelist proven false positives in a file, never inline.
-- TypeScript/JavaScript: `knip` (unused files, exports, dependencies); `tsc --noEmit` with `noUnusedLocals`/`noUnusedParameters` when the project enables them. Use the ecosystem's own equivalent elsewhere.
-- Run the finder from the project's declared dev dependencies and manager (`uv run`, `npm run`/`pnpm exec`); never a `uvx`/`npx`/`dlx` stand-in — propose adding a missing one.
 - Check before deleting: dynamic dispatch/reflection (`getattr`, registries, plugin entry points), CLI/HTTP route registration, pytest fixtures/conftest, `__all__`/public re-exports, framework hooks/templates/serialization/ORM fields, and any installed or vendored payload that a generator or installer owns.
-- Delete in small commits, each carrying the finder output plus the tests as evidence.
-- A versioned sibling of a live file, function or doc (`x_v2`, `-new`, `-final`, `PLANO_V3`) is merged into one and the rest deleted; git keeps the history. Keep a version only when it is part of an external contract (API path, schema, migration, model ID, release).
+- Consolidate a versioned sibling (`x_v2`, `-new`, `-final`) only after proving it has no remaining consumer or external contract (API path, schema, migration, model ID, release).
 - Removing a path takes what only it used: its flags, modes, aliases, fallbacks, state, permissions and config. Verify the surviving flow, including what the deleted path assumed about navigation, permissions or persisted data.
 
-## Boundary with `codebase-design`
+## Design questions
 
-This skill answers one question about code that exists: is this unneeded, and can I prove it? It removes what is proven unneeded and leaves the design alone. `codebase-design` answers a different one: what shape should a module's interface and seams have, and should a shallow module be deleted, inlined or deepened? That is a design judgment, made by the deletion test and the evidence for a seam, never by a size threshold.
-
-Hand off both ways. When this skill meets a wrapper or layer whose value is a design question, ask `codebase-design` for the verdict; when `codebase-design` decides a module goes, the deletion comes back here and needs this skill's proof (finder output, repo-wide search, tests green).
+Use callers to decide whether a wrapper earns its place and `codebase-design` for a real boundary decision. Apply the same deletion proof to the result.
 
 ## User intent wins
 
-Default to minimal. If the user **explicitly** asks for more structure, obey that request.
-
-Do not override an explicit ask in the name of kill-slop. If the ask is ambiguous, prefer minimal and say what you skipped.
+Honor explicit requests for more structure. Otherwise prefer the minimum.
 
 ## File shape
 
-**Default:** colocate. Edit the file/folder that already owns this concern.
-
-**Split only when ALL of these hold:**
-
-1. **Pain now** — the file is already hard to navigate or mixes unrelated concerns **and** your change would make it worse
-2. **One unit** — you are extracting a single cohesive piece with a clear name
-3. **Local fit** — the new file follows an existing nearby pattern. If there is no pattern, colocate beside the caller
-
-If only (2) is true, do not split.
+Edit the existing owner. Split only when your change worsens an existing navigation or mixed-concern problem, the extracted unit is cohesive and it fits a local pattern. Cohesion alone never justifies a split.
 
 ## Diff against the asked result
 
-Before writing, name the goal (one sentence), the touch list (files the asked result actually needs) and what you will not do. An extra file or a one-use helper is justified by the problem, not by a file count — there is no fixed file budget.
+Justify extra files or helpers by the problem they solve. There is no fixed file budget.
 
 ### Checker (diagnostic, no veto)
 
@@ -91,7 +75,7 @@ python -X utf8 <path-to-this-skill>/scripts/check_diff.py --base HEAD
 
 ## Output
 
-When summarizing, say what you changed and what you deliberately did **not** change.
+If the request was ambiguous, say what you skipped.
 
 ## Attribution
 

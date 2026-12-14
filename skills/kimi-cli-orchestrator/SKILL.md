@@ -1,11 +1,11 @@
 ---
 name: kimi-cli-orchestrator
-description: "Use when delegating on Kimi Code CLI: pick the child from its native agent files by task type and complexity, brief it as the mission. Not a peer or another CLI. Slicing -> xp-agile-delivery."
+description: "Use when delegating on Kimi Code CLI: pick the child from its native agent files by task type and complexity, brief it as the mission. Not a peer or another CLI. Slicing -> pragmatic-engineering."
 license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.4.0"
+  version: "1.6.0"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -51,7 +51,8 @@ Source for this table: moonshotai.github.io/kimi-code (customization/agents and 
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. For simple tasks the main agent is cheaper: each child spends its own tokens, so N children cost roughly N× the tokens. Keep sequential or interactive work yourself.
-- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. The most expensive tier is the exception: only after the default tier demonstrably failed, with that attempt named in the brief. Use the generic agent only when no specialist fits.
+- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. Where the listed agent files form a ladder (each description names its rung), start at the first rung that fits and move one rung up only after a failure the brief names; never skip a rung. Use the generic agent only when no specialist fits.
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
 
 ## The brief is the mission
 State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape (its last message is the result). An independent reviewer is briefed to report findings and not fix.

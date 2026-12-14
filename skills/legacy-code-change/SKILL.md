@@ -4,7 +4,7 @@ description: "Use to change code that has no trusted tests (fix, feature or refa
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.1.1"
+  version: "1.2.0"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -35,8 +35,8 @@ This skill starts from missing trust in the tests, whatever the change is: a fix
 
 ### 1. Characterize the observed behavior — quirks included
 
-At the real seam, pin only the behavior being changed and what it can reach. Start with one deliberately
-wrong assertion and run it to reveal the observed value; then cover reachable branches, boundaries and
+At the real seam, pin only the behavior being changed and what it can reach. Run the real code on
+representative inputs and record what it actually returns; then cover reachable branches, boundaries and
 error paths. Mark deliberate quirks, such as `test_..._quirk_preserves_trailing_space`, instead of
 normalizing them.
 

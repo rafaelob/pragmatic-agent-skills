@@ -273,7 +273,8 @@ Each was run in pwsh 7.7.0 or read from `gh api --help` / `gh help api` (gh 2.98
 
 ```text
 Is it one short command with no tricky quoting?      -> run it directly
-Does it need a loop, a conditional, or JSON?         -> write a .py file
+Does it loop over literal paths and only read?       -> PowerShell: foreach ($f in 'a','b') { Get-Content $f } (the guard passes it)
+Does it need a loop that writes, a conditional, or JSON? -> write a .py file
 Is it Windows host administration?                   -> PowerShell (.ps1 if non-trivial)
 Is it heavy log/pipeline I/O?                        -> PowerShell or a .py file, never Git Bash
 Does the payload contain both quote styles?          -> write a file; there is no portable inline form
