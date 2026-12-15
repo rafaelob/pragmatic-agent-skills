@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Codex CLI with [features.multi_agent] and <home>/agents/*.toml
 metadata:
   author: rafael
-  version: "3.7.1"
+  version: "3.8.2"
   category: ai-agents
   subcategory: orchestration
   vendor: openai-codex
@@ -37,15 +37,16 @@ metadata:
 
 Keep sequential work and shared small edits inline. Delegate for disjoint parallel work, isolated context or required independence. Choose the best cost-benefit from live cards by failure cost and open decisions. Report a missing role, never map to the nearest name. If none fits, do eligible work inline and flag unmet requirements.
 
-## The ladder
+## Choose the type by cost and benefit
 
-Use §7 with the offered cards in this order.
-`light-worker` → `junior` → `pleno` → `senior` → `advisor-opus`.
-The ladder ends at `advisor-opus`. Match specialists (`explorer`, `crawler`, `frontend`, `critical-reviewer`) by live description.
+You choose a subagent type, never a model or an effort: each card carries its own, so pass none at spawn, and its live description says what it is for.
+- Ladder, from the cheapest card: `light-worker` → `junior` → `pleno` → `senior` → `advisor-opus`, the last rung. Start at the cheapest role whose description fits the open decisions and the failure cost. A role too weak pays twice, so fit beats price.
+- Escalate one rung only after a failure you name in the next brief; never skip a rung or escalate a failed tactic.
+- Side cards by task: `explorer` to locate code or facts, `crawler` and `frontend` by their descriptions, `critical-reviewer` only for irreversible or silent material risk.
 
 ## The brief is the mission
 
-The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix.
+The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix. Children that only read share your checkout; two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it.
 
 ## Dispatch
 

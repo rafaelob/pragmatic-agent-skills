@@ -2,11 +2,10 @@
 name: layered-testing-executor
 description: "Use when a changed capability is ready to verify: tests to pick and run, seams to prove reachable, genuine zero vs unknown. Narrowest layer first. Not first failing test -> tdd."
 license: Apache-2.0
-compatibility: Any AI coding agent (Claude Code, Codex CLI, Cursor, Windsurf, Gemini CLI). Requires git
-  diff or change description; collect mode also requires a runnable test toolchain.
+compatibility: Any AI coding agent. Requires git diff or change description; collect mode also requires a runnable test toolchain.
 metadata:
   author: rafael
-  version: "1.7.8"
+  version: "1.8.0"
   category: process-automation
   subcategory: sop-workflows
   vendor: universal
@@ -54,7 +53,7 @@ Then keep the outcome's meaning. A check ends in one of three states:
 
 - **PASS** requires a completed relevant check and an observed expected result. For merge, require evidence at the exact head being merged.
 - **FAIL**: it ran and the result is a failure.
-- **NO_VERDICT**: everything else — zero collection, timeout, xfail, skip, a deselection that leaves no relevant test executed (an intentional `-k` that still runs the relevant tests is not one), an unreadable result, a dispatch-only exit, a collect on a head that has moved, a stopped machine, a CPU refusal, an absent required real integration, an exhausted budget, an unavailable checker. Print `NO_VERDICT <code> <reason> next=<status read>`, where the status read is the read-only command that settles it, and never describe the check as passed.
+- **NO_VERDICT**: everything else — zero collection, timeout, xfail, skip, a deselection that leaves no relevant test executed (an intentional `-k` that still runs the relevant tests is not one), an unreadable result, a dispatch-only exit, a collect on a head that has moved, a stopped machine, a CPU refusal, an absent required real integration, an exhausted budget, an unavailable checker. Report it as UNVERIFIED (<reason>), with the claim it leaves open and the read-only check that would settle it; never describe the check as passed.
 
 A fallback of zero, an empty list or a success badge must not erase a failure. The counterexample is the cheapest proof — the same empty payload after a completed run and after a failed run must produce different consumer behaviour.
 
@@ -62,5 +61,3 @@ A fallback of zero, an empty list or a success badge must not erase a failure. T
 Investigate a failure at the smallest responsible seam instead of adding a heavier suite. Widen for an uncovered contract, cross-cutting effect, concurrency/data risk, known escape or explicit gate—not merely because a generic file category matched. Unrelated blocked checks need not stop independent safe work, but still prevent the completion claim that depends on them.
 
 Record command, rc, revision, verdict and gaps once in the existing work record. Group identical skip causes. See [selection examples](references/test-selection.md) for ambiguous cases and evidence reuse. For browser journeys, use `testing-e2e-playwright`.
-
-For costly concurrency risks, use an applicable local verifier or run a bounded check within scope rather than installing a global verifier. Record model/code correspondence, bounds and a failing real-code mutation. Sequential cases cannot prove interleavings. A budget limit or unavailable checker stays NO_VERDICT.

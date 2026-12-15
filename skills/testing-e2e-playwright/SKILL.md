@@ -4,7 +4,7 @@ description: "Use when writing, fixing or de-flaking a Playwright/e2e browser te
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: 1.5.1
+  version: 1.6.0
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -22,7 +22,7 @@ metadata:
 
 # Browser tests with a distinct purpose
 
-Identify the user journey and why a lower-level check cannot establish it. Read the installed runner, configuration, supported browsers and existing tests. Extend a journey only when it adds a distinct contract; do not duplicate it for every nearby skill or module. Read `references/PLAYWRIGHT_PATTERNS.md` for concrete selector, fixture, network, visual-regression and server-lifecycle patterns; read `references/DOC_LINKS.md` for the official-docs pointers behind them.
+Identify the user journey and why a lower-level check cannot establish it. Read the installed runner, configuration, supported browsers and existing tests. Extend a journey only when it adds a distinct contract; do not duplicate it for every nearby skill or module. Read `references/PLAYWRIGHT_PATTERNS.md` for concrete selector, fixture, network, visual-regression and server-lifecycle patterns; read `references/DOC_LINKS.md` for the official-docs pointers behind them. To start one or more servers, wait until each answers, run a command and clean up, use `scripts/with_server.py` (run `--help` first; exit 3 when a port is already taken, 4 when a server dies before it is ready).
 
 Use isolated data and authorization fixtures. Prefer API or fixture setup over replaying irrelevant UI setup in every test, without bypassing the behavior under test. Control time and nondeterministic external boundaries where appropriate. A simulated provider response can prove the UI reaction, not the provider connection. No paid generation, real messaging or production mutation without authorization. Start the app under test bound to `127.0.0.1` and stop only what you launched (server lifecycle: `references/PLAYWRIGHT_PATTERNS.md`). Traces, screenshots and videos can capture tokens and personal data: keep them out of the report unless redacted.
 

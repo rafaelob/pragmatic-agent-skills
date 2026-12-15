@@ -12,7 +12,7 @@ metadata:
   - seam
   - testability
   - interface-design
-  version: "1.5.3"
+  version: "1.6.0"
   author: coding-agent
   category: domain-expertise
   subcategory: frameworks
@@ -29,31 +29,16 @@ metadata:
   upstream_baseline_date: 2026-10-29
   upstream_author: Matt Pocock
   upstream_path: skills/engineering/codebase-design/SKILL.md
-  adaptation_summary: 'Harness-neutral subagent dispatch (14bfbbd). Glossary
-    location is left to local conventions. House Design Workflow kept; diagram, Relationships, TS examples, Checklist and Rejected Framings dropped.'
+  adaptation_summary: 'House Design Workflow kept; glossary, design-it-twice,
+    diagram, Relationships, TS examples, Checklist and Rejected Framings dropped.'
   upstream_not_adopted:
     em-dash-sweep: Cosmetic 3216582; house keeps existing punctuation.
-    Agent-tool: Cursor Task API; this catalog dispatches via the runtime in use.
+    design-it-twice: Parallel sub-agent design comparison is ceremony here; design once and apply the deletion test.
 ---
 
 # Codebase Design — Deep Modules
 
-Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this vocabulary and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
-
-## Glossary
-
-Use these terms for the concepts below; they disambiguate "component," "service," "API," or "boundary" when those words are being used loosely for different things in the same discussion.
-
-| Term | Definition | Avoid |
-|---|---|---|
-| **Module** | Anything with an interface and an implementation. Scale-agnostic: a function, class, package, or tier-spanning slice. | unit, component, service |
-| **Interface** | Everything a caller must know to use the module correctly: type signature, invariants, ordering constraints, error modes, required configuration, performance characteristics. | API, signature (too narrow) |
-| **Implementation** | What is inside a module. Distinct from **Adapter**: a Postgres repo is a small adapter with large implementation; an in-memory fake is a large adapter with small implementation. | — |
-| **Depth** | Leverage at the interface: the amount of behaviour a caller or test can exercise per unit of interface they must learn. A module is **deep** when large behaviour sits behind a small interface; **shallow** when the interface is nearly as complex as the implementation. | impl-lines / interface-lines ratio |
-| **Seam** | A place where behaviour can be altered without editing at that place (Feathers). The _location_ at which a module's interface lives. Where to put the seam is its own design decision. | boundary (overloaded with DDD bounded context) |
-| **Adapter** | A concrete thing that satisfies an interface at a seam. Describes _role_, not substance. | — |
-| **Leverage** | What callers get from depth: more capability per unit of interface learned. One implementation pays back across N call sites and M tests. | — |
-| **Locality** | What maintainers get from depth: change, bugs, knowledge, and verification concentrate in one place. Fix once, fixed everywhere. | — |
+Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 
 ## Deep vs Shallow
 
@@ -92,22 +77,18 @@ Good interfaces make testing natural without special arrangements:
 
 When applying this skill to a module or cluster:
 
-1. **Name it.** Agree on module, interface, seam, and adapter — use the glossary terms above, not local synonyms.
-2. **Measure depth.** Apply the deletion test: if complexity vanishes on deletion, the module is shallow. Count how much a caller must know vs how much behaviour they get.
-3. **Classify dependencies.** Use the 4 categories in `references/deepening.md` (in-process / local-substitutable / remote-but-owned / true-external) to decide the testing approach.
-4. **Find the seam.** Decide where the interface lives — this is independent of what goes behind it. Justify it with evidence: a second adapter, independent volatility, an external contract, or a security boundary. A seam with none of those is speculative.
-5. **Explore alternatives — the exception, not the default.** Design it once and move on; reach for `references/design-it-twice.md`'s parallel sub-agent pattern only for a genuinely high-stakes, hard-to-reverse seam where the right interface is still uncertain after step 4. When it applies: compare candidates on depth/locality/seam, pick the strongest or propose a hybrid, using the specialist subagent the runtime lists by task type (generic/default only when none fits).
-6. **Validate.** Apply the interface-as-test-surface check: tests cross the same seam as callers. If tests need to reach past the interface, the module shape is wrong.
+1. **Measure depth.** Apply the deletion test: if complexity vanishes on deletion, the module is shallow. Count how much a caller must know vs how much behaviour they get.
+2. **Classify dependencies.** Use the 4 categories in `references/deepening.md` (in-process / local-substitutable / remote-but-owned / true-external) to decide the testing approach.
+3. **Find the seam.** Decide where the interface lives — this is independent of what goes behind it. Justify it with evidence: a second adapter, independent volatility, an external contract, or a security boundary. A seam with none of those is speculative.
+4. **Validate.** Apply the interface-as-test-surface check: tests cross the same seam as callers. If tests need to reach past the interface, the module shape is wrong.
 
 ## Checking for Shallow Modules
 
-When asked to find or assess shallow modules, examine concrete candidates and apply the deletion test to each. A single caller, a single adapter or a thin wrapper is a lead, never proof: name what the boundary protects (volatility, contract, security, testability) and where its complexity would land without it. A caller count from `rg` misses dynamic dispatch, registrations, configuration and external consumers. For each candidate say delete, inline, deepen or keep, with that reason; this skill gives the design verdict and `kill-slop` owns the proof that a deletion is safe, so change code only when asked and delete through kill-slop's proof rules. Neither skill sets a size threshold for the verdict. A repo-wide ranked report of deepening opportunities is a larger exercise than this check: run it as its own piece of work, interviewing the owner on each candidate before changing anything.
+When asked to find or assess shallow modules, examine concrete candidates and apply the deletion test to each. A single caller, a single adapter or a thin wrapper is a lead, never proof: name what the boundary protects (volatility, contract, security, testability) and where its complexity would land without it. A caller count from `rg` misses dynamic dispatch, registrations, configuration and external consumers. For each candidate say delete, inline, deepen or keep, with that reason; this skill gives the design verdict and `kill-slop` owns the proof that a deletion is safe, so change code only when asked and delete through kill-slop's proof rules. Neither skill sets a size threshold for the verdict. A repo-wide ranked report of deepening opportunities is its own piece of work, not this check.
 
 ## Reference Files
 
 - Read `references/deepening.md` to deepen a cluster of shallow modules: 4 dependency categories, seam discipline, replace-don't-layer testing strategy.
-- Read `references/design-it-twice.md` only for the rare high-stakes, hard-to-reverse seam that stays uncertain after step 4, never as the default design path: parallel sub-agent pattern sized to the genuinely distinct candidates worth comparing, compare on depth/locality/seam, give an opinionated recommendation.
-
 ## Attribution
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Original skill: `codebase-design`.

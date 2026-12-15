@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Claude Code CLI with subagents
 metadata:
   author: rafael
-  version: "2.12.1"
+  version: "2.13.2"
   category: ai-agents
   subcategory: orchestration
   vendor: claude-code
@@ -39,17 +39,18 @@ metadata:
 
 Stay inline unless disjoint parallel work, noisy output or §7 review independence justifies a child. Choose the best cost-benefit from the live listing by open decisions and failure cost, regardless of file count. Pass the specialized `subagent_type` to avoid the catch-all. Omit model and effort so the card sets the tier.
 
-## The ladder
+## Choose the type by cost and benefit
 
-Use §7 with the offered cards in this order.
-`light-worker` → `junior` → `pleno` → `senior` → `advisor-opus` → `advisor-fable`.
-A main session already on the model behind `advisor-fable` never calls it. Match specialists (`explorer`, `crawler`, `frontend`, `critical-reviewer`) by live description.
+You choose a subagent type, never a model or an effort: each card carries its own, and its live description says what it is for.
+- Ladder, from the cheapest card: `light-worker` → `junior` → `pleno` → `senior` → `advisor-opus` → `advisor-fable`. Start at the cheapest role whose description fits the open decisions and the failure cost. A role too weak pays twice, so fit beats price.
+- Escalate one rung only after a failure you name in the next brief; never skip a rung or escalate a failed tactic. A main session already on the model behind `advisor-fable` never calls it.
+- Side cards by task: `explorer` to locate code or facts, `crawler` and `frontend` by their descriptions, `critical-reviewer` only for irreversible or silent material risk.
 
 ## The brief is the mission
 
-Start fresh without worktree isolation. Your conversation does not follow the child. Include missing context in the §7 brief (goal, scope, constraints, acceptance, delivery). For review say "report findings, don't fix". For cleanup name what to preserve. Use files for long or reused briefs and large outputs.
+Start fresh, without the `Agent` tool's worktree isolation. Your conversation does not follow the child. Include missing context in the §7 brief (goal, scope, constraints, acceptance, delivery). For review say "report findings, don't fix". For cleanup name what to preserve. Use files for long or reused briefs and large outputs.
 
-Give each child exclusive file ownership and separate scratch with fresh script names. Forbid staging, commits, merges, stashes, restores and git removals. For sensitive paths, large logs, locked tests or subprocesses, consult [the child-brief checklist](references/child-brief-checklist.md).
+Give each child exclusive file ownership and separate scratch with fresh script names. Forbid staging, commits, merges, stashes, restores and git removals. Children that only read share your checkout; two children writing at once each need their own separately provisioned worktree, never yours (the project's agent protocol says how), so provision each before its brief and name it in it. For sensitive paths, large logs, locked tests or subprocesses, consult [the child-brief checklist](references/child-brief-checklist.md).
 
 ## Running and continuing
 
@@ -60,4 +61,4 @@ Continue independent work. Never write or predict a pending child's result. Resu
 - Check the actual diff, `git status` and `git diff --cached` against ownership and acceptance. Reconcile shared interfaces yourself at handoff. Tie evidence to the delivered revision and configuration.
 - When auditing routing or a suspected tier mismatch, verify a subagent's effective model from the runtime's request log, never from the model's self-report.
 - If no permitted reviewer qualifies, hold the affected delivery and report the blocker. Two BLOCK rounds on one slice count as an author failure under §7. Interruptions do not count.
-- Preserve evidence. Dispose only of child-created scratch through the repo's tooling. Report a child-created branch or worktree as a defect and clean it up through that tooling.
+- Preserve evidence. Dispose only of child-created scratch through the repo's tooling. Report a child-created branch or worktree outside such a row as a defect and clean it up through that tooling; a row's house leaves through its own `done` or `release`.

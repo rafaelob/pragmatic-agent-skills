@@ -11,7 +11,7 @@ metadata:
   - mocking
   - tracer-bullet
   - pytest
-  version: "1.7.1"
+  version: "1.8.0"
   author: coding-agent
   category: code-quality
   subcategory: quality-validation
@@ -36,18 +36,7 @@ metadata:
 # Test-driven development, not test-count development
 
 ## Before writing a test
-The story's own acceptance test, not the unit suite, says it is finished, and a test earns its place only by proving something nothing else already proves. Start from that acceptance test (`testing-e2e-playwright` when it is a browser journey). This skill owns writing the routine test; `test-audit` owns pruning the ones already in the suite.
-
-Put each candidate case through this gate as you write it. A missing answer means the case is not written yet.
-
-1. **Contract.** Which observable behavior, invariant or independent contract does it protect?
-2. **Regression.** Which credible change to the code makes it fail?
-3. **Owner.** Why does existing coverage not already catch that? A contract has one primary owner, at the strongest boundary that can see it. A second layer needs its own risk that the owner cannot reach, such as a transport or lifecycle failure. Extend a table or shared fixture instead of adding a near-copy.
-4. **Seam.** Does it need production code (an export, flag, wrapper or injection hook) that no production caller needs? If so, test at the real boundary instead.
-
-A case that matches a pattern in `test-audit`'s junk patterns also fails the gate, unless it guards a contract on its own. Load `test-audit` for that list when a case's value or overlap is uncertain, not once per assertion. A case that breaks under a refactor that preserves behavior asserts implementation: rewrite it at the owning boundary.
-
-Add or extend a focused case for the next meaningful distinction that survives the gate, owned by the existing test that most naturally covers it. The test must exercise production code with an expected result derived from a requirement, worked example, independent oracle or valid invariant—not by copying the same production calculation into the assertion. See [good and bad tests](references/tests.md) when unsure whether a candidate test is well-formed.
+Ask one question: which distinct regression does this case catch that the existing tests cannot? Name the observable behavior it protects at the real boundary (never through an export, flag or hook only a test needs) and the credible change that makes it fail. No answer, no case. Extend the existing test or table that owns that behavior instead of adding a near-copy. A case matching `test-audit`'s junk patterns fails unless it guards a contract on its own; one that breaks under a behavior-preserving refactor asserts implementation. Derive the expected result from a requirement, worked example, independent oracle or valid invariant, never by copying the production calculation. See [good and bad tests](references/tests.md) or [useful test examples](references/useful-test-examples.md) when unsure.
 
 Observe RED for the intended behavior. A missing runtime, unrelated import error or no tests collected is a setup problem, not useful RED. For a known bug, demonstrate the regression with the smallest representative input where feasible: the test must fail on the pre-fix code, for the reason the bug exists, and pass after the fix. One that never failed proves the mock, not the fix. When the pre-fix failure cannot be reproduced (the old environment is gone, or the failure is nondeterministic), say so as a weaker-evidence limit instead of claiming a red that was never observed. One regression at the owner boundary covers the bug; do not replay it at every layer it crosses.
 
@@ -55,12 +44,7 @@ Implement the simplest change that satisfies the case and existing contracts. Te
 
 Refactor while green when a local change improves clarity or reduces current coupling. See [refactor candidates](references/refactoring.md) for concrete signals once tests are green. Keep structural moves distinguishable from changed behavior; no mandatory new architecture or reviewer for each rename.
 
-## Naming the exception
-Add a case only for a distinct rule, boundary, failure or historical escape; a parameterized table may express several at once. An internal name, copied constant, getter, enum value, dataclass default, source-text match or mock echo is never a consumer contract on its own. A test written after the code that only restates it is a change detector: delete it or rewrite it against behavior — to retire a test already in the suite, use `test-audit`.
-
-A spike may use test-during exploration, with the production contract verified before merge; it is not permission to postpone all testing. Stop when accepted behavior and material risks are covered, not when every imagined input has an example.
-
-See [useful test examples](references/useful-test-examples.md) when deciding between a behavioral assertion and an implementation mirror.
+A spike may explore before its tests; verify its production contract before merge. Stop when accepted behavior and material risks are covered, not when every imagined input has an example.
 
 Run the delta (the new or touched test file or `-k` expression plus the regression it affects; the whole suite only when the user asks) and report the command and rc of the RED and the GREEN you observed.
 

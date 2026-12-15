@@ -14,7 +14,7 @@ metadata:
   - architecture-review
   - commit-hygiene
   - user_level:advanced
-  version: "2.4.9"
+  version: "2.5.0"
   author: rafael
   category: code-quality
   subcategory: quality-validation
@@ -47,15 +47,6 @@ Request a targeted additional check only for a concrete uncovered risk. Evidence
 
 Lead with the verdict and the material findings, then the limits: what you read and what you could not (an unreadable diff, tests not run, a branch that moved), each marked UNVERIFIED. A task or environment problem (a missing base, a diff that does not match its description, a tree you did not make dirty) is reported, not guessed around. For a change at a security boundary (authentication, authorization, input handling, secrets), ask whether it stops the case it must stop (an unauthorized caller, hostile input, a leaked value) on the real path; depth belongs to `security-review`. A large diff may be split by surface among readers when the runtime offers them; whoever reports answers for each finding and re-checks it against the code. A read-only review does not authorize edits, CI changes or remote scans. A review report is not a replacement for the project's release decision.
 
-See [an optional finding example](assets/finding-example.md) when a substantive defect needs a structured explanation. Read `references/CODE_REVIEW_CHECKLIST.md` for an optional Fowler smell baseline, consulted only when the change at hand suggests one.
+Report findings in the format the request asks for. [A finding example](assets/finding-example.md) and `assets/pr_review_template.md` are optional shapes; `references/CODE_REVIEW_CHECKLIST.md` is an optional Fowler smell baseline, consulted only when the change suggests one. For a defect whose cause the review can only suspect, use `diagnosing-bugs`; for proving the change is reachable end to end, use `layered-testing-executor`.
 
-Write the finding in the shape of `assets/finding-example.md`, or of `assets/pr_review_template.md` when the project wants a fixed review write-up. For a defect whose cause the review can only suspect, use `diagnosing-bugs`; for proving the change is reachable end to end, use `layered-testing-executor`.
-
-For a change whose safety depends on concurrent ordering, inspect any existing
-project-local verification and its code mapping, bounds and negative control.
-A stale model, sampled schedule or unreadable result is not a proof. Propose a
-new bounded check only for a concrete uncovered risk and explicit scope; do not
-make formal verification a requirement of routine review. When a change moves
-a check or proof out of a lock or transaction, look for each precondition it
-relied on being re-verified under that lock: a path, link, copy or claim can
-change in the gap.
+When a change moves a check out of a lock or transaction, confirm each precondition it relied on is re-verified under that lock: a path, link, copy or claim can change in the gap.
