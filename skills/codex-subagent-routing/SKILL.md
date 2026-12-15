@@ -46,7 +46,7 @@ You choose a subagent type, never a model or an effort: each card carries its ow
 
 ## The brief is the mission
 
-The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix. Children that only read share your checkout; two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it.
+The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix. Children that only read share your checkout; two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it. When that provisioning goes through the tracker tooling, every house belongs to its own row, and a second house for the same row is refused unless the first holds an open PR.
 
 ## Dispatch
 
