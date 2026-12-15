@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.6.0"
+  version: "1.6.2"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -57,7 +57,7 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and children editing the same code at once conflict. Keep simple, sequential or interactive work yourself.
-- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder (each description names its rung), start at the first rung that fits and move one rung up only after a failure the brief names; never skip a rung. Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder, follow the §7 ladder rule. Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
 
 ## Model routing
@@ -66,14 +66,14 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 - Which model id each tier resolves to, and which session model the owner chose for which kind of work, are perishable: read them in the machine provider-facts note and re-measure after an agy upgrade.
 
 ## The brief is the mission
-State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape. An independent reviewer is briefed to report findings and not fix. A cleanup brief names the keep-set beside what the child may remove.
+Brief per §7: the goal and why it matters, the scope, the checks, the acceptance with the check that proves it, and the delivery shape. An independent reviewer is briefed to report findings and not fix. A cleanup brief names the keep-set beside what the child may remove.
 
 ## Playbook
 1. Spawn with `invoke_subagent`. Confirm the installed command before promising it.
 2. Keep working after dispatch; let the runtime's concurrency limit bound what you launch.
 3. Review returned files against acceptance, interfaces and risk within the child's brief. Accept evidence tied to the exact final artifact or configuration; rerun only when proof is missing, unbound or invalidated by a later change. If the SHA, scope or pertinent environment changed, the proof is dead and must be rerun.
 4. One mission per child. A child re-awakens on a message and continues in the session it already has, so send one only to correct or clarify THAT delivery — never for status, an acknowledgement, or work the acceptance did not cover. New work is a fresh `invoke_subagent`, even when a finished child already knows the project.
-5. Close the dispatch: it ends when the child's work is IN your tree and nothing of the child's is left outside it. Integrate and clean in the same pass. The child ran under your identity, so its scratch, branch and tree are yours to dispose of, with the cleanup tooling you use for your own work (the repository's declared tooling, else plain git), and only what the child created; a child that needed a tree of its own is a defect to report, not a tree to keep.
+5. Close the dispatch: it ends when the child's work is IN your tree and nothing of the child's is left outside it. Integrate and clean in the same pass. The child ran under your identity, so its scratch, branch and tree are yours to dispose of, with the cleanup tooling you use for your own work (the repository's declared tooling, else plain git), and only what the child created; a branch or tree of a child outside a row of its own is a defect to report, not a tree to keep. Two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it.
 
 ## Do not
 - Route Antigravity children through another runtime's spawn surface

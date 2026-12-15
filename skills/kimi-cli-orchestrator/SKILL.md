@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.6.0"
+  version: "1.6.2"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -51,17 +51,17 @@ Source for this table: moonshotai.github.io/kimi-code (customization/agents and 
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. For simple tasks the main agent is cheaper: each child spends its own tokens, so N children cost roughly N× the tokens. Keep sequential or interactive work yourself.
-- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. Where the listed agent files form a ladder (each description names its rung), start at the first rung that fits and move one rung up only after a failure the brief names; never skip a rung. Use the generic agent only when no specialist fits.
+- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. Where the listed agent files form a ladder, follow the §7 ladder rule. Use the generic agent only when no specialist fits.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
 
 ## The brief is the mission
-State the goal and why it matters, the scope (what it may change and what it must leave alone), the constraints and checks, the acceptance with the check that proves it, and the delivery: what to return, in what shape (its last message is the result). An independent reviewer is briefed to report findings and not fix.
+Brief per §7: the goal and why it matters, the scope, the checks, the acceptance with the check that proves it, and the delivery shape (its last message is the result). An independent reviewer is briefed to report findings and not fix.
 
 ## Playbook
 1. Spawn only through Kimi's own child surface. Confirm the installed command first. Keep working after dispatch; let the concurrency limit bound what you launch.
 2. One mission per child: its delivery and the evidence with it close the mission, and work the acceptance did not cover is a fresh spawn with its own brief.
 3. Review the final artifact against acceptance, interfaces and risk within the child's brief. Accept reported check output when it proves the exact final artifact or configuration; rerun only when evidence is missing, unbound or invalidated by a later change. If the SHA, scope or pertinent environment changed, the proof is dead and must be rerun.
-4. Close the dispatch: it ends when the child's work is IN your tree and nothing of the child's is left outside it. Integrate and clean in the same pass. The child ran under your identity, so its scratch, branch and tree are yours to dispose of, with the cleanup tooling you use for your own work (the repository's declared tooling, else plain git), and only what the child created; a child that needed a tree of its own is a defect to report, not a tree to keep.
+4. Close the dispatch: it ends when the child's work is IN your tree and nothing of the child's is left outside it. Integrate and clean in the same pass. The child ran under your identity, so its scratch, branch and tree are yours to dispose of, with the cleanup tooling you use for your own work (the repository's declared tooling, else plain git), and only what the child created; a branch or tree of a child outside a row of its own is a defect to report, not a tree to keep. Two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it.
 
 ## Do not
 - Use another runtime's spawn surface as if it were Kimi's

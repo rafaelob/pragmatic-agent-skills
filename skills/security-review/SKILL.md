@@ -4,7 +4,7 @@ description: "Use for a structured security review: threat modelling, OWASP chec
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: 1.3.0
+  version: 1.4.0
   category: code-quality
   subcategory: code-review
   vendor: universal
@@ -23,7 +23,7 @@ metadata:
 
 Read the change, intended actors, data sensitivity and existing controls. Trace attacker-controlled input to the effect it can cause. Expand beyond the diff when the changed boundary depends on another component; do not launch a generic audit of the whole portfolio. Read `references/THREAT_MODELING_FRAMEWORKS.md` when the boundary or actors are unclear enough to warrant STRIDE, PASTA or DREAD before scoping checks.
 
-Check the applicable authorization, tenant isolation, input limits, secret handling and safe failure. The client or model cannot supply its own authority. A prompt, annotation or hidden button is not a substitute for enforcement. Keep nonapplicable threat categories out of the work instead of mechanically filling every checklist. Read `references/OWASP_TOP10_2025_CHECKLIST.md` for the category-by-category detection, fix and test patterns; read `references/RATIONALIZATIONS_TO_REJECT.md` before dismissing a plausible material risk as not applicable, not for an obviously unrelated category.
+Check the applicable authorization, tenant isolation, input limits, secret handling and safe failure. The client or model cannot supply its own authority. A prompt, annotation or hidden button is not a substitute for enforcement. Keep nonapplicable threat categories out of the work instead of mechanically filling every checklist. Read `references/OWASP_TOP10_2025_CHECKLIST.md` for the category-by-category detection, fix and test patterns; for an HTTP API read `references/api/` (OWASP API Top 10, GraphQL/gRPC, gateway rate limiting), for browser-facing code `references/web/` (prevention patterns, security headers, XSS/CSRF/injection), and for secrets in config or CI `references/secrets/` (rotation, CI workload identity); read `references/RATIONALIZATIONS_TO_REJECT.md` before dismissing a plausible material risk as not applicable, not for an obviously unrelated category.
 
 ## Use tests that can expose the violation
 Prefer the relevant existing negative test plus its permitted control. Exercise the real enforcement point with the case it must stop (unauthorized access, hostile input, secret leakage): a mocked authorization decision cannot prove access isolation. Choose abuse inputs for the changed vector, not every theoretical attack. Simple local fixtures are preferable to a new scanning service for a local fix.

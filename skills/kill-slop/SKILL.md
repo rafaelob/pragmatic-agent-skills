@@ -2,10 +2,9 @@
 name: kill-slop
 description: "Use to remove unneeded code, dependencies, abstractions or dead code, with proof; keep behavior. Not junk files. Module shape -> codebase-design. Trade-off -> pragmatic-engineering. PRs -> code-review"
 license: Apache-2.0
-compatibility: Python 3.13+ and git. Windows-safe checker is scripts/check_diff.py.
 metadata:
   author: coding-agent
-  version: "1.7.1"
+  version: "1.8.0"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -28,11 +27,10 @@ metadata:
   upstream_baseline_date: 2026-08-27
   upstream_author: Imran Gadzhiev (iCodeCraft)
   adaptation_summary: >
-    Fork of iCodeCraft kill-slop (MIT). House Python checker replaces bash
-    check-diff.sh so Windows/pwsh is first-class. Empty/unreadable scans fail
-    (unknown ≠ zero). Not merged with a prose-editing pass: this one is code-diff only. Agent-callable.
+    Fork of iCodeCraft kill-slop (MIT). No diff-budget checker: a deletion is
+    decided by production-reachability proof, and unknown is never dead. Not merged with a prose-editing pass: this one is code-diff only. Agent-callable.
   upstream_not_adopted:
-    bash-checker: Windows agents cannot run check-diff.sh as the default path
+    bash-checker: a line or file budget proves nothing about reachability
     writing-pass-merge: this is code-diff slop, not a prose-editing pass
 ---
 
@@ -42,7 +40,7 @@ Keep the diff focused on the requested behavior. Leave unrelated repository clea
 
 ## Dead code
 
-Delete only code proven dead: no hit from `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations, and the tests stay green after the deletion. That caller search is the proof. The project's own checker (unused-import/variable lint rules, `vulture`, `knip`, a compiler's `noUnused*` flags) may nominate candidates but is not required and never authorizes "delete everything flagged"; use the project's declared tooling, never a `uvx`/`npx`/`dlx` stand-in. A candidate you cannot prove stays, and the gap is reported as UNVERIFIED: unknown is never treated as dead. Go repo-wide only on an explicit "remove dead code" request.
+Delete only code proven dead: no production path reaches it. Search with `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations; a search with no hits is a lead, not the proof. Then rule out what a search misses (the list below) and any external contract, and keep the tests green after the deletion. The project's own checker (unused-import/variable lint rules, `vulture`, `knip`, a compiler's `noUnused*` flags) may nominate candidates but is not required and never authorizes "delete everything flagged"; use the project's declared tooling, never a `uvx`/`npx`/`dlx` stand-in. A candidate you cannot prove stays, and the gap is reported as UNVERIFIED: unknown is never treated as dead. Go repo-wide only on an explicit "remove dead code" request.
 
 - Check before deleting: dynamic dispatch/reflection (`getattr`, registries, plugin entry points), CLI/HTTP route registration, pytest fixtures/conftest, `__all__`/public re-exports, framework hooks/templates/serialization/ORM fields, and any installed or vendored payload that a generator or installer owns.
 - Consolidate a versioned sibling (`x_v2`, `-new`, `-final`) only after proving it has no remaining consumer or external contract (API path, schema, migration, model ID, release).
@@ -63,15 +61,6 @@ Edit the existing owner. Split only when your change worsens an existing navigat
 ## Diff against the asked result
 
 Justify extra files or helpers by the problem they solve. There is no fixed file budget.
-
-### Checker (diagnostic, no veto)
-
-The bundled checker is optional diagnosis, never a gate. Read `scripts/check_diff.py` for flags. `OVER_BUDGET` is information and exits 0; it does not forbid finishing. `SKIP` / `EMPTY_SCAN` means the scan failed and exits 1 — report that, do not treat unknown as clean.
-
-```text
-python -X utf8 <path-to-this-skill>/scripts/check_diff.py
-python -X utf8 <path-to-this-skill>/scripts/check_diff.py --base HEAD
-```
 
 ## Output
 

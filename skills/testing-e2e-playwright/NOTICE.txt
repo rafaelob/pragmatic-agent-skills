@@ -1,0 +1,11 @@
+NOTICE
+
+`scripts/with_server.py` and `tests/test_with_server.py` in this skill come from the former
+`webapp-testing` skill, which was derived from the `webapp-testing` skill of Anthropic
+(https://github.com/anthropics/skills, path `skills/webapp-testing`), licensed under the Apache
+License, Version 2.0. LICENSE-anthropics-skills.txt in this directory is the licence file that
+upstream ships with that skill; its appendix reads `Copyright 2026 Anthropic, PBC.`, kept as shipped.
+
+Modified by Rafael Bittencourt, 2026; modifications licensed under Apache-2.0, as Apache-2.0
+section 4(b) requires: `scripts/with_server.py` was edited (port-in-use refusal, early-exit
+detection, process-tree cleanup, health URLs).

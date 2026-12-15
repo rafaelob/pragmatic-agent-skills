@@ -27,6 +27,10 @@ A new session or another skill loading is not a reason to rerun. A changed lockf
 
 Investigate a failure locally instead of escalating blindly. Group many tests with one unavailable dependency into one precise gap when the runner summary gives the denominator. Do not misreport deselected, skipped or xfail as passing. A blocked required integration prevents its related completion claim, not every independent safe action.
 
+## Proving a seam is wired
+
+When the open question is whether a changed capability is reachable (route mounted, command registered, job scheduled, consumer subscribed, flag on in the target environment), read [seam-probes.md](seam-probes.md): read-only probes by stack, and the implemented / reachable / available distinction.
+
 ## Retiring low-value tests
 
 Retiring or pruning tests belongs to `test-audit`. Do not silently disable project-required checks; propose their evidence-backed revision through the existing owner.

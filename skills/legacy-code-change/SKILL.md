@@ -4,7 +4,7 @@ description: "Use to change code that has no trusted tests (fix, feature or refa
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.2.0"
+  version: "1.3.0"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -43,11 +43,11 @@ normalizing them.
 For wide output, use one golden-master/approval snapshot. Stop when the net covers the change and
 blast radius; do not characterize an entire module for a small fix.
 
-### 2. Cut the smallest seam that lets the test run
+### 2. Cut a seam only when there is nowhere to observe from
 
-Often there is nowhere to observe from: the logic is buried in a 400-line method
-that hits the database, the clock, and the network. Take the **smallest** change
-that creates a testable boundary — and make it behavior-preserving.
+If an existing boundary already lets the test observe the behavior, use it and skip this step.
+Otherwise (logic buried in a long method that hits the database, the clock and the network), take
+the **smallest** behavior-preserving change that creates a testable boundary.
 
 - **Sprout.** Write the new behavior as a **new** function or class, fully
   tested on its own, and call it from one line in the old code. The legacy mess
@@ -60,7 +60,6 @@ that creates a testable boundary — and make it behavior-preserving.
   as much as the test needs.
 
 Seam changes are **structural, never semantic**: same behavior, new boundary.
-Land them separately from the change you actually came to make.
 
 ### 3. Write the new behavior test before changing anything
 
@@ -78,6 +77,7 @@ unproven. Remove temporary harnesses, debugging, dead toggles and redundant char
 tests that pin undecided behavior.
 
 Size the seam and the new-behavior test to the change, not to the whole legacy module.
+
 ### 5. Refactor green-to-green; keep the final diff clean
 
 Refactor with `refactoring-catalog` for named moves, tests after each. Keep behavior-preserving structure changes separable from behavior changes; separate commits when they help a bisect or let a reviewer read the risky one alone.
@@ -86,18 +86,6 @@ Refactor with `refactoring-catalog` for named moves, tests after each. Keep beha
 
 - Control nondeterminism (clock, randomness, ordering) before pinning behavior.
 - Do not fix unrelated bugs while characterizing.
-
-## Validation checklist
-
-- [ ] The changed behavior and reachable blast radius are characterized; quirks and nondeterminism are explicit.
-- [ ] The seam is structural and the new-behavior test was observed red before the fix.
-- [ ] Real collaborators were exercised, or the boundary is explicitly BLOCKED.
-- [ ] Temporary scaffolding is removed and intentional pins have reasons.
-
-## Cross-references
-
-- `tdd`: the red-green loop this borrows (there the behavior is new, here it exists). `diagnosing-bugs`: unknown cause, diagnose first. `codebase-design`: seam and module vocabulary. `layered-testing-executor`: which layers the change owes (decide from the project's own test layers, preferring the narrowest layer that proves the behavior).
-- Replacing the system instead of changing it is its own incremental migration (strangler-style cutover, parity checks), not a stretched version of this workflow.
 
 ## Attribution
 
