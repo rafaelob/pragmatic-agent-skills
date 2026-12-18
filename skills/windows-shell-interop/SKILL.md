@@ -4,7 +4,7 @@ description: "Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.10.1"
+  version: "1.10.4"
   category: infrastructure
   subcategory: developer-environment
   vendor: universal
@@ -47,7 +47,10 @@ Preserve the actual child exit code before formatting output. Catch only an expe
 
 ## Traps measured on this kind of host
 - Git Bash (MSYS) rewrites an argument that starts with `/` into a Windows path: `tasklist /FI ...` and a value like `/root/x` arrive as `C:/Program Files/Git/...`, and the command fails or writes the wrong value quietly. Run Windows tools from PowerShell, or prefix that one command with `MSYS_NO_PATHCONV=1`, and read the result back.
-- Stopping a shell (a tool timeout, a task stop, `timeout N` in Git Bash) does not stop the processes it started: a dev server keeps its port. Record the PID of what you launched, confirm it is still yours (same process start time), stop its tree (`taskkill /PID <pid> /T /F`), then confirm the port is free (`Get-NetTCPConnection -LocalPort <n>`). Never kill by port or name alone (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall`): that process may belong to someone else.
+- Stopping a shell (a tool timeout, a task stop, `timeout N` in Git Bash) does not stop the processes it started: a dev server keeps its port. Python's `subprocess.run(..., timeout=N)` around `uv`, `cmd` or `pwsh` is the same: it kills the wrapper and the real `python.exe` runs on. Use `Popen` and end its tree on timeout. Record the PID of what you launched, confirm it is still yours (same process start time), stop its tree (`taskkill /PID <pid> /T /F`), then confirm the port is free (`Get-NetTCPConnection -LocalPort <n>`). Never kill by port or name alone (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall`): that process may belong to someone else.
+- `python -m <module> --help` runs the module: one without an argument parser starts its real work (measured: a live crawl that rewrote 5.6 GB). Read its `__main__` first.
+- Do not start `pwsh` inside `pwsh`: run the command directly, since each extra shell costs about 0.28 CPU-s and 61 MB (measured 2026-12-16/17). When a child `pwsh` is needed, always pass `-NoProfile`.
+- Do not list every process (`Get-CimInstance Win32_Process`, `tasklist`) or recurse a whole tree in a loop to find one thing: wait on the PID you started (`Wait-Process -Id <pid>`, or the runtime's own wait) and search bounded roots.
 - On a timeout, check before retrying: the actual shell version (`$PSVersionTable.PSVersion`; the `powershell` name can be 5.1 while `pwsh` is 7), the surviving process tree (a census by PID and start time), and the command's effects (files written, remote objects created). A retry on top of a half-applied command duplicates its side effects. CLI-specific recoveries belong to the runtime CLI interop guidance.
 - Text with backslash escapes or non-ASCII goes into a file through the runtime's file-writing tool, not a heredoc or `echo`: the shell layer may rewrite both.
 - A commit message or PR body that quotes code or spans lines breaks differently in each shell: Git Bash runs backticks, PowerShell eats them, and a PowerShell here-string sent through Git Bash is mangled. Pass it as a file (`git commit -F <file>`, `gh … --body-file <file>`); the measured cases are in `references/shell_equivalents_cheatsheet.md`.

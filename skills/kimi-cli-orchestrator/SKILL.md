@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.6.2"
+  version: "1.6.3"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -51,8 +51,8 @@ Source for this table: moonshotai.github.io/kimi-code (customization/agents and 
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. For simple tasks the main agent is cheaper: each child spends its own tokens, so N children cost roughly N× the tokens. Keep sequential or interactive work yourself.
-- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. Where the listed agent files form a ladder, follow the §7 ladder rule. Use the generic agent only when no specialist fits.
-- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
+- Pick the child the runtime lists by task type and complexity, at the best cost-benefit; a tier too weak pays twice. Where the listed agent files form a ladder, start at the cheapest that fits (§7). Use the generic agent only when no specialist fits.
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## The brief is the mission
 Brief per §7: the goal and why it matters, the scope, the checks, the acceptance with the check that proves it, and the delivery shape (its last message is the result). An independent reviewer is briefed to report findings and not fix.

@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Codex CLI with [features.multi_agent] and <home>/agents/*.toml
 metadata:
   author: rafael
-  version: "3.8.2"
+  version: "3.8.3"
   category: ai-agents
   subcategory: orchestration
   vendor: openai-codex
@@ -35,13 +35,13 @@ metadata:
 
 ## When to delegate
 
-Keep sequential work and shared small edits inline. Delegate for disjoint parallel work, isolated context or required independence. Choose the best cost-benefit from live cards by failure cost and open decisions. Report a missing role, never map to the nearest name. If none fits, do eligible work inline and flag unmet requirements.
+Keep sequential work and shared small edits inline. Delegate for disjoint parallel work, isolated context or required independence. Choose the best cost-benefit from live cards by failure cost and open decisions. If a role is missing, use the nearest one that has the tools and say so; if none fits, do eligible work inline and flag unmet requirements.
 
 ## Choose the type by cost and benefit
 
 You choose a subagent type, never a model or an effort: each card carries its own, so pass none at spawn, and its live description says what it is for.
 - Ladder, from the cheapest card: `light-worker` → `junior` → `pleno` → `senior` → `advisor-opus`, the last rung. Start at the cheapest role whose description fits the open decisions and the failure cost. A role too weak pays twice, so fit beats price.
-- Escalate one rung only after a failure you name in the next brief; never skip a rung or escalate a failed tactic.
+- Escalate one rung only after a failure you name in the next brief.
 - Side cards by task: `explorer` to locate code or facts, `crawler` and `frontend` by their descriptions, `critical-reviewer` only for irreversible or silent material risk.
 
 ## The brief is the mission

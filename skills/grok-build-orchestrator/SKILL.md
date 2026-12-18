@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.7.2"
+  version: "1.7.3"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -53,8 +53,8 @@ Source for this table: github.com/xai-org/grok-build docs, subagents and config 
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and overlap serializes. Keep simple work, work that needs tight back-and-forth with the user, and work whose setup costs more than the parallelism saves.
-- Pick the role the live schema lists by task type and complexity, at the best cost-benefit; a role too weak pays twice. You choose the role, never a model or an effort. Where the listed roles form a ladder, follow the §7 ladder rule.
-- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
+- Pick the role the live schema lists by task type and complexity, at the best cost-benefit; a role too weak pays twice. You choose the role, never a model or an effort. Where the listed roles form a ladder, start at the cheapest that fits (§7).
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## The brief is the mission
 Brief per §7: the goal and why it matters, the scope, the checks, the acceptance with the check that proves it, and the delivery shape. An independent reviewer is briefed to report findings and not fix.
