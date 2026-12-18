@@ -14,7 +14,7 @@ metadata:
   - architecture-review
   - commit-hygiene
   - user_level:advanced
-  version: "2.5.0"
+  version: "2.5.1"
   author: rafael
   category: code-quality
   subcategory: quality-validation
@@ -38,7 +38,7 @@ metadata:
 
 Read the request, diff, affected contracts and available test evidence. Focus on behavior, safety, compatibility and maintenance problems introduced or exposed by this change. Review the actual candidate including relevant uncommitted changes; a HEAD label alone does not identify a dirty tree.
 
-For a finding, explain the location, plausible input or call path, incorrect result and why it matters. Separate a demonstrated defect, a hypothesis needing a check and an optional preference. No minimum finding count. Do not reject a correct idiomatic design because another design is fashionable.
+For a finding, explain the location, plausible input or call path, incorrect result and why it matters. Separate a demonstrated defect, a hypothesis needing a check and an optional preference. No minimum finding count; at most five preferences (style nits). One fix round: after the fixes, re-check only the findings you raised, without opening a new review. Do not reject a correct idiomatic design because another design is fashionable.
 
 ## Review tests for information
 Ask what failure each new test detects, whether it exercises production behavior, and whether its expected result is independent. Flag brittle snapshots, mock-only assertions, exact incidental wording, duplicate layers and unchanged trivial wrappers when they add no distinct protection. Do not demand another test merely because a file changed or a percentage dropped; preserve any genuinely required threshold until its owner changes it.

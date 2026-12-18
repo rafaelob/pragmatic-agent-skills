@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.6.2"
+  version: "1.6.3"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -22,7 +22,6 @@ metadata:
   lifecycle: active
   coding_agent: true
   platforms:
-  - GEMINI
   - ANTIGRAVITY
 ---
 
@@ -45,11 +44,11 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 | Primitive | What it is |
 |---|---|
 | `invoke_subagent` | Spawn a concurrent child (asynchronous). Parent keeps working |
-| `define_subagent` | Transient custom child for this session (`name`, `description`, `system_prompt`) |
+| `define_subagent` | Transient custom child for this session; its arguments are in the live schema |
 | Child types | The built-in types and the agent files the runtime lists at spawn are the catalogue; each type's own description says what it is for. Read them live |
 | Workspace | `inherit` only: the child works in your checkout. The schema also lists `branch` (a git worktree made by this runtime) and `share`; pass neither, because a subagent gets no tree. A second writer needing its own checkout takes a linked git worktree itself |
 | Agent files | `~/.gemini/config/agents/<n>.md` (or `.../agents/<n>/agent.md`); `.agents/agents/`; `plugins/*/agents/` |
-| Model | `invoke_subagent` takes no model. A card's `model` is a tier word: `inherit` (the session's model) or `flash`; never a model id (see "Model routing") |
+| Model | A card's `model` is a tier word: `inherit` (the session's model) or `flash`; never a model id (see "Model routing") |
 | Concurrency and depth | Children run concurrently in the background; the docs publish no parallel cap, and nesting depth is capped. Read both live |
 | States | `/agents` lists each child as running, done, error or killed (antigravity.google/docs/cli/commands/agents, 2026-09-26); a child re-awakens on a message |
 | Skills | `~/.gemini/config/skills`, `.agents/skills` |
@@ -57,8 +56,8 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 
 ## When to delegate
 - Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and children editing the same code at once conflict. Keep simple, sequential or interactive work yourself.
-- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder, follow the §7 ladder rule. Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
-- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, the codebase-mapping skill to locate code, and the research skill for sources outside the repo.
+- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder, start at the cheapest that fits (§7). Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## Model routing
 - **Cards name a tier word, never a model id.** A card's `model` takes `inherit` (the session's model) or `flash`; an id or an unknown word makes the card vanish ("unknown agent"), and no setting remaps a tier. Read each card's own `model`: the cards that locate code or carry mechanical volume are `flash`, every other card is `inherit`.
