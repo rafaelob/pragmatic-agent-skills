@@ -3,6 +3,9 @@
 Same operation, three vehicles. The **Python file** column is the portable answer whenever
 the operation is non-trivial, needs structured data, or must run identically on another OS.
 
+The Git Bash column is for a script that is already Bash, not a reason to start one: to read or find
+files use the runtime's own tools first ("Find files and read logs without a shell" in `SKILL.md`).
+
 Assume PowerShell 7+ (`pwsh`). Assume the Python column lives in a `.py` file that starts with:
 
 ```python
@@ -21,7 +24,7 @@ except Exception:
 | Operation | PowerShell | Git Bash | Python file |
 |---|---|---|---|
 | List directory | `Get-ChildItem` / `ls` | `ls -la` | `list(Path(".").iterdir())` |
-| List recursively | `Get-ChildItem -Recurse` | `find . -type f` | `Path(".").rglob("*")` |
+| List recursively | `git ls-files` or `rg --files p` | same | `subprocess.run(["git", "ls-files", "-z"], ...)` |
 | Read a file | `Get-Content f` | `cat f` | `Path("f").read_text(encoding="utf-8")` |
 | First N lines | `Get-Content f -TotalCount N` | `head -n N f` | `f.read_text(encoding="utf-8").splitlines()[:N]` |
 | Last N lines | `Get-Content f -Tail N` | `tail -n N f` | `...splitlines()[-N:]` |
@@ -48,12 +51,13 @@ except Exception:
 | Operation | PowerShell | Git Bash | Python file |
 |---|---|---|---|
 | Grep text | `Select-String -Pattern p -Path f` | `grep -n p f` | `re.finditer(p, text)` |
-| Grep recursively | `Get-ChildItem -Recurse \| Select-String p` | `grep -rn p .` | walk + `re` |
-| Find by name | `Get-ChildItem -Recurse -Filter "*.py"` | `find . -name "*.py"` | `Path(".").rglob("*.py")` |
+| Grep recursively | `git grep -n p` or `rg -n p dir` | same | `subprocess.run(["rg", "-n", p, dir], ...)` |
+| Find by name | `git ls-files "*.py"` or `rg --files -g "*.py" dir` | same | `subprocess.run(["git", "ls-files", "-z", "*.py"], ...)` |
 | Case-insensitive | `Select-String -Pattern p` (default) | `grep -i p f` | `re.I` |
 
-Prefer a dedicated search tool (`rg`, or the agent's own search tool) over all three when
-available: it is faster and does not cross a quoting boundary.
+The agent's own search tool comes before all three: it starts no shell and crosses no quoting
+boundary. A recursive walk (`Get-ChildItem -Recurse`, `find`, `rglob`) is only for one small named
+folder, never a repository root, profile or drive.
 
 ---
 

@@ -3,7 +3,7 @@
   "files": {
     "NOTICE": "f569f433002248a9a4273e2ce52db85da0a83e19f18db5560ad500e65730905c",
     "README.md": "f7d860cc0148d6f5cd4e01290959ba26ac3cdb7e53791b2f426961f89a3ae04c",
-    "skills/claude-code-orchestrator/SKILL.md": "7d31e93804e18b0f7eb273e38a0a1a2091f0e957f3a56ad680256fcbc62da427",
+    "skills/claude-code-orchestrator/SKILL.md": "f59e282a1fa9f5c44d3e893a6dc7f35a7091f30feca2a0fc8abb22b165ad71cb",
     "skills/claude-code-orchestrator/references/child-brief-checklist.md": "80a7fe5edc2460cbefaacad941b0b95487ce5e2cbc38e38b26105b3311b0d23d",
     "skills/code-review/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/code-review/LICENSE-mattpocock-skills.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -25,14 +25,14 @@
     "skills/diagnosing-bugs/SKILL.md": "e5d7810cdb6868f4e8391b0ae25f2dd651e2c6c19e6444b05ac5e3b77018e0f7",
     "skills/diagnosing-bugs/references/LOOP_TAXONOMY.md": "839a78d69b61fc3091366326364ceb4d711c02684241332ca8bc61fa9a7fab5b",
     "skills/diagnosing-bugs/scripts/hitl_loop_template.py": "31be8e1d1c4640728b240812a40c2b4d5a0b67c4ccc9406045eb2c1edc418b1c",
-    "skills/docker-compose/SKILL.md": "79a05ebffeba65cb2c6b0be306ad4e44ede915220ee9cfce5644857283adeaca",
+    "skills/docker-compose/SKILL.md": "77d96cd5554b50404cf5dae819a942e18e4fb065eb900852ea72500a756ae3e7",
     "skills/docker-compose/assets/Dockerfile.node": "abf1413e36dcf036ef5ed486ff3c630a1020ecc6ce622d3988da8337595cc306",
     "skills/docker-compose/assets/Dockerfile.python": "0ca9a8839f5fc578511a7c5b1c2c781a03ffac16fcb3c7dbd4de07807719776d",
     "skills/docker-compose/assets/dev/compose.dev.override.yml": "799db1780152bf4253e5d3837e2d198e9d5395093192b3b230837dabfcc9e3d0",
     "skills/docker-compose/assets/docker-compose.base.yml": "23cc4e9beee7c5b93f4e5e60eaf997258ff9cc571f33bfbca5f6f08beb3186fe",
     "skills/docker-compose/assets/production/compose.prod.example.yml": "4ede9a4d1717001bfc5dde10a8a6651214e1d3ebe7694cc41d8f479272ea407f",
     "skills/docker-compose/references/buildkit-multistage-cache.md": "382cd4c4aff9c812c981fb13ae6b80b54cf1e764afc34c8b33171b212a58257d",
-    "skills/docker-compose/references/dev/DOCKER_COMPOSE_DEV_WINDOWS.md": "dbe4128a6017e5e0d9c344d48ed617f3f9634abeff5c42abd33779d1dec7c843",
+    "skills/docker-compose/references/dev/DOCKER_COMPOSE_DEV_WINDOWS.md": "9b069e5147ca9e9818d7a8ca563007b82b4d526e75dabb0ece70ad3a36c3d1dc",
     "skills/docker-compose/references/freshness-sources.md": "019a1efd927fc83bf84a3a513d9fc10247cb6b26d9edfcc72d827fcde03a03c1",
     "skills/docker-compose/references/production/COMPOSE_HARDENING_CHECKLIST.md": "418fcdaae7fb8c155042ae49a0999ed95e651b1b5f1e51ec6463412da63dedcf",
     "skills/exhaustive-repo-cleanup-audit/SKILL.md": "2ea6eb4169b424ced335d2648289e901be5e9561b54e95f06eba34e980a4b23c",
@@ -41,14 +41,14 @@
     "skills/kill-slop/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/kill-slop/LICENSE-icodecraft-anti-slop.txt": "317f16d49c7571f1c3b77736ba51a55339142bbc564efd67f7bd3eefc367d6e3",
     "skills/kill-slop/NOTICE.txt": "ca00314f004555b9533f027bfecf1b181549fbc8d763754a1afe2dfe45224cbb",
-    "skills/kill-slop/SKILL.md": "49b60b328bbd55c4092f66c1d7d6d7ae047c33f0a1a8de64a113b5d7069135b0",
+    "skills/kill-slop/SKILL.md": "046b52a7975d2e022cb64352a059976f18bbedde1c91eb89d19b4e0d1ebafc25",
     "skills/kimi-cli-orchestrator/SKILL.md": "f36e00ddf91c0a78f54d5ef9de35030513105fcb94f6e37a8def7d6326484bb3",
     "skills/layered-testing-executor/SKILL.md": "b0d8a1d33d2861941cf7c9f55dd79408b446206206e9dddbf114fdf290875e71",
     "skills/layered-testing-executor/assets/evidence-note.md": "93759f9d4219c4646b123eddc96c0115228d1d1aa1959ca3e09fd8cbeebcc294",
     "skills/layered-testing-executor/references/seam-probes.md": "bc6c4edacf82316e01181162dd0127dba3e5767872805af15ebca3188f1e4583",
     "skills/layered-testing-executor/references/test-selection.md": "eb849e0bb9db0bcecd76dc744f78c9bd36b03a883fec6652cdbb6f449dded111",
     "skills/legacy-code-change/SKILL.md": "5c4c687beb43d6f7143d684ce9a4effb84bbc699d1734f38b6fd5a6db87b8fce",
-    "skills/pragmatic-engineering/SKILL.md": "84a1c57f66c07d94db66a7337664b37c4c60ccb058e0a92d3812cd70b3e674f0",
+    "skills/pragmatic-engineering/SKILL.md": "454f0e062007ce18bee08fc06430c9bac0f547401724249fb56bf199b826e78f",
     "skills/pragmatic-engineering/references/ambitious-missions.md": "47657be0d6156bbd3b13affa797c44b42f3f8a988b8c803459b5113216f8cea6",
     "skills/pragmatic-engineering/references/locate-the-owner.md": "5bd0fc81484ee6b98e1af8570bc8f8d7dfabe0ba1a0cccb6268ab1bf12363b61",
     "skills/pragmatic-engineering/references/slicing.md": "28b07bd780dd1d987c41c0a122fb70460fa90652294864801f6a3427377b0b16",
@@ -84,10 +84,10 @@
     "skills/testing-e2e-playwright/references/PLAYWRIGHT_PATTERNS.md": "a4ee2aff5ab9c19f9eaf9c7f5cdc3c592a47023312e7bbb0e25e60a26e8fde5a",
     "skills/testing-e2e-playwright/scripts/with_server.py": "e301e3721d21bf0c4b790e9f84e2b2fdfa4373dd6153b6b626be2a6de53eaf1e",
     "skills/testing-e2e-playwright/tests/test_with_server.py": "f3d876123afff4b31f354704db827d5195595abe7348ed98bad9c07385d7bbbf",
-    "skills/windows-shell-interop/SKILL.md": "04debcd6fab09b015f83e27094773b443758d01e39d7fd653ecd4e74ab91afae",
+    "skills/windows-shell-interop/SKILL.md": "d0cf0cb21a732548785310002e0fdbc4e311c5560db8298520338f7e5b2cb811",
     "skills/windows-shell-interop/references/encoding_fix_ladder.md": "50068dec18cd95891fb1ca474337365e5a7ab86b5633025ed33a2649399ec737",
-    "skills/windows-shell-interop/references/shell_equivalents_cheatsheet.md": "65af3001e0ba7490b314cf35993da9a817188653f9f5bdcd7010dcf0020b4999",
-    "skills/worktree-lifecycle/SKILL.md": "998479a7c1c3277b3d9bdf02778b15b16926f1dd9db93dfff3fcdb850fb96420"
+    "skills/windows-shell-interop/references/shell_equivalents_cheatsheet.md": "f6b7f69b6d82c4fe68e9875ff915a84e2a475f138baf613cf9a181515f29f616",
+    "skills/worktree-lifecycle/SKILL.md": "1ab8b06027a9611bdfa31489511779d86e1eecee05816ab8f120d9276167ebe0"
   },
   "public_description_replacements": [
     "claude-code-orchestrator",
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "8960f56e49ff5f612052c28fe994e06efd3bc9d6"
+  "source_commit": "a7d6fe9bef19704ecd2dc8befe5273591ef31eb6"
 }
