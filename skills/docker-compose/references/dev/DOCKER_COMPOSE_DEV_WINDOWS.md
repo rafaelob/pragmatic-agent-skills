@@ -10,22 +10,16 @@
 - Dev Containers specification: https://containers.dev/implementors/spec/
 - VS Code Dev Containers: https://code.visualstudio.com/docs/devcontainers/containers
 
-## WSL2 filesystem performance
+## Source on the Windows drive
 
-Source code location determines I/O performance:
+Run `docker` and `docker compose` from Windows directly, never through `wsl` or `bash`: WSL is only Docker Desktop's engine, and the source stays on the Windows drive.
 
-| Location | Path example | Performance | Notes |
-|----------|-------------|-------------|-------|
-| WSL2 native | `/home/user/project` | Native Linux speed | Source leaves the Windows drive |
-| Windows via WSL | `/mnt/c/Users/.../project` | Slower; measure it | 9P filesystem bridge |
-| Windows native | `C:\Users\...\project` | N/A for containers | Must go through WSL |
-
-This is a trade-off to measure, not a rule. Start with the source where the project already lives, and keep dependencies and build output in named volumes (see "Volume patterns for Windows"). For reloads, choose one per path:
+A bind mount from the Windows drive is slower than the engine's own filesystem, so keep dependencies and build output in named volumes (see "Volume patterns for Windows"). For reloads, choose one per path:
 
 - Compose Watch `sync`, with no bind mount on that path. The service needs `build`. Compose does not monitor a `sync` path that a bind mount also covers: it warns "this path won't be monitored" (https://github.com/docker/compose/blob/main/pkg/compose/watch.go, read 2026-11-03).
 - A bind mount, with the application's own file watcher set to polling, because no file change events reach the container for a source on the Windows drive.
 
-Edit a source file and check that the running application changed. Move the source into the distro only if a measured reload or build is still too slow. Docker recommends the Linux filesystem for bind mounts, because performance is much higher there and Linux containers receive file change events only for files stored there (https://docs.docker.com/desktop/features/wsl/best-practices/, read 2026-11-03). The cost is that the working copy leaves the Windows drive and the native tools that work on it.
+Edit a source file and check that the running application changed. Linux containers receive file change events only for files stored in the Linux filesystem (https://docs.docker.com/desktop/features/wsl/best-practices/, read 2026-11-03), which is why a bind mount needs polling here. If a measured reload is still too slow, use Compose Watch and named volumes for more paths; do not move the source into a WSL distro.
 
 ## Compose Watch configuration
 
@@ -120,7 +114,7 @@ services:
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| Slow hot reload (>5s) | Source on NTFS via /mnt/c | Named volumes for dependencies and build output, Compose Watch for source; if a measurement still shows it too slow, weigh moving source to WSL2 native FS |
+| Slow hot reload (>5s) | Bind mount from the Windows drive | Named volumes for dependencies and build output, Compose Watch for source |
 | `\r: not found` in shell scripts | Windows CRLF line endings | Add `.gitattributes` with `eol=lf` |
 | Permission denied on bind mount | Windows 777 permissions | Use `chmod` in Dockerfile, run as specific UID |
 | Container can't reach host DB | Using `localhost` | Use `host.docker.internal` |

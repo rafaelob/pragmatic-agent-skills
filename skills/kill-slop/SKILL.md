@@ -48,11 +48,11 @@ Delete only code proven dead: no production path reaches it. Search with `git gr
 
 ## Design questions
 
-Use callers to decide whether a wrapper earns its place and `codebase-design` for a real boundary decision. Apply the same deletion proof to the result.
+Whether a wrapper earns its place: look at its callers, then `pragmatic-engineering`, "Red flags". A real boundary decision: `codebase-design`. Apply the same deletion proof to the result.
 
 ## User intent wins
 
-Honor explicit requests for more structure. Otherwise prefer the minimum.
+Honor explicit requests for more structure.
 
 ## File shape
 

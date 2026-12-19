@@ -42,4 +42,4 @@ Before changing unfamiliar code, find the owner, its caller, the contract and th
 
 ## Red flags
 
-Reuse existing mechanisms. Keep an abstraction only if it isolates real variation, enables a needed test or removes duplicate knowledge. Cut speculative hooks, single-value flags, shims or versioned copies without consumers, unpromoted spikes and stale comments. Avoid drive-by refactors and changes without a runnable intermediate step. Simplicity never skips required tests or safety checks. Use `kill-slop` for proven extras.
+Reuse existing mechanisms. Keep an abstraction only if it isolates real variation, enables a needed test or removes duplicate knowledge. Cut speculative hooks, single-value flags, shims or versioned copies without consumers, unpromoted spikes and stale comments. Avoid changes without a runnable intermediate step. Simplicity never skips required tests or safety checks. Use `kill-slop` for proven extras.

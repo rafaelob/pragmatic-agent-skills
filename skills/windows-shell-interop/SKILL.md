@@ -4,7 +4,7 @@ description: "Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.10.4"
+  version: "1.11.0"
   category: infrastructure
   subcategory: developer-environment
   vendor: universal
@@ -37,20 +37,39 @@ metadata:
 
 # Resolve the execution boundary first
 
-Identify the interpreter, working directory, filesystem and process domain: PowerShell, cmd, Git Bash, WSL or container. Do not pass a Windows path to a Linux tool as though it were a Linux path. Shared visibility of files is not shared process, credential, lock or dependency state.
+Identify the interpreter, working directory, filesystem and process domain: PowerShell, cmd, Git Bash or container. Do not pass a Windows path to a Linux tool as though it were a Linux path. Shared visibility of files is not shared process, credential, lock or dependency state.
 
-Prefer native Windows tooling over WSL. Where a project's own scripts still run in WSL, one command name can resolve to two programs: inside WSL, `pwsh` is the distro's Linux PowerShell and `pwsh.exe` is Windows PowerShell 7 through interop. On Windows itself, PowerShell 7 may be a Microsoft Store install reached only through an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, with no `C:\Program Files\PowerShell\7` — probe with `Get-Command pwsh`, never a guessed install path; but a scheduled-task action needs that alias spelled out (`references/shell_equivalents_cheatsheet.md`, "Scheduled tasks"). A Windows script that drives Windows tools runs as `pwsh.exe -NoProfile -File <script>` with a Windows-style `-File` path (`wslpath -w` from a Linux absolute path). A Windows SDK executed by a Linux interpreter over a `/mnt/*` path reads through 9P: measured minutes per call, not a universal SLA — do not run it that way for anything latency-sensitive.
+Run every step natively on Windows, never through `wsl`: WSL is there only as Docker Desktop's engine. Call `docker` and `docker compose` directly, never through `wsl` or `bash`. Use Git Bash only where a step truly needs POSIX, such as a Git hook. PowerShell 7 may be a Microsoft Store install reached only through an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, with no `C:\Program Files\PowerShell\7` — probe with `Get-Command pwsh`, never a guessed install path; but a scheduled-task action needs that alias spelled out (`references/shell_equivalents_cheatsheet.md`, "Scheduled tasks"). A PowerShell script runs as `pwsh -NoProfile -File <script>` with a Windows path.
 
 Prefer native file operations or direct argv. For complicated shell logic, use an owned script with an explicit target rather than nested quoting. Keep file encoding explicit where needed and inspect pipe/console behavior instead of assuming one encoding for every Windows process: a Python script run bare on Windows inherits the console's code page (often cp1252), so `UnicodeEncodeError` and mojibake on non-ASCII output are console-encoding symptoms, not a broken string — run it as `python -X utf8 script.py` instead of `python script.py`.
 
 Preserve the actual child exit code before formatting output. Catch only an expected condition that has a valid recovery; file absence and access denied are different. Do not use empty catch blocks, trailing successful commands or shell pipelines to conceal failure.
 
+## Find files and read logs without a shell
+Starting a shell is the slow part, not the command. Start to finish on a saturated 24-core host (median of 7 interleaved rounds, 2026-12-18; the child itself used 0 to 31 ms of CPU):
+
+| Route | Seconds |
+|---|---|
+| Executable started directly, no shell | 5.6 |
+| Git Bash | 20 |
+| pwsh 7 | 21.5 |
+| pwsh 7 with a native pipeline | 32 |
+| Windows PowerShell 5.1 | 32 |
+| Git Bash with `tail \| grep \| cut` | 75 |
+
+1. Use the runtime's own read, grep and glob tools first: they start no shell. Read the end of a log with an offset, not `tail`.
+2. In a repository, ask the index: `git ls-files "*.py"`, `git grep -n <text>`. For untracked files use `rg --files -g "*.py" <folder>` or `rg -n <text> <folder>`; both skip what `.gitignore` names, and an ignored folder is searched only when you name it.
+3. Never `Get-ChildItem -Recurse`, `find`, `grep -r` or `rglob` over a repository root, profile or drive: they enter `node_modules`, `.venv` and worktrees. Measured: the index listed 31,389 files in 7 s, while a recursive listing of the same folder ran for more than 5 h.
+4. When a shell is needed, one call carries the whole step, each command a single executable (`rg -m 20 <text> <log>`): no pipe into a filter, no word `env`, no `sleep`, no second shell inside it. What costs is the number of process creations in series, each 0.1 to 19 s (median 4.3 s) on that host whatever the image. A Claude Code Bash call makes 4 (wrapper bash, conhost, bash, program) and a PowerShell call 4 (cmd, conhost, chcp, pwsh); each pipe stage or `env` adds 2.
+5. No shell is cheap: pwsh costs 0.4 to 0.9 s of CPU per start, and an MSYS pipe is the slowest row above. Save calls instead of looking for a faster shell.
+
 ## Traps measured on this kind of host
 - Git Bash (MSYS) rewrites an argument that starts with `/` into a Windows path: `tasklist /FI ...` and a value like `/root/x` arrive as `C:/Program Files/Git/...`, and the command fails or writes the wrong value quietly. Run Windows tools from PowerShell, or prefix that one command with `MSYS_NO_PATHCONV=1`, and read the result back.
+- In PowerShell and cmd, a bare `bash` is the WSL launcher (`C:\Windows\system32\bash.exe`), not Git Bash: never call it. A step that needs POSIX names Git Bash by its full path.
 - Stopping a shell (a tool timeout, a task stop, `timeout N` in Git Bash) does not stop the processes it started: a dev server keeps its port. Python's `subprocess.run(..., timeout=N)` around `uv`, `cmd` or `pwsh` is the same: it kills the wrapper and the real `python.exe` runs on. Use `Popen` and end its tree on timeout. Record the PID of what you launched, confirm it is still yours (same process start time), stop its tree (`taskkill /PID <pid> /T /F`), then confirm the port is free (`Get-NetTCPConnection -LocalPort <n>`). Never kill by port or name alone (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall`): that process may belong to someone else.
 - `python -m <module> --help` runs the module: one without an argument parser starts its real work (measured: a live crawl that rewrote 5.6 GB). Read its `__main__` first.
-- Do not start `pwsh` inside `pwsh`: run the command directly, since each extra shell costs about 0.28 CPU-s and 61 MB (measured 2026-12-16/17). When a child `pwsh` is needed, always pass `-NoProfile`.
-- Do not list every process (`Get-CimInstance Win32_Process`, `tasklist`) or recurse a whole tree in a loop to find one thing: wait on the PID you started (`Wait-Process -Id <pid>`, or the runtime's own wait) and search bounded roots.
+- Do not start `pwsh` inside another shell for a plain executable: run it directly, since each extra shell costs about 0.28 CPU-s and 61 MB (measured 2026-12-16/17). When a child `pwsh` is needed, always pass `-NoProfile`.
+- Do not list every process (`Get-CimInstance Win32_Process`, `tasklist`) to find one thing: wait on the PID you started (`Wait-Process -Id <pid>`, or the runtime's own wait).
 - On a timeout, check before retrying: the actual shell version (`$PSVersionTable.PSVersion`; the `powershell` name can be 5.1 while `pwsh` is 7), the surviving process tree (a census by PID and start time), and the command's effects (files written, remote objects created). A retry on top of a half-applied command duplicates its side effects. CLI-specific recoveries belong to the runtime CLI interop guidance.
 - Text with backslash escapes or non-ASCII goes into a file through the runtime's file-writing tool, not a heredoc or `echo`: the shell layer may rewrite both.
 - A commit message or PR body that quotes code or spans lines breaks differently in each shell: Git Bash runs backticks, PowerShell eats them, and a PowerShell here-string sent through Git Bash is mangled. Pass it as a file (`git commit -F <file>`, `gh … --body-file <file>`); the measured cases are in `references/shell_equivalents_cheatsheet.md`.
