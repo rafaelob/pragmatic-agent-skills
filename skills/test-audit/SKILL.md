@@ -4,7 +4,7 @@ description: "Use when a test's value is in doubt or to audit and prune low-valu
 license: Apache-2.0
 metadata:
   author: rafael
-  version: "1.5.0"
+  version: "1.5.1"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -32,22 +32,12 @@ This skill owns the pruning of tests that already exist: hunt the ones that rest
 
 An audit hunts existing tests that match one; `tdd`'s gate refuses a new test that matches one, and reads this list as the single authority.
 
-- probes with no assertion, written to touch lines;
-- a value compared with itself, or a copier that mirrors its own input;
-- fixtures, inventories, manifests or export lists copied from the source they check;
-- greps over source, imports or literal strings in place of running the behavior, and assertions about prose, docs, metadata or trivial mechanics (a getter, a default, an enum value);
-- tests about tests, or written only to raise a count or a coverage number;
-- private-predicate or call-shape tests already covered at the real boundary;
-- the same contract invoked twice;
-- per-adapter replays of a shared helper's tests;
-- tests that exist only to keep a test-only export, global or wrapper alive, and production code whose only callers are tests;
-- expected values produced by the code under test;
-- mocks that implement the behavior being asserted, or one identical mock standing in for different APIs;
-- fixtures that supply the ordering, receipt or callback the owner should produce, or persistence asserted against a store the path never writes;
-- capability tests that restate declared flags without exercising the delivery the flag promises;
-- negative controls that pass for an unrelated reason, such as a denial from a different guard or a rejection the path never reaches;
-- gates that report PASS having examined nothing (empty input, zero tests collected, zero items scanned) or that turn a skip or a timeout into green;
-- names or setups that promise more than the input exercises.
+- assert nothing independent: probes with no assertion, written to touch lines; a value compared with itself or a copier that mirrors its own input; expected values produced by the code under test; tests about tests, or written only to raise a count or a coverage number;
+- restate the source: fixtures, inventories, manifests or export lists copied from it; greps over source, imports or literal strings in place of running the behavior; assertions about prose, docs, metadata or trivial mechanics (a getter, a default, an enum value); capability tests that restate declared flags without exercising the delivery the flag promises;
+- duplicate proof: private-predicate or call-shape tests already covered at the real boundary; the same contract invoked twice; per-adapter replays of a shared helper's tests;
+- keep a test-only seam alive: tests that exist only to keep a test-only export, global or wrapper alive, and production code whose only callers are tests;
+- fake the owner: mocks that implement the behavior being asserted, or one identical mock standing in for different APIs; fixtures that supply the ordering, receipt or callback the owner should produce; persistence asserted against a store the path never writes;
+- pass for the wrong reason: negative controls that pass for an unrelated reason, such as a denial from a different guard or a rejection the path never reaches; gates that report PASS having examined nothing (empty input, zero tests collected, zero items scanned) or that turn a skip or a timeout into green; names or setups that promise more than the input exercises.
 
 ## Value bar
 
@@ -67,19 +57,12 @@ Keep a test that independently enforces a public API, protocol, config, migratio
 
 Static or slow is not a deletion reason. A test that resembles the implementation may be the independent contract; prove otherwise before removing it.
 
-## Discovery
+## Procedure
 
-Read-only, with evidence reported before any edit. A few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns.
-
-Before deleting a candidate, state three things; a missing one means it is not ready:
+Read-only first, with evidence reported before any edit; a few high-confidence candidates beat a large speculative inventory. Hunt the junk patterns across the surface. Before deleting a candidate, state three things; a missing one means it is not ready:
 
 - the coverage lost: the test's name and location, and the failure it can actually detect;
 - the proof that survives: the stronger owner-boundary test, or why none is needed;
 - the focused command that validates the deletion.
-## Edit shape
 
-One coherent owner-boundary batch. Delete test-only exports, globals, wrappers and dead production paths instead of keeping aliases. Move a retained regression to its canonical owner; fold repeated package or dependency assertions into one generic contract. Prefer net-negative production LOC. Never add a replacement test that restates the same implementation, and never delete uncertain candidates to raise a count.
-
-## Loop
-
-Discover across the surface, prune in one batch, run the delta. Do not edit while a test run is in flight in the same checkout. Run the smallest owner tests and their siblings with the repo's own runner; if you removed a source grep or manifest check, also run the script or dry-run that owns the real contract. Report what was removed with the three facts per deletion and the checks run with their exit status; a check that could not run, or examined nothing, is **UNVERIFIED**.
+Then prune in one coherent owner-boundary batch. Delete test-only exports, globals, wrappers and dead production paths instead of keeping aliases; move a retained regression to its canonical owner; fold repeated package or dependency assertions into one generic contract; prefer net-negative production LOC. Never add a replacement test that restates the same implementation, and never delete uncertain candidates to raise a count. Do not edit while a test run is in flight in the same checkout. Run the smallest owner tests and their siblings with the repo's own runner; if you removed a source grep or manifest check, also run the script or dry-run that owns the real contract. Report what was removed with the three facts per deletion and the checks run with their exit status; a check that could not run, or examined nothing, is **UNVERIFIED**.

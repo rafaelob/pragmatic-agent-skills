@@ -14,7 +14,7 @@ metadata:
   - architecture-review
   - commit-hygiene
   - user_level:advanced
-  version: "2.5.1"
+  version: "2.5.2"
   author: rafael
   category: code-quality
   subcategory: quality-validation
@@ -36,7 +36,7 @@ metadata:
 
 # Review the change, not your preferred rewrite
 
-Read the request, diff, affected contracts and available test evidence. Focus on behavior, safety, compatibility and maintenance problems introduced or exposed by this change. Review the actual candidate including relevant uncommitted changes; a HEAD label alone does not identify a dirty tree.
+Read the request, diff, affected contracts and available test evidence. Focus on behavior, safety, compatibility and maintenance problems introduced or exposed by this change. Identify requested behavior missing from the diff, even when the implemented code is correct. Review the actual candidate including relevant uncommitted changes; a HEAD label alone does not identify a dirty tree.
 
 For a finding, explain the location, plausible input or call path, incorrect result and why it matters. Separate a demonstrated defect, a hypothesis needing a check and an optional preference. No minimum finding count; at most five preferences (style nits). One fix round: after the fixes, re-check only the findings you raised, without opening a new review. Do not reject a correct idiomatic design because another design is fashionable.
 
@@ -50,3 +50,5 @@ Lead with the verdict and the material findings, then the limits: what you read 
 Report findings in the format the request asks for. [A finding example](assets/finding-example.md) and `assets/pr_review_template.md` are optional shapes; `references/CODE_REVIEW_CHECKLIST.md` is an optional Fowler smell baseline, consulted only when the change suggests one. For a defect whose cause the review can only suspect, use `diagnosing-bugs`; for proving the change is reachable end to end, use `layered-testing-executor`.
 
 When a change moves a check out of a lock or transaction, confirm each precondition it relied on is re-verified under that lock: a path, link, copy or claim can change in the gap.
+
+When you receive review feedback, verify it against the actual code before accepting it: confirm the cited location and the claimed behavior, and answer or decline a suggestion the code contradicts.

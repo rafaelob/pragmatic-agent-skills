@@ -4,7 +4,7 @@ description: "Use to remove unneeded code, dependencies, abstractions or dead co
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.8.0"
+  version: "1.8.1"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -46,25 +46,9 @@ Delete only code proven dead: no production path reaches it. Search with `git gr
 - Consolidate a versioned sibling (`x_v2`, `-new`, `-final`) only after proving it has no remaining consumer or external contract (API path, schema, migration, model ID, release).
 - Removing a path takes what only it used: its flags, modes, aliases, fallbacks, state, permissions and config. Verify the surviving flow, including what the deleted path assumed about navigation, permissions or persisted data.
 
-## Design questions
+## Shape of the diff
 
-Whether a wrapper earns its place: look at its callers, then `pragmatic-engineering`, "Red flags". A real boundary decision: `codebase-design`. Apply the same deletion proof to the result.
-
-## User intent wins
-
-Honor explicit requests for more structure.
-
-## File shape
-
-Edit the existing owner. Split only when your change worsens an existing navigation or mixed-concern problem, the extracted unit is cohesive and it fits a local pattern. Cohesion alone never justifies a split.
-
-## Diff against the asked result
-
-Justify extra files or helpers by the problem they solve. There is no fixed file budget.
-
-## Output
-
-If the request was ambiguous, say what you skipped.
+Whether a wrapper earns its place: look at its callers, then `pragmatic-engineering`, "Red flags"; a real boundary decision is `codebase-design`. Apply the same deletion proof to the result. Honor explicit requests for more structure. Edit the existing owner; split only when your change worsens an existing navigation or mixed-concern problem, the extracted unit is cohesive and it fits a local pattern (cohesion alone never justifies a split). Justify extra files or helpers by the problem they solve, with no fixed file budget. If the request was ambiguous, say what you skipped.
 
 ## Attribution
 
