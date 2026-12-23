@@ -4,7 +4,7 @@ description: "Use to change code that has no trusted tests (fix, feature or refa
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.3.0"
+  version: "1.3.1"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -61,10 +61,9 @@ the **smallest** behavior-preserving change that creates a testable boundary.
 
 Seam changes are **structural, never semantic**: same behavior, new boundary.
 
-### 3. Write the new behavior test before changing anything
+### 3. Add the new behavior under test
 
-Write and run the failing test at the real seam, implement only enough to make it green, then rerun
-the original characterization loop.
+Drive it with `tdd` at the real seam, then rerun the original characterization loop.
 
 If a pinned behavior conflicts with the intended result, decide explicitly whether it is a bug or a
 contract; never rewrite the pin silently. If no correct seam exists, record that architectural finding
@@ -76,11 +75,9 @@ Exercise the changed path against real collaborators at least once; a test-doubl
 unproven. Remove temporary harnesses, debugging, dead toggles and redundant characterization tests; keep
 tests that pin undecided behavior.
 
-Size the seam and the new-behavior test to the change, not to the whole legacy module.
+### 5. Keep the final diff clean
 
-### 5. Refactor green-to-green; keep the final diff clean
-
-Refactor with `refactoring-catalog` for named moves, tests after each. Keep behavior-preserving structure changes separable from behavior changes; separate commits when they help a bisect or let a reviewer read the risky one alone.
+Structure-only moves go through `refactoring-catalog`, tests after each. Keep them separable from behavior changes; separate commits when they help a bisect or let a reviewer read the risky one alone.
 
 ## Gotchas
 

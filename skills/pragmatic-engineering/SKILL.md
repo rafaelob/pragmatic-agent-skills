@@ -4,7 +4,7 @@ description: "Use when a trade-off needs a call (simplest thing, reversibility, 
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.3.0"
+  version: "1.3.1"
   category: domain-expertise
   subcategory: frameworks
   vendor: universal
@@ -36,7 +36,7 @@ If uncertainty changes the decision, use the cheapest observation that settles i
 
 ## Slice a larger mission, and locate before changing
 
-Split only where a consumer can verify a distinct result. Never shrink the requested outcome to fit the session. Keep it in the existing tracker and report partial delivery accurately. See [Slicing](references/slicing.md).
+Split only where a consumer can verify a distinct result. Identify the first result a consumer can exercise and the dependencies that actually block it. Never shrink the requested outcome to fit the session. Keep it in the existing tracker and report partial delivery accurately. See [Slicing](references/slicing.md).
 
 Before changing unfamiliar code, find the owner, its caller, the contract and the nearest test, and follow only that path. See [Locate the owner](references/locate-the-owner.md).
 

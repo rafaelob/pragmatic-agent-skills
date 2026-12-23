@@ -12,7 +12,7 @@ metadata:
   - seam
   - testability
   - interface-design
-  version: "1.6.0"
+  version: "1.6.1"
   author: coding-agent
   category: domain-expertise
   subcategory: frameworks
@@ -77,10 +77,10 @@ Good interfaces make testing natural without special arrangements:
 
 When applying this skill to a module or cluster:
 
-1. **Measure depth.** Apply the deletion test: if complexity vanishes on deletion, the module is shallow. Count how much a caller must know vs how much behaviour they get.
+1. **Measure depth** with the deletion test, and count how much a caller must know vs how much behaviour they get.
 2. **Classify dependencies.** Use the 4 categories in `references/deepening.md` (in-process / local-substitutable / remote-but-owned / true-external) to decide the testing approach.
-3. **Find the seam.** Decide where the interface lives — this is independent of what goes behind it. Justify it with evidence: a second adapter, independent volatility, an external contract, or a security boundary. A seam with none of those is speculative.
-4. **Validate.** Apply the interface-as-test-surface check: tests cross the same seam as callers. If tests need to reach past the interface, the module shape is wrong.
+3. **Find the seam.** Decide where the interface lives, independent of what goes behind it, and justify it with one of the reasons above.
+4. **Validate** that tests cross the same seam as callers.
 
 ## Checking for Shallow Modules
 
@@ -88,7 +88,8 @@ When asked to find or assess shallow modules, examine concrete candidates and ap
 
 ## Reference Files
 
-- Read `references/deepening.md` to deepen a cluster of shallow modules: 4 dependency categories, seam discipline, replace-don't-layer testing strategy.
+- Read `references/deepening.md` to deepen a cluster of shallow modules: seam discipline and the replace-don't-layer testing strategy.
+
 ## Attribution
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Original skill: `codebase-design`.

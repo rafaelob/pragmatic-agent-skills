@@ -72,7 +72,7 @@ folder, never a repository root, profile or drive.
 | Run and capture | `$o = cmd 2>&1` | `o=$(cmd 2>&1)` | `subprocess.run([...], capture_output=True, text=True, encoding="utf-8")` |
 | Exit code | `$LASTEXITCODE` | `$?` | `proc.returncode` |
 | Discard stderr | `cmd 2>$null` | `cmd 2>/dev/null` | `stderr=subprocess.DEVNULL` |
-| Chain on success | `cmd1 && cmd2` | `cmd1 && cmd2` | `if a.returncode == 0: ...` |
+| Chain on success | `cmd1 && cmd2` (PowerShell 7+ only; a parse error in 5.1: use `cmd1; if ($?) { cmd2 }`) | `cmd1 && cmd2` | `if a.returncode == 0: ...` |
 | Sequential regardless | `cmd1; cmd2` | `cmd1; cmd2` | two statements |
 | Is PID N alive? | `[bool](Get-CimInstance Win32_Process -Filter "ProcessId = $n")` | `tasklist //FI "PID eq $n" //NH \| grep -q $n` | `OpenProcess` + `WaitForSingleObject` (below) — **never `os.kill(pid, 0)`** |
 

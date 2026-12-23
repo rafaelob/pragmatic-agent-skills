@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.6.3"
+  version: "1.6.6"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -46,7 +46,7 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 | `invoke_subagent` | Spawn a concurrent child (asynchronous). Parent keeps working |
 | `define_subagent` | Transient custom child for this session; its arguments are in the live schema |
 | Child types | The built-in types and the agent files the runtime lists at spawn are the catalogue; each type's own description says what it is for. Read them live |
-| Workspace | `inherit` only: the child works in your checkout. The schema also lists `branch` (a git worktree made by this runtime) and `share`; pass neither, because a subagent gets no tree. A second writer needing its own checkout takes a linked git worktree itself |
+| Workspace | `inherit` only: the child works in your checkout. The schema also lists `branch` (a git worktree made by this runtime) and `share`; pass neither, because a subagent gets no tree. A second writer needing its own checkout gets a linked git worktree that the parent provisions before the brief (Playbook step 5) |
 | Agent files | `~/.gemini/config/agents/<n>.md` (or `.../agents/<n>/agent.md`); `.agents/agents/`; `plugins/*/agents/` |
 | Model | A card's `model` is a tier word: `inherit` (the session's model) or `flash`; never a model id (see "Model routing") |
 | Concurrency and depth | Children run concurrently in the background; the docs publish no parallel cap, and nesting depth is capped. Read both live |
@@ -55,24 +55,21 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 | Child identity | None of its own; whatever the brief grants it does as you |
 
 ## When to delegate
-- Look for parallelism at every plan and phase change: split independent investigations, implementations, tests and reviews into children with disjoint ownership when each gains speed, coverage or quality worth its brief and review, up to the concurrency limit only for work that is actually independent — never by routine, never as a quota. N children cost roughly N× the tokens, and children editing the same code at once conflict. Keep simple, sequential or interactive work yourself.
-- Pick the child the runtime lists by task type, at the best cost-benefit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier. Where the listed cards form a ladder, start at the cheapest that fits (§7). Otherwise a child that failed is re-briefed or replaced by another listed specialist. Never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Delegate per §7, up to the concurrency limit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier; never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Brief per §7. Tell a reviewer to report findings and not fix; a cleanup brief names the keep-set.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## Model routing
 - **Cards name a tier word, never a model id.** A card's `model` takes `inherit` (the session's model) or `flash`; an id or an unknown word makes the card vanish ("unknown agent"), and no setting remaps a tier. Read each card's own `model`: the cards that locate code or carry mechanical volume are `flash`, every other card is `inherit`.
-- **The session picks the model and the effort** (`--model`, `--effort`), and children spawned from it run on it. Cheap volume work is a separate agy session on the routine tier, not a `flash` child: hand it the brief like any delegated mission and treat its result as evidence.
+- **The session picks the model and the effort** (`--model`, `--effort`), and an `inherit` child runs on it; a `flash` card runs on the flash tier.
 - Which model id each tier resolves to, and which session model the owner chose for which kind of work, are perishable: read them in the machine provider-facts note and re-measure after an agy upgrade.
-
-## The brief is the mission
-Brief per §7: the goal and why it matters, the scope, the checks, the acceptance with the check that proves it, and the delivery shape. An independent reviewer is briefed to report findings and not fix. A cleanup brief names the keep-set beside what the child may remove.
 
 ## Playbook
 1. Spawn with `invoke_subagent`. Confirm the installed command before promising it.
 2. Keep working after dispatch; let the runtime's concurrency limit bound what you launch.
-3. Review returned files against acceptance, interfaces and risk within the child's brief. Accept evidence tied to the exact final artifact or configuration; rerun only when proof is missing, unbound or invalidated by a later change. If the SHA, scope or pertinent environment changed, the proof is dead and must be rerun.
+3. Review returned files against acceptance, interfaces and risk within the child's brief. Accept evidence tied to the exact final artifact or configuration; rerun only when proof is missing, unbound or invalidated by a later change.
 4. One mission per child. A child re-awakens on a message and continues in the session it already has, so send one only to correct or clarify THAT delivery — never for status, an acknowledgement, or work the acceptance did not cover. New work is a fresh `invoke_subagent`, even when a finished child already knows the project.
-5. Close the dispatch: it ends when the child's work is IN your tree and nothing of the child's is left outside it. Integrate and clean in the same pass. The child ran under your identity, so its scratch, branch and tree are yours to dispose of, with the cleanup tooling you use for your own work (the repository's declared tooling, else plain git), and only what the child created; a branch or tree of a child outside a row of its own is a defect to report, not a tree to keep. Two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it. Here the tooling maps every house to its own row, and a second house for the same row is refused unless the first holds an open PR.
+5. Close the dispatch: integrate the child's work into your tree and dispose of what it created (scratch, branch, tree) with your own cleanup tooling. Two children writing at once each need their own linked worktree, provisioned before the brief and named in it; with the tracker tooling each house is bound to its own row, and a second house for the same row is refused unless the first holds an open PR.
 
 ## Do not
 - Route Antigravity children through another runtime's spawn surface

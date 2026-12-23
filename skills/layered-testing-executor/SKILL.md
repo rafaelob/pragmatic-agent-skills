@@ -1,11 +1,11 @@
 ---
 name: layered-testing-executor
-description: "Use when a changed capability is ready to verify: tests to pick and run, seams to prove reachable, genuine zero vs unknown. Narrowest layer first. Not first failing test -> tdd."
+description: "Use when a changed capability is ready to verify: tests to pick and run, seams to prove reachable, genuine zero vs unknown. Not first failing test -> tdd."
 license: Apache-2.0
 compatibility: Any AI coding agent. Requires git diff or change description; collect mode also requires a runnable test toolchain.
 metadata:
   author: rafael
-  version: "1.8.0"
+  version: "1.8.2"
   category: process-automation
   subcategory: sop-workflows
   vendor: universal
@@ -47,7 +47,7 @@ For copy-only UI edits, verify rendered text, overflow or accessible name as rel
 Use the project's existing runner, lock and environment. Preserve exit status and runner summaries. A deliberately empty lint result may be valid; an empty test suite proves no behavior.
 
 ## Prove the seam, and keep zero distinct from unknown
-Trace the accepted entry point through the effect and any required readback. Count every boundary one real run proves and check separately only what it misses. Remember that code invoked solely in tests is not evidence of application wiring. A health endpoint cannot establish route registration.
+Trace the accepted entry point through the effect and any required readback. Count every boundary one real run proves and check separately only what it misses. Remember that code invoked solely in tests is not evidence of application wiring. A health endpoint cannot establish route registration. Read-only probes by stack are in [seam probes](references/seam-probes.md).
 
 Then keep the outcome's meaning. A check ends in one of three states:
 
