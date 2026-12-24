@@ -22,7 +22,7 @@
     "skills/diagnosing-bugs/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/diagnosing-bugs/LICENSE-mattpocock-skills.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
     "skills/diagnosing-bugs/NOTICE.txt": "58ec69842680d518ce4f6ad6179fd1406dd4823362e083205ffd25bce76eb4f6",
-    "skills/diagnosing-bugs/SKILL.md": "5761289590a6d9eb12b28dd0b8dbbcd5f63317d190213697a4d3e9ad0dc8f6b8",
+    "skills/diagnosing-bugs/SKILL.md": "23a324952c03c12fbea02b9fbc0d8dab4addb3625c4c2279ed7d0eff5dc51004",
     "skills/diagnosing-bugs/references/LOOP_TAXONOMY.md": "839a78d69b61fc3091366326364ceb4d711c02684241332ca8bc61fa9a7fab5b",
     "skills/diagnosing-bugs/scripts/hitl_loop_template.py": "31be8e1d1c4640728b240812a40c2b4d5a0b67c4ccc9406045eb2c1edc418b1c",
     "skills/docker-compose/SKILL.md": "9b9b52cc6746c4dec483dcfccc2c1bae439a3df45e13bdee37efff8120020aa6",
@@ -55,7 +55,7 @@
     "skills/refactoring-catalog/SKILL.md": "6a6bef28c889481485114d1686e964f049c7e9c5c76c3418c35acf5449c93d63",
     "skills/refactoring-catalog/references/AUTOMATED_REFACTORING_TOOLS.md": "afdf7a4910ec1e8716e49e821d14b9a8d0d1bd94252beb69bd3887850c688103",
     "skills/refactoring-catalog/references/REFACTORING_MOVES_REFERENCE.md": "7301e3072f5f358a9b3468871683428ece5fc1911c71a73d3245e003730b9416",
-    "skills/security-review/SKILL.md": "d73f3a50beca9c0cbb4458a20e88dd44c6c41e2282974a16b1f24e148c1a724f",
+    "skills/security-review/SKILL.md": "f96a4afb6c3f28cad476fc38d1af3ca492a6b2729fa71973ad6f123751042292",
     "skills/security-review/references/OWASP_TOP10_2025_CHECKLIST.md": "c10514b5b8eefb79a903e9c676addb37cadbf4ec0010cb4c07b474a1a2be6644",
     "skills/security-review/references/RATIONALIZATIONS_TO_REJECT.md": "e6b0dc91b32e39291f488892e14617251529950bb12805f34b3e02343f2f0ec8",
     "skills/security-review/references/SAST_DAST_TOOLING_GUIDE.md": "c01026d768f73c37170e28574e45098fad09cd6d3a027718122e7573d28efcbb",
@@ -84,7 +84,7 @@
     "skills/testing-e2e-playwright/references/PLAYWRIGHT_PATTERNS.md": "a4ee2aff5ab9c19f9eaf9c7f5cdc3c592a47023312e7bbb0e25e60a26e8fde5a",
     "skills/testing-e2e-playwright/scripts/with_server.py": "e301e3721d21bf0c4b790e9f84e2b2fdfa4373dd6153b6b626be2a6de53eaf1e",
     "skills/testing-e2e-playwright/tests/test_with_server.py": "f3d876123afff4b31f354704db827d5195595abe7348ed98bad9c07385d7bbbf",
-    "skills/windows-shell-interop/SKILL.md": "e94b323d37d89df6a12493c92fd8cdb2a8868d0a6ab21bd8a059e313fe14dff7",
+    "skills/windows-shell-interop/SKILL.md": "5ed7653769ae022e6b11daa2c2ba1fd1461666e8c647a3dafc27d584aa4770b2",
     "skills/windows-shell-interop/references/encoding_fix_ladder.md": "50068dec18cd95891fb1ca474337365e5a7ab86b5633025ed33a2649399ec737",
     "skills/windows-shell-interop/references/shell_equivalents_cheatsheet.md": "307299e0bfc6ef4751e702b7ad5a142d8a67f2ce4aad4b401341c48a5742bc81",
     "skills/worktree-lifecycle/SKILL.md": "45db6ef59fe51ffe4856267f0cffb48fd2ebda624df10397a19d975707631660"
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "1c0911eb619c251420b5e2dc75fc9438d54753fb"
+  "source_commit": "2774fecb375ef6a68f481e053e693fafe0bd5e62"
 }

@@ -4,7 +4,7 @@ description: "Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.11.3"
+  version: "1.11.4"
   category: infrastructure
   subcategory: developer-environment
   vendor: universal
@@ -39,19 +39,14 @@ metadata:
 
 Identify the interpreter, working directory, filesystem and process domain: PowerShell, cmd, Git Bash or container. A Windows path is not a Linux path, and shared files do not mean shared processes, credentials, locks or dependencies.
 
-Run every step natively, never through `wsl` (it is only Docker Desktop's engine): call `docker` and `docker compose` directly, and use Git Bash only where a step truly needs POSIX, such as a Git hook. A PowerShell script runs as `pwsh -NoProfile -File <script>` with a Windows path. PowerShell 7 may be a Microsoft Store install reached only through an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, with no `C:\Program Files\PowerShell\7`: probe with `Get-Command pwsh`, never a guessed path. A scheduled-task action needs that alias spelled out (`references/shell_equivalents_cheatsheet.md`, "Scheduled tasks").
+A PowerShell script runs as `pwsh -NoProfile -File <script>` with a Windows path. PowerShell 7 may be a Microsoft Store install reached only through an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, with no `C:\Program Files\PowerShell\7`: probe with `Get-Command pwsh`, never a guessed path. A scheduled-task action needs that alias spelled out (`references/shell_equivalents_cheatsheet.md`, "Scheduled tasks").
 
 Prefer native file operations or direct argv; for complicated shell logic, a script file rather than nested quoting. A Python script run bare on Windows inherits the console's code page (often cp1252), so `UnicodeEncodeError` and mojibake on non-ASCII output are console-encoding symptoms, not a broken string: run `python -X utf8 script.py`.
 
 Preserve the child's exit code before formatting output: an empty catch block, a trailing successful command or a pipeline hides a failure. File absence and access denied are different conditions.
 
-## Find files and read logs without a shell
-Starting a process, not the command, is the slow part on a loaded host: save calls instead of looking for a faster shell.
-
-1. Use the runtime's own read, grep and glob tools first: they start no shell. Read the end of a log with an offset, not `tail`.
-2. In a repository, ask the index: `git ls-files "*.py"`, `git grep -n <text>`. For untracked files use `rg --files -g "*.py" <folder>` or `rg -n <text> <folder>`; both skip what `.gitignore` names, and an ignored folder is searched only when you name it.
-3. Never `Get-ChildItem -Recurse`, `find`, `grep -r` or `rglob` over a repository root, profile or drive: they enter `node_modules`, `.venv` and worktrees (measured: 7 s for the index, more than 5 h for the recursive listing of the same folder).
-4. When a shell is needed, one call carries the whole step, each command a single executable (`rg -m 20 <text> <log>`): no pipe into a filter, no word `env`, no `sleep`, no second shell inside it.
+## Find files through the index
+Ask the index (`git ls-files`, `git grep`) or `rg <folder>`: a recursive listing of a repository root enters `node_modules`, `.venv` and worktrees (measured: 7 s for the index, more than 5 h for the recursive listing of the same folder).
 
 ## Traps measured on this kind of host
 
