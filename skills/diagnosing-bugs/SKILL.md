@@ -11,7 +11,7 @@ metadata:
   - regression
   - code-quality
   - user_level:intermediate
-  version: "1.6.1"
+  version: "1.6.2"
   author: coding-agent
   category: code-quality
   subcategory: analysis
@@ -30,7 +30,8 @@ metadata:
   upstream_path: skills/engineering/diagnosing-bugs/SKILL.md
   adaptation_summary: 'Adopted 1dab982: Phase 6 no longer hands off to a
     user-invoked sibling. House HITL is Python, not bash. Redact section is
-    ours-plus-upstream. Loop taxonomy and completion-gate wording stay house.'
+    ours-plus-upstream. Loop taxonomy and completion-gate wording stay house. The slowness
+    sentence is house text.'
   upstream_not_adopted:
     em-dash-sweep: Cosmetic 3216582; house keeps existing punctuation.
     Skill-tool phrasing: House names sibling skills in catalog kebab-case, never
@@ -46,7 +47,7 @@ metadata:
 
 Read the actual error, reported scenario and affected revision/configuration. Inspect relevant logs without exposing secrets or personal data. Reduce the symptom to a small repeatable check on the boundary that can reproduce it. A health check or import failure is not a reproduction of a wrong business result.
 
-Form a hypothesis with a predicted observation. Choose the next inspection or experiment that distinguishes plausible causes; do not change several unrelated things or rerun the same failing command without changing the hypothesis. Use a controlled schedule for a suspected race and representative measurement for a performance defect, rather than arbitrary sleeps or speculative optimization.
+Form a hypothesis with a predicted observation. Choose the next inspection or experiment that distinguishes plausible causes; do not change several unrelated things or rerun the same failing command without changing the hypothesis. Use a controlled schedule for a suspected race and representative measurement for a performance defect, rather than arbitrary sleeps or speculative optimization. For slowness, fix the number to reach (the user's, or the baseline before the regression, never an invented one) and the command that measures it; change one thing, measure again, and stop when it is reached or the remainder is explained.
 
 ## Useful regression
 When the defect is reproducible, strengthen the existing behavioral test that should have caught it and verify that it fails for the defect and passes after correction. Add a new test only when no existing test can be made sensitive to it: a regression test without a genuine gap in behavior coverage is noise. Avoid duplicating the same assertion across unit, service and browser layers unless each exposes a distinct failure boundary. Read `references/LOOP_TAXONOMY.md` only when the way to reproduce is unclear.
