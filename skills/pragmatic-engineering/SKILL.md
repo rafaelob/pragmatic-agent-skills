@@ -1,10 +1,10 @@
 ---
 name: pragmatic-engineering
-description: "Use when a trade-off needs a call (simplest thing, reversibility, tracer bullet, estimate, \"over-engineered?\") or a mission needs slicing. Removal -> kill-slop. Interfaces -> codebase-design."
+description: "Use when a trade-off needs a call (simplest thing, reversibility, tracer bullet, estimate, \"over-engineered?\") or a mission needs slicing. Removal -> kill-slop."
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.3.1"
+  version: "1.3.2"
   category: domain-expertise
   subcategory: frameworks
   vendor: universal

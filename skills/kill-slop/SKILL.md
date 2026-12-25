@@ -1,10 +1,10 @@
 ---
 name: kill-slop
-description: "Use to remove unneeded code, dependencies, abstractions or dead code, with proof; keep behavior. Not junk files. Module shape -> codebase-design. Trade-off -> pragmatic-engineering. PRs -> code-review"
+description: "Use to remove unneeded code, dependencies, abstractions or dead code, with proof; keep behavior. Not junk files. Module shape -> codebase-design."
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.8.1"
+  version: "1.8.2"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -36,19 +36,21 @@ metadata:
 
 # Kill slop
 
-Keep the diff focused on the requested behavior. Leave unrelated repository cleanup outside this task.
+Keep the diff on the requested behavior. Unrelated cleanup stays out, and a repo-wide sweep needs an explicit "remove dead code" request.
 
 ## Dead code
 
-Delete only code proven dead: no production path reaches it. Search with `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations; a search with no hits is a lead, not the proof. Then rule out what a search misses (the list below) and any external contract, and keep the tests green after the deletion. The project's own checker (unused-import/variable lint rules, `vulture`, `knip`, a compiler's `noUnused*` flags) may nominate candidates but is not required and never authorizes "delete everything flagged"; use the project's declared tooling, never a `uvx`/`npx`/`dlx` stand-in. A candidate you cannot prove stays, and the gap is reported as UNVERIFIED: unknown is never treated as dead. Go repo-wide only on an explicit "remove dead code" request.
+Delete only what is proven dead: no production path reaches it.
 
-- Check before deleting: dynamic dispatch/reflection (`getattr`, registries, plugin entry points), CLI/HTTP route registration, pytest fixtures/conftest, `__all__`/public re-exports, framework hooks/templates/serialization/ORM fields, and any installed or vendored payload that a generator or installer owns.
-- Consolidate a versioned sibling (`x_v2`, `-new`, `-final`) only after proving it has no remaining consumer or external contract (API path, schema, migration, model ID, release).
-- Removing a path takes what only it used: its flags, modes, aliases, fallbacks, state, permissions and config. Verify the surviving flow, including what the deleted path assumed about navigation, permissions or persisted data.
+1. Search with `git grep -n --untracked` (or `rg -F --hidden --no-ignore-vcs -g '!.git'`) across the repo, config, `.github/`, entrypoints and registrations. No hits is a lead, not the proof.
+2. Rule out what a search misses: dynamic dispatch and reflection (`getattr`, registries, plugin entry points), CLI and HTTP route registration, pytest fixtures and conftest, `__all__` and public re-exports, framework hooks, templates, serialization, ORM fields, and any installed or vendored payload a generator or installer owns. Then any external contract.
+3. Delete with it what only it used: flags, modes, aliases, fallbacks, state, permissions and config. Verify the surviving flow and keep the tests green.
+
+The project's own checker (unused-import rules, `vulture`, `knip`, `noUnused*`) may nominate candidates and never authorizes deleting everything it flags; never bring one in through `uvx`, `npx` or `dlx`. A candidate you cannot prove stays, reported as UNVERIFIED. Merge a versioned sibling (`x_v2`, `-new`, `-final`) only after proving it has no consumer or external contract (API path, schema, migration, model ID, release).
 
 ## Shape of the diff
 
-Whether a wrapper earns its place: look at its callers, then `pragmatic-engineering`, "Red flags"; a real boundary decision is `codebase-design`. Apply the same deletion proof to the result. Honor explicit requests for more structure. Edit the existing owner; split only when your change worsens an existing navigation or mixed-concern problem, the extracted unit is cohesive and it fits a local pattern (cohesion alone never justifies a split). Justify extra files or helpers by the problem they solve, with no fixed file budget. If the request was ambiguous, say what you skipped.
+A wrapper earns its place through its callers (`pragmatic-engineering`, "Red flags"); a real boundary decision is `codebase-design`. Edit the existing owner. Split a file only when your change worsens a mixed-concern problem it already has, the extracted unit is cohesive and the split fits a local pattern. Each extra file or helper names the problem it solves. Honor an explicit request for more structure. If the request was ambiguous, say what you skipped.
 
 ## Attribution
 

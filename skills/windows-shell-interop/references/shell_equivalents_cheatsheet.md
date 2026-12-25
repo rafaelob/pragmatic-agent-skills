@@ -4,7 +4,7 @@ Same operation, three vehicles. The **Python file** column is the portable answe
 the operation is non-trivial, needs structured data, or must run identically on another OS.
 
 The Git Bash column is for a script that is already Bash, not a reason to start one: to read or find
-files use the runtime's own tools first ("Find files and read logs without a shell" in `SKILL.md`).
+files use the runtime's own tools first ("Paths and shells" in `SKILL.md`).
 
 Assume PowerShell 7+ (`pwsh`). Assume the Python column lives in a `.py` file that starts with:
 
@@ -284,3 +284,7 @@ Is it heavy log/pipeline I/O?                        -> PowerShell or a .py file
 Does the payload contain both quote styles?          -> write a file; there is no portable inline form
 Will you run it more than twice?                     -> write a file
 ```
+
+## Integrity labels
+
+- A folder with an explicit Low mandatory integrity label makes every `.exe` under it start at LOW, because Windows takes the lower of the parent's level and the file's label: a `.venv\Scripts\python.exe` there cannot write `.git`, `%TEMP%` or the checkout (`No usable temporary directory found`, PermissionError 13) while `gh` and a system Python outside it work. `icacls` prints the label in the system language (pt-BR: `Rótulo Obrigatório\Nível Obrigatório Baixo`), so search its output for `(NW)`, never for `Mandatory`. Removing a stray label is a security-descriptor change: it needs the owner's order.

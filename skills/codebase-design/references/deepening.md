@@ -26,7 +26,7 @@ Third-party services (Stripe, Twilio, SendGrid, etc.) you do not control. The de
 
 ## Seam Discipline
 
-**Justify the seam before introducing a port.** Use the criteria under "Two adapters are evidence of a real seam, not a requirement for one" in `SKILL.md`: a second adapter is one sufficient reason, and independent volatility, an external contract or a security boundary are the others. A seam for a variation that might appear someday is indirection without leverage.
+**Justify the seam before introducing a port.** Use the criteria under "A seam needs a reason that exists today" in `SKILL.md`: a second adapter is one sufficient reason, and independent volatility, an external contract or a security boundary are the others. A seam for a variation that might appear someday is indirection without leverage.
 
 **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, used by its own unit tests) as well as the external seam at its interface. Do not expose internal seams through the external interface just because tests use them.
 

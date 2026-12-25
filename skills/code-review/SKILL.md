@@ -14,7 +14,7 @@ metadata:
   - architecture-review
   - commit-hygiene
   - user_level:advanced
-  version: "2.5.2"
+  version: "2.5.3"
   author: rafael
   category: code-quality
   subcategory: quality-validation
@@ -36,19 +36,17 @@ metadata:
 
 # Review the change, not your preferred rewrite
 
-Read the request, diff, affected contracts and available test evidence. Focus on behavior, safety, compatibility and maintenance problems introduced or exposed by this change. Identify requested behavior missing from the diff, even when the implemented code is correct. Review the actual candidate including relevant uncommitted changes; a HEAD label alone does not identify a dirty tree.
+Read the request, the actual candidate (relevant uncommitted changes included; a HEAD label does not identify a dirty tree), the affected contracts and the test evidence. Look for wrong behavior, safety, compatibility and maintenance problems this change introduces or exposes, and for requested behavior missing from the diff.
 
-For a finding, explain the location, plausible input or call path, incorrect result and why it matters. Separate a demonstrated defect, a hypothesis needing a check and an optional preference. No minimum finding count; at most five preferences (style nits). One fix round: after the fixes, re-check only the findings you raised, without opening a new review. Do not reject a correct idiomatic design because another design is fashionable.
+- **A finding** names the location, a plausible input or call path, the incorrect result and why it matters. Keep apart a demonstrated defect, a hypothesis that needs a check and an optional preference. No minimum count; at most five preferences. Do not reject a correct idiomatic design because another is fashionable.
+- **Tests:** ask which failure each new test detects, whether it runs production behavior and whether its expected result is independent. Flag brittle snapshots, mock-only assertions, incidental wording and duplicate layers. Do not demand a test because a file changed or a percentage dropped, and keep a genuinely required threshold until its owner changes it. Ask for one more check only for a concrete uncovered risk.
+- **Security boundary** (authentication, authorization, input handling, secrets): does it stop the case it must stop, an unauthorized caller, hostile input or a leaked value, on the real path? Depth belongs to `security-review`.
+- **A check moved out of a lock or transaction:** each precondition it relied on is verified again under that lock, because a path, link, copy or claim can change in the gap.
+- **One fix round:** after the fixes, re-check only the findings you raised.
 
-## Review tests for information
-Ask what failure each new test detects, whether it exercises production behavior, and whether its expected result is independent. Flag brittle snapshots, mock-only assertions, exact incidental wording, duplicate layers and unchanged trivial wrappers when they add no distinct protection. Do not demand another test merely because a file changed or a percentage dropped; preserve any genuinely required threshold until its owner changes it.
+## Report
+Lead with the verdict and the material findings, in the format the request asks for, then the limits: what you read and what you could not (an unreadable diff, tests not run, a branch that moved), each marked UNVERIFIED. A missing base, a diff that does not match its description or a tree you did not make dirty is reported, not guessed around. Readers may split a large diff by surface; whoever reports re-checks each finding against the code. A read-only review authorizes no edits, CI changes or remote scans, and does not replace the project's release decision.
 
-Request a targeted additional check only for a concrete uncovered risk. Evidence from a different environment cannot prove that environment's integration.
+When you receive review feedback, confirm the cited location and behavior in the code before you accept it; answer or decline a suggestion the code contradicts.
 
-Lead with the verdict and the material findings, then the limits: what you read and what you could not (an unreadable diff, tests not run, a branch that moved), each marked UNVERIFIED. A task or environment problem (a missing base, a diff that does not match its description, a tree you did not make dirty) is reported, not guessed around. For a change at a security boundary (authentication, authorization, input handling, secrets), ask whether it stops the case it must stop (an unauthorized caller, hostile input, a leaked value) on the real path; depth belongs to `security-review`. A large diff may be split by surface among readers when the runtime offers them; whoever reports answers for each finding and re-checks it against the code. A read-only review does not authorize edits, CI changes or remote scans. A review report is not a replacement for the project's release decision.
-
-Report findings in the format the request asks for. [A finding example](assets/finding-example.md) and `assets/pr_review_template.md` are optional shapes; `references/CODE_REVIEW_CHECKLIST.md` is an optional Fowler smell baseline, consulted only when the change suggests one. For a defect whose cause the review can only suspect, use `diagnosing-bugs`; for proving the change is reachable end to end, use `layered-testing-executor`.
-
-When a change moves a check out of a lock or transaction, confirm each precondition it relied on is re-verified under that lock: a path, link, copy or claim can change in the gap.
-
-When you receive review feedback, verify it against the actual code before accepting it: confirm the cited location and the claimed behavior, and answer or decline a suggestion the code contradicts.
+Optional shapes: [a finding example](assets/finding-example.md), `assets/pr_review_template.md`, and the smell baseline `references/CODE_REVIEW_CHECKLIST.md` when the change suggests one. For a cause you can only suspect, use `diagnosing-bugs`; to prove the change is reachable end to end, `layered-testing-executor`.
