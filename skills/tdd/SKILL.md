@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Use when about to write code and its tests for a feature or bugfix and no failing test exists yet: red-green-refactor. Pruning tests -> test-audit. Layers -> layered-testing-executor"
+description: "Use when writing a feature or bugfix with its tests and no failing test exists yet: red-green-refactor. Pruning tests -> test-audit."
 license: Apache-2.0
 metadata:
   tags:
@@ -11,7 +11,7 @@ metadata:
   - mocking
   - tracer-bullet
   - pytest
-  version: "1.8.1"
+  version: "1.8.2"
   author: coding-agent
   category: code-quality
   subcategory: quality-validation
@@ -35,17 +35,12 @@ metadata:
 
 # Test-driven development, not test-count development
 
-## Before writing a test
-Ask one question: which distinct regression does this case catch that the existing tests cannot? Name the observable behavior it protects at the real boundary (never through an export, flag or hook only a test needs) and the credible change that makes it fail. No answer, no case. Extend the existing test or table that owns that behavior instead of adding a near-copy. A case matching `test-audit`'s junk patterns fails unless it guards a contract on its own; one that breaks under a behavior-preserving refactor asserts implementation. Derive the expected result from a requirement, worked example, independent oracle or valid invariant, never by copying the production calculation. See [good and bad tests](references/tests.md) or [useful test examples](references/useful-test-examples.md) when unsure.
+1. **Name the regression.** Which distinct failure does this case catch, at the real boundary, that no existing test does? No answer, no case. Extend the test or table that owns the behavior instead of adding a near-copy; refuse a case that matches `test-audit`'s junk patterns or needs an export, flag or hook only a test uses. Take the expected result from a requirement, a worked example or an independent oracle, never from the production calculation.
+2. **See RED for the intended behavior.** A missing runtime, an unrelated import error or no tests collected is a setup problem, not useful RED. A bug's test fails on the pre-fix code, for the reason the bug exists, and passes after the fix; one regression at the owner boundary covers it. When the old failure cannot be reproduced, report that weaker evidence instead of claiming a RED nobody saw.
+3. **Implement the simplest change that passes**, one behavior at a time. Fake only what lies outside the assertion: do not mock away the persistence, authorization or transport the test claims to prove. Write no unit test for a framework primitive or a private helper.
+4. **Refactor while green**, with structural moves kept apart from changed behavior. Stop when the accepted behavior and the material risks are covered, not when every input has an example.
+5. **Run the delta**: the touched test file or `-k` expression and the regression it affects; the whole suite only when the user asks. Report command and rc of the RED and the GREEN you saw.
 
-Observe RED for the intended behavior. A missing runtime, unrelated import error or no tests collected is a setup problem, not useful RED. For a known bug, demonstrate the regression with the smallest representative input where feasible: the test must fail on the pre-fix code, for the reason the bug exists, and pass after the fix. One that never failed proves the mock, not the fix. When the pre-fix failure cannot be reproduced (the old environment is gone, or the failure is nondeterministic), say so as a weaker-evidence limit instead of claiming a red that was never observed. One regression at the owner boundary covers the bug; do not replay it at every layer it crosses.
+A spike may explore before its tests; verify its production contract before merge.
 
-Take one behavior at a time: no batch of speculative tests before the first behavior is implemented. Implement the simplest change that satisfies the case and existing contracts. Test doubles are useful at the boundary outside the assertion's scope; do not mock away the persistence, authorization or transport behavior you claim to test. See [when to mock](references/mocking.md) when the boundary is unclear. Do not unit-test framework primitives or private helpers.
-
-Refactor while green when a local change improves clarity or reduces current coupling. See [refactor candidates](references/refactoring.md) for concrete signals once tests are green. Keep structural moves distinguishable from changed behavior; no mandatory new architecture or reviewer for each rename.
-
-A spike may explore before its tests; verify its production contract before merge. Stop when accepted behavior and material risks are covered, not when every imagined input has an example.
-
-Run the delta (the new or touched test file or `-k` expression plus the regression it affects; the whole suite only when the user asks) and report the command and rc of the RED and the GREEN you observed.
-
-Which layers and real integrations a finished change owes, and how a skipped or empty run is reported, belong to `layered-testing-executor`; an unknown failure cause goes to `diagnosing-bugs`; code with no trusted tests, to `legacy-code-change`.
+Read only when unsure: [good and bad tests](references/tests.md), [useful examples](references/useful-test-examples.md), [when to mock](references/mocking.md), [refactor candidates](references/refactoring.md). For the layers and real integrations a finished change owes, use `layered-testing-executor`; for an unknown cause, `diagnosing-bugs`; for code with no trusted tests, `legacy-code-change`.

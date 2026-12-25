@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Use when designing a module interface (deep modules, small interfaces, seams) or deciding if a shallow module is deleted, inlined or deepened. Removal -> kill-slop. Moves -> refactoring-catalog"
+description: "Use when designing a module interface (deep modules, seams) or deciding if a shallow module is deleted, inlined or deepened. Removal -> kill-slop. Moves -> refactoring-catalog"
 license: Apache-2.0
 metadata:
   tags:
@@ -12,7 +12,7 @@ metadata:
   - seam
   - testability
   - interface-design
-  version: "1.6.1"
+  version: "1.6.2"
   author: coding-agent
   category: domain-expertise
   subcategory: frameworks
@@ -38,57 +38,25 @@ metadata:
 
 # Codebase Design — Deep Modules
 
-Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
+Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam and testable through that interface. A shallow module has a large interface over a thin, mostly pass-through implementation.
 
-## Deep vs Shallow
+## Principles
 
-A deep module has a small interface over a deep implementation; a shallow one has a large interface over a thin, mostly pass-through implementation (avoid). When designing an interface, ask:
-- Can I reduce the number of methods?
-- Can I simplify the parameters?
-- Can I hide more complexity inside?
+- **Depth belongs to the interface.** Fewer methods, simpler parameters, more complexity hidden inside. A deep module may be made of many small parts with **internal seams**; they are not part of the external one.
+- **The deletion test.** Imagine the module gone. If the complexity vanishes, it was a pass-through. If it reappears across N callers, the module was earning its keep.
+- **The interface is the test surface.** Callers and tests cross the same seam. A test that needs to reach _past_ the interface says the module has the wrong shape. Accept dependencies instead of creating them, and return results instead of changing shared state.
+- **A seam needs a reason that exists today:** a second adapter (typically production and a test stand-in), **independent volatility** (the two sides change for different reasons), **an external contract** (a protocol, schema or published API), or **a security boundary** (trust, authorization or tenancy changes across it, and collapsing it would erase the place the check belongs). A second implementation that might appear someday is not one.
 
-## Core Principles
+## Design a module or cluster
 
-**Depth is a property of the interface, not the implementation.** A deep module can be internally composed of many small, swappable parts — they just are not part of the external interface. A module can have **internal seams** (private to its implementation) as well as the **external seam** at its interface.
-
-**The deletion test.** Imagine deleting the module. If complexity vanishes, it was a pass-through and is earning nothing. If complexity reappears across N callers, it was earning its keep.
-
-**The interface is the test surface.** Callers and tests cross the same seam. If you want to test _past_ the interface, the module is probably the wrong shape.
-
-**Two adapters are evidence of a real seam, not a requirement for one.** A second adapter (typically production + test stand-in) proves something varies across the boundary, which is why it is the easiest justification to check. But it is one sufficient reason, not the only one. A seam is also justified by:
-
-- **independent volatility** — the two sides change for different reasons, on different cadences;
-- **an external contract** — the boundary is where a protocol, schema, or published API is honoured;
-- **a security boundary** — trust, authorization, or tenancy changes across it, and collapsing it would erase the place the check belongs.
-
-What is *not* a justification is a seam added because a second implementation might appear someday. Absent one of the reasons above, the seam is speculative — the cost is real now and the variation is hypothetical.
-
-## Designing for Testability
-
-Good interfaces make testing natural without special arrangements:
-
-1. **Accept dependencies, do not create them.** Inject the gateway into the function instead of constructing it inside.
-
-2. **Return results, do not produce side effects invisibly.** An observable return value tests directly; a mutation of shared state does not.
-
-3. **Small surface area.** Fewer methods = fewer tests needed. Fewer parameters = simpler test setup.
-
-## Design Workflow
-
-When applying this skill to a module or cluster:
-
-1. **Measure depth** with the deletion test, and count how much a caller must know vs how much behaviour they get.
-2. **Classify dependencies.** Use the 4 categories in `references/deepening.md` (in-process / local-substitutable / remote-but-owned / true-external) to decide the testing approach.
-3. **Find the seam.** Decide where the interface lives, independent of what goes behind it, and justify it with one of the reasons above.
+1. **Measure depth** with the deletion test: how much must a caller know, against how much behaviour it gets.
+2. **Classify the dependencies** with the 4 categories in `references/deepening.md` (in-process, local-substitutable, remote-but-owned, true-external); they decide the testing approach. Read it too for deepening a cluster and for the replace-don't-layer testing strategy.
+3. **Place the seam** and name its reason from the list above.
 4. **Validate** that tests cross the same seam as callers.
 
-## Checking for Shallow Modules
+## Check for shallow modules
 
-When asked to find or assess shallow modules, examine concrete candidates and apply the deletion test to each. A single caller, a single adapter or a thin wrapper is a lead, never proof: name what the boundary protects (volatility, contract, security, testability) and where its complexity would land without it. A caller count from `rg` misses dynamic dispatch, registrations, configuration and external consumers. For each candidate say delete, inline, deepen or keep, with that reason; this skill gives the design verdict and `kill-slop` owns the proof that a deletion is safe, so change code only when asked and delete through kill-slop's proof rules. Neither skill sets a size threshold for the verdict. A repo-wide ranked report of deepening opportunities is its own piece of work, not this check.
-
-## Reference Files
-
-- Read `references/deepening.md` to deepen a cluster of shallow modules: seam discipline and the replace-don't-layer testing strategy.
+Apply the deletion test to concrete candidates. A single caller, a single adapter or a thin wrapper is a lead, never proof: name what the boundary protects and where its complexity would land without it. A caller count from `rg` misses dynamic dispatch, registrations, configuration and external consumers. Say delete, inline, deepen or keep for each, with the reason; there is no size threshold. Change code only when asked, and delete through `kill-slop`'s proof rules. A repo-wide ranked report is its own piece of work.
 
 ## Attribution
 

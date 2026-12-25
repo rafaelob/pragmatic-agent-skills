@@ -13,7 +13,7 @@ metadata:
   - junk-files
   - filesystem-inventory
   - user_level:intermediate
-  version: "1.5.4"
+  version: "1.5.5"
   author: coding-agent
   category: code-quality
   subcategory: quality-validation
@@ -67,29 +67,12 @@ Removal:
 - **Rescue refs and parked worktrees, the path an audit most often mistakes for junk.** Never propose worktree, stash, reflog or gc cleanup; each is another writer's preserved work until its owner or the repo's docs say otherwise.
 - Never run or recommend `git clean -xdf`, or deleting `.git`, `.env*` or evidence folders.
 
-## Report Shape
+## Report
 
-```markdown
-# Cleanup Audit
-
-## Outcome
-- One line: removed (or would remove) N, candidates needing proof N, coverage complete or not, what could not be verified.
-
-## Coverage
-- Workspace, branch, date, command/tool path; git-visible and filesystem inventories.
-- Regular files read, bytes read, read/enumeration errors; explicit exclusions and why.
-
-## Removed (a question: Would remove)
-| Path | Tracked? | Proof (class or git grep, not fixture, not protected, not WIP) | Commit |
-
-## Candidates Needing Proof
-| Candidate | Type | Why suspicious | Proof still missing | Risk |
-
-## Stop Lines
-- What must not be deleted broadly.
-
-## Next Steps
-- Ordered, bounded increments with validation (dead code -> kill-slop).
-```
+1. **Outcome**, one line: removed (or would remove) N, candidates needing proof N, coverage complete or not, what could not be verified.
+2. **Coverage:** workspace, branch, date; files and bytes read, read and enumeration errors, exclusions and why.
+3. **Removed** (for a question, Would remove): path, tracked or not, proof, commit.
+4. **Candidates needing proof:** why suspicious, the proof still missing, the risk.
+5. **Stop lines** met, and next steps in bounded increments (dead code -> `kill-slop`).
 
 Before finishing, `git show --stat <removal commit>` lists exactly the tracked removals reported. An enumeration that returned zero files or failed on part of the tree is reported as not covered. A live worktree moves, so report count mismatches between passes.

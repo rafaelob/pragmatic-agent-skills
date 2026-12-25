@@ -1,10 +1,10 @@
 ---
 name: legacy-code-change
-description: "Use to change code that has no trusted tests (fix, feature or refactor): characterize, cut the smallest seam, red then green. Trusted tests, structure only -> refactoring-catalog. New code -> tdd."
+description: "Use to change code that has no trusted tests (fix, feature or refactor): characterize, cut the smallest seam, red then green. Trusted tests, structure only -> refactoring-catalog."
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.3.1"
+  version: "1.3.2"
   category: code-quality
   subcategory: quality-validation
   vendor: universal
@@ -27,65 +27,17 @@ metadata:
 
 # Legacy Code Change
 
-Legacy code is code without tests you trust. Cleaning it up first would refactor without a net, judging correctness against what you *think* it does: pin the behavior first, then change it.
+Legacy code is code without tests you trust. Pin the behavior first, then change it. With trusted tests in place, a structure-only change goes to `refactoring-catalog` and a behavior change to `tdd`; an unknown cause goes to `diagnosing-bugs` first.
 
-This skill starts from missing trust in the tests, whatever the change is: a fix, a feature or a restructuring request on untested code all begin here. Once the behavior is pinned, a structure-only change continues in `refactoring-catalog`. With trusted tests already in place, a structure-only request goes straight to `refactoring-catalog` and a behavior change to `tdd`. When the cause of a failure is unknown, use `diagnosing-bugs` first.
-
-## Workflow
-
-### 1. Characterize the observed behavior — quirks included
-
-At the real seam, pin only the behavior being changed and what it can reach. Run the real code on
-representative inputs and record what it actually returns; then cover reachable branches, boundaries and
-error paths. Mark deliberate quirks, such as `test_..._quirk_preserves_trailing_space`, instead of
-normalizing them.
-
-For wide output, use one golden-master/approval snapshot. Stop when the net covers the change and
-blast radius; do not characterize an entire module for a small fix.
-
-### 2. Cut a seam only when there is nowhere to observe from
-
-If an existing boundary already lets the test observe the behavior, use it and skip this step.
-Otherwise (logic buried in a long method that hits the database, the clock and the network), take
-the **smallest** behavior-preserving change that creates a testable boundary.
-
-- **Sprout.** Write the new behavior as a **new** function or class, fully
-  tested on its own, and call it from one line in the old code. The legacy mess
-  stays untouched; the new logic is born under test. Default choice.
-- **Wrap.** Rename the old method, create a new one with the original name that
-  calls the old one, and put the new behavior in the wrapper. Use when the new
-  behavior must run before/after the existing one on every call.
-- **Break a dependency**, minimally: extract an interface, parameterize a
-  constructor, extract-and-override in a test subclass, inject the clock. Only
-  as much as the test needs.
-
-Seam changes are **structural, never semantic**: same behavior, new boundary.
-
-### 3. Add the new behavior under test
-
-Drive it with `tdd` at the real seam, then rerun the original characterization loop.
-
-If a pinned behavior conflicts with the intended result, decide explicitly whether it is a bug or a
-contract; never rewrite the pin silently. If no correct seam exists, record that architectural finding
-instead of substituting a shallow test.
-
-### 4. Exercise real collaborators; Remove the temporary harness
-
-Exercise the changed path against real collaborators at least once; a test-double-only boundary is
-unproven. Remove temporary harnesses, debugging, dead toggles and redundant characterization tests; keep
-tests that pin undecided behavior.
-
-### 5. Keep the final diff clean
-
-Structure-only moves go through `refactoring-catalog`, tests after each. Keep them separable from behavior changes; separate commits when they help a bisect or let a reviewer read the risky one alone.
-
-## Gotchas
-
-- Control nondeterminism (clock, randomness, ordering) before pinning behavior.
-- Do not fix unrelated bugs while characterizing.
+1. **Characterize what it does today, quirks included.** Control the clock, randomness and ordering. At the real seam, run the code on representative inputs and record what it returns, then cover the reachable branches, boundaries and error paths of the behavior you will change and what it can reach, not the whole module. Name a deliberate quirk (`test_..._quirk_preserves_trailing_space`) instead of normalizing it. For wide output, use one golden-master snapshot. Do not fix unrelated bugs here.
+2. **Cut a seam only when there is nowhere to observe from.** Take the smallest change that creates a testable boundary; it is structural, never semantic.
+   - **Sprout** (default): write the new behavior as a new, tested function or class and call it from one line in the old code.
+   - **Wrap:** rename the old method and give its name to a new one that calls it, when the new behavior must run before or after every call.
+   - **Break a dependency**, only as much as the test needs: extract an interface, parameterize a constructor, extract-and-override in a test subclass, inject the clock.
+3. **Add the new behavior** with `tdd` at that seam, then rerun the characterization tests. When a pinned behavior conflicts with the intended result, decide explicitly whether it is a bug or a contract; never rewrite the pin silently. If no correct seam exists, record that finding instead of a shallow test.
+4. **Exercise the changed path against real collaborators** at least once: a boundary proven only with test doubles is unproven.
+5. **Clean up.** Remove temporary harnesses, debugging, dead toggles and redundant characterization tests; keep those that pin undecided behavior. Structure-only moves go through `refactoring-catalog` and stay separable from behavior changes.
 
 ## Attribution
 
-Practice vocabulary from Michael Feathers, *Working Effectively with Legacy
-Code* (2004) — characterization tests, seams, sprout and wrap. Approval/golden-master
-testing per Llewellyn Falco's approvals work.
+Practice vocabulary from Michael Feathers, *Working Effectively with Legacy Code* (2004): characterization tests, seams, sprout and wrap. Approval testing per Llewellyn Falco's approvals work.

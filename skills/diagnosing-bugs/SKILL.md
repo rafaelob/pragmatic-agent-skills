@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: "Use when something crashes, fails intermittently, returns the wrong result or becomes slow and the cause is unknown. Not proving a seam is wired -> layered-testing-executor."
+description: "Use when something crashes, fails intermittently, returns the wrong result or becomes slow and the cause is unknown."
 license: Apache-2.0
 metadata:
   tags:
@@ -11,7 +11,7 @@ metadata:
   - regression
   - code-quality
   - user_level:intermediate
-  version: "1.6.2"
+  version: "1.6.3"
   author: coding-agent
   category: code-quality
   subcategory: analysis
@@ -45,15 +45,14 @@ metadata:
 
 # Diagnose by discriminating evidence
 
-Read the actual error, reported scenario and affected revision/configuration. Inspect relevant logs without exposing secrets or personal data. Reduce the symptom to a small repeatable check on the boundary that can reproduce it. A health check or import failure is not a reproduction of a wrong business result.
+1. **Reproduce.** Read the actual error, the reported scenario and the affected revision and configuration; inspect logs without exposing secrets or personal data. Reduce the symptom to a small repeatable check at the boundary that shows it. A health check or an import failure does not reproduce a wrong business result. Read `references/LOOP_TAXONOMY.md` only when the way to reproduce is unclear.
+2. **Form a hypothesis with a predicted observation**, and run the experiment that separates the plausible causes. Never change several unrelated things at once, or rerun a failing command under the same hypothesis. A suspected race needs a controlled schedule, not a sleep.
+3. **For slowness**, fix the number to reach (the user's, or the baseline before the regression, never an invented one) and the command that measures it. Change one thing, measure again, and stop when it is reached or the rest is explained.
+4. **Fix the cause**, then check the original scenario and the directly related risk. Look for siblings only where the same mechanism applies; a bug is not a repository audit.
+5. **Leave one regression.** Strengthen the existing test that should have caught it, and see it fail for the defect and pass after the fix. Add a new test only when no existing one can be made sensitive to it, and never replay one assertion at every layer.
 
-Form a hypothesis with a predicted observation. Choose the next inspection or experiment that distinguishes plausible causes; do not change several unrelated things or rerun the same failing command without changing the hypothesis. Use a controlled schedule for a suspected race and representative measurement for a performance defect, rather than arbitrary sleeps or speculative optimization. For slowness, fix the number to reach (the user's, or the baseline before the regression, never an invented one) and the command that measures it; change one thing, measure again, and stop when it is reached or the remainder is explained.
+When you cannot reproduce, continue the static investigation and report the limit. Reasoning can show a defect; it does not show runtime recovery. Never manufacture a failing test unrelated to the symptom.
 
-## Useful regression
-When the defect is reproducible, strengthen the existing behavioral test that should have caught it and verify that it fails for the defect and passes after correction. Add a new test only when no existing test can be made sensitive to it: a regression test without a genuine gap in behavior coverage is noise. Avoid duplicating the same assertion across unit, service and browser layers unless each exposes a distinct failure boundary. Read `references/LOOP_TAXONOMY.md` only when the way to reproduce is unclear.
+Helpers may gather read-only evidence (logs of several services, bisect candidates); the hypothesis and the conclusion stay with you. Remove your temporary instrumentation. Report the cause with the observation that separates it from the others, the fix and its regression, and what was not reproduced; a cause held only by reasoning is UNVERIFIED.
 
-If reproduction is unavailable, continue useful permitted static investigation and report the limit. Static reasoning can demonstrate some defects, but it does not demonstrate runtime recovery. Do not manufacture a failing test unrelated to the symptom or claim a runtime fix from a plausible patch alone.
-
-After the correction, check the original scenario and directly related risk, then run applicable project gates. Search for siblings only when the same causal mechanism plausibly applies. Remove owned temporary instrumentation; retain the regression and a brief explanation in the current work item. Do not turn every bug into a whole-repository audit. Independent read-only evidence gathering (logs of several services, bisect candidates) may go to helpers when the runtime offers them; the hypothesis and the single-cause conclusion stay with you. Report the cause with the observation that discriminates it, the fix and its regression, and what was not reproduced; a cause held only by reasoning is marked UNVERIFIED.
-
-When the cause is already established, skip diagnosis and go straight to `tdd`; for a Windows-only path, quoting or encoding failure, use `windows-shell-interop`.
+When the cause is already established, go straight to `tdd`. For a Windows path, quoting or encoding failure, use `windows-shell-interop`.

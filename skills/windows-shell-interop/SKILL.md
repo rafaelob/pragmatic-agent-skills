@@ -1,10 +1,10 @@
 ---
 name: windows-shell-interop
-description: "Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 5.1 vs 7, or a path/quoting trap across PowerShell, Git Bash, cmd and Windows paths. Not Linux-only. Compose volumes -> docker-compose"
+description: "Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 5.1 vs 7, or a path or quoting trap across PowerShell, Git Bash, cmd and Windows paths."
 license: Apache-2.0
 metadata:
   author: coding-agent
-  version: "1.11.4"
+  version: "1.11.5"
   category: infrastructure
   subcategory: developer-environment
   vendor: universal
@@ -39,41 +39,37 @@ metadata:
 
 Identify the interpreter, working directory, filesystem and process domain: PowerShell, cmd, Git Bash or container. A Windows path is not a Linux path, and shared files do not mean shared processes, credentials, locks or dependencies.
 
-A PowerShell script runs as `pwsh -NoProfile -File <script>` with a Windows path. PowerShell 7 may be a Microsoft Store install reached only through an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, with no `C:\Program Files\PowerShell\7`: probe with `Get-Command pwsh`, never a guessed path. A scheduled-task action needs that alias spelled out (`references/shell_equivalents_cheatsheet.md`, "Scheduled tasks").
-
-Prefer native file operations or direct argv; for complicated shell logic, a script file rather than nested quoting. A Python script run bare on Windows inherits the console's code page (often cp1252), so `UnicodeEncodeError` and mojibake on non-ASCII output are console-encoding symptoms, not a broken string: run `python -X utf8 script.py`.
-
-Preserve the child's exit code before formatting output: an empty catch block, a trailing successful command or a pipeline hides a failure. File absence and access denied are different conditions.
-
-## Find files through the index
-Ask the index (`git ls-files`, `git grep`) or `rg <folder>`: a recursive listing of a repository root enters `node_modules`, `.venv` and worktrees (measured: 7 s for the index, more than 5 h for the recursive listing of the same folder).
+- **PowerShell script:** `pwsh -NoProfile -File <script>` with a Windows path. Find it with `Get-Command pwsh`, never a guessed path: a Microsoft Store install exists only as an alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`.
+- **Complicated shell logic:** a script file, not nested quoting. Prefer native file operations or direct argv.
+- **Python:** `python -X utf8 script.py`. A bare run inherits the console's code page (often cp1252), so `UnicodeEncodeError` and mojibake are console symptoms, not a broken string.
+- **Exit code:** keep the child's before you format output. An empty catch block, a trailing successful command or a pipeline hides a failure. File absence and access denied are different conditions.
+- **Find files** with `git ls-files`, `git grep` or `rg <folder>`, never a recursive listing of a repository root (measured: 7 s against more than 5 h).
 
 ## Traps measured on this kind of host
 
 **Paths and shells**
-- Git Bash (MSYS) rewrites an argument that starts with `/` into a Windows path: `tasklist /FI ...` and a value like `/root/x` arrive as `C:/Program Files/Git/...`, and the command fails or writes the wrong value quietly. Run Windows tools from PowerShell, or prefix that one command with `MSYS_NO_PATHCONV=1`, and read the result back.
-- In PowerShell and cmd, a bare `bash` is the WSL launcher (`C:\Windows\system32\bash.exe`), not Git Bash: name Git Bash by its full path.
-- Discard output to `$null` in PowerShell and `/dev/null` in Git Bash, never `nul`: in Git Bash `> nul` creates a real file named `nul` in the working directory; remove it from Git Bash with `rm nul`.
+- Git Bash (MSYS) rewrites an argument that starts with `/` into a Windows path: `tasklist /FI ...` and a value like `/root/x` arrive as `C:/Program Files/Git/...`. Run Windows tools from PowerShell, or prefix that one command with `MSYS_NO_PATHCONV=1`, and read the result back.
+- In PowerShell and cmd, a bare `bash` is the WSL launcher, not Git Bash: name Git Bash by its full path.
+- Discard output to `$null` in PowerShell and `/dev/null` in Git Bash, never `nul`: there `> nul` creates a real file, which Git Bash removes with `rm nul`.
 
 **Processes**
-- Stopping a shell (a tool timeout, a task stop, `timeout N` in Git Bash) does not stop the processes it started: a dev server keeps its port. Python's `subprocess.run(..., timeout=N)` around `uv`, `cmd` or `pwsh` is the same: it kills the wrapper and the real `python.exe` runs on; use `Popen` and end its tree on timeout. Record the PID of what you launched, confirm it is still yours (same process start time), stop its tree (`taskkill /PID <pid> /T /F`), then confirm the port is free (`Get-NetTCPConnection -LocalPort <n>`). Never kill by port or name alone (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall`): that process may belong to someone else.
-- On a timeout, check before retrying: the actual shell version (`$PSVersionTable.PSVersion`; `powershell` can be 5.1 while `pwsh` is 7), the surviving process tree, and the command's effects (files written, remote objects created). A retry on top of a half-applied command duplicates its side effects.
+- Stopping a shell (a tool timeout, `timeout N`, Python's `subprocess.run(..., timeout=N)` around `uv`, `cmd` or `pwsh`) does not stop what it started. Record the PID you launched, confirm it is still yours (same start time), stop its tree (`taskkill /PID <pid> /T /F`), then confirm the port is free (`Get-NetTCPConnection -LocalPort <n>`). Never kill by port or name alone (`Stop-Process -Name`, `taskkill /IM`, `pkill`, `killall`): it may belong to someone else.
+- After a timeout, check before a retry: the surviving process tree and what took effect (files written, remote objects created). A retry on top of a half-applied command duplicates it.
 - `python -m <module> --help` runs the module: one without an argument parser starts its real work (measured: a live crawl that rewrote 5.6 GB). Read its `__main__` first.
-- To wait for one process, use `Wait-Process -Id <pid>` or the runtime's own wait, not a listing of every process (`Get-CimInstance Win32_Process`, `tasklist`).
+- Wait for one process with `Wait-Process -Id <pid>` or the runtime's own wait, not a listing of every process.
 
 **Text and encoding**
-- Text with backslash escapes or non-ASCII goes into a file through the runtime's file-writing tool, not a heredoc or `echo`: the shell layer may rewrite both.
-- A commit message or PR body that quotes code or spans lines breaks differently in each shell: pass it as a file (`git commit -F <file>`, `gh … --body-file <file>`). The measured cases, posting to `gh` (`-F body=@<f>` not `-f`, read the stored length back) and three PowerShell traps (an array or hashtable as the body argument; `[ordered]` integer keys index by position; `$Body` and `$body` are one variable) are in `references/shell_equivalents_cheatsheet.md`, "Post a multi-line body to gh".
-- Python text I/O on Windows writes LF as CRLF: pass `newline='\n'` to `open()` or `Path.write_text()` when the bytes must be deterministic, and compare hashes or fixtures with `read_bytes()`, since `read_text()` hides the drift.
+- Write text with backslash escapes or non-ASCII through the runtime's file-writing tool, not a heredoc or `echo`.
+- Pass a commit message or PR body as a file (`git commit -F <file>`, `gh ... --body-file <file>`). Posting through `gh api` and three PowerShell body traps: `references/shell_equivalents_cheatsheet.md`, "Post a multi-line body to gh".
+- Python text I/O on Windows writes LF as CRLF: pass `newline='\n'` when the bytes must be deterministic, and compare with `read_bytes()`.
 
-**gcloud**
-- `gcloud storage rsync --exclude=<regex>` matches the local relative path with `\` separators, so an exclude written with `/` excludes nothing, silently, and a count check using the same regex agrees with the miss. Write the separator as `[\\/]`, and trust an upload that must leave files out only after its `--dry-run` prints no `Would copy` line for any of them; better still, move the excluded files out of the source first.
-- In pwsh, `gcloud` resolves to `gcloud.ps1` before `gcloud.cmd`. An array variable passed to it (`gcloud storage cp $files $dst`) arrives as ONE space-joined argument, so nothing is copied. Splat it (`gcloud storage cp @files $dst`), pipe it (`$files | gcloud storage cp -I $dst`), or call `gcloud.cmd`. Then read `$LASTEXITCODE` and the remote object count back. Detect: `matched no objects or files:` lists several paths on one line.
+**gcloud** (before a bulk copy)
+- `gcloud storage rsync --exclude=<regex>` matches the local relative path with `\` separators, so an exclude written with `/` excludes nothing, silently. Write the separator as `[\\/]` and trust it only after `--dry-run` prints no `Would copy` line for those files; better, move them out of the source first.
+- In pwsh an array variable (`gcloud storage cp $files $dst`) arrives as ONE argument and nothing is copied. Splat it (`@files`), pipe it (`$files | gcloud storage cp -I $dst`) or call `gcloud.cmd`. Then read `$LASTEXITCODE` and the remote object count back.
 
-**Integrity labels**
-- A folder with an explicit Low mandatory integrity label makes every `.exe` under it start at LOW, because Windows takes the lower of the parent's level and the file's label: a `.venv\Scripts\python.exe` there cannot write `.git`, `%TEMP%` or the checkout (`No usable temporary directory found`, PermissionError 13) while `gh` and a system Python outside it work. `icacls` prints the label in the system language (pt-BR: `Rótulo Obrigatório\Nível Obrigatório Baixo`), so search its output for `(NW)`, never for `Mandatory`. Removing a stray label is a security-descriptor change: it needs the owner's order.
+**A process that cannot write `.git`, `%TEMP%` or the checkout** while `gh` or a system Python can: a Low integrity label on its folder. See `references/shell_equivalents_cheatsheet.md`, "Integrity labels".
 
-Read `references/encoding_fix_ladder.md` when a `UnicodeEncodeError` or mojibake needs the cheapest robust fix, and `references/shell_equivalents_cheatsheet.md` for the PowerShell, Git Bash and Python-file spelling of one operation.
+Read `references/encoding_fix_ladder.md` for the cheapest robust fix of an encoding failure, and `references/shell_equivalents_cheatsheet.md` for one operation in PowerShell, Git Bash and Python, and for scheduled tasks. For Compose bind mounts and volumes, use `docker-compose`.
 
-## Test the relevant portability contract
-Reproduce the actual command with the path or encoding that failed. Reusable interop code also covers spaces, Unicode, a failing exit and a wrong path domain; a one-time read command needs no cross-product of shells. Do not claim Windows behavior from a Linux-only test. Keep Windows and Linux dependency environments separate, and add no daemon, global shell configuration or dependency to finish a local task.
+## Prove it
+Reproduce the actual command with the path or encoding that failed. Reusable interop code also covers spaces, Unicode, a failing exit and a wrong path domain. Do not claim Windows behavior from a Linux-only test, keep Windows and Linux dependency environments apart, and add no daemon, global shell configuration or dependency to finish a local task.

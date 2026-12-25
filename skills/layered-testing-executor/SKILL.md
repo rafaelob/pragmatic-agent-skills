@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Any AI coding agent. Requires git diff or change description; collect mode also requires a runnable test toolchain.
 metadata:
   author: rafael
-  version: "1.8.2"
+  version: "1.8.3"
   category: process-automation
   subcategory: sop-workflows
   vendor: universal
@@ -35,29 +35,30 @@ metadata:
 
 # Select useful tests for this change
 
-## Find the real contract
-Read the diff, acceptance, declared runner and applicable verification policy. Include relevant staged, unstaged and generated changes. Group by changed behavior and trust boundary, not by a mandatory row for every file. A one-line config change can have broad impact; a large generated diff can have a narrow owner.
-
 ## Select the smallest adequate proof
-First inspect existing affected tests. Add or extend a test only for a distinct uncovered failure, invariant or contract (writing the test → `tdd`; pruning existing ones → `test-audit`). Use unit/domain checks for local rules; component tests for local interaction; a real integration for the collaborator behavior at issue; browser journeys for browser-dependent or cross-boundary outcomes. These are choices, not a ladder whose every rung must run.
+Read the diff (staged, unstaged and generated), the acceptance and the declared runner. Group by changed behavior and trust boundary, not by file. Inspect the existing affected tests first, and add one only for a distinct uncovered failure, invariant or contract (pruning: `test-audit`).
 
-For copy-only UI edits, verify rendered text, overflow or accessible name as relevant. Check effective configuration when precedence changes. Mocks isolate units and never prove a live database, queue, cache, auth or provider claim. Exercise a changed security boundary on the real path with the case it must stop (a passing happy path says nothing about it). An absent required real integration is NO_VERDICT, not a mocked substitute.
+- Local rule: unit or domain check. Local interaction: component test. Collaborator behavior: a real integration. Browser-dependent or cross-boundary outcome: a browser journey (`testing-e2e-playwright`). These are choices, not a ladder whose every rung must run.
+- Copy-only UI edit: rendered text, overflow or accessible name. Configuration precedence: the effective value.
+- Mocks isolate units and never prove a live database, queue, cache, auth or provider claim. An absent required real integration is NO_VERDICT, not a mocked substitute.
+- A changed security boundary runs on the real path with the case it must stop; a passing happy path says nothing about it.
 
-## Execute precisely
-Use the project's existing runner, lock and environment. Preserve exit status and runner summaries. A deliberately empty lint result may be valid; an empty test suite proves no behavior.
+To write a failing test first, or for a behavior with no test yet, use `tdd`.
+
+Use the project's runner, lock and environment, and preserve the exit status and the runner's summary.
 
 ## Prove the seam, and keep zero distinct from unknown
-Trace the accepted entry point through the effect and any required readback. Count every boundary one real run proves and check separately only what it misses. Remember that code invoked solely in tests is not evidence of application wiring. A health endpoint cannot establish route registration. Read-only probes by stack are in [seam probes](references/seam-probes.md).
+Trace the accepted entry point through the effect and any required readback. Count every boundary one real run proves, and check separately only what it misses. Code invoked solely in tests is not application wiring, and a health endpoint does not prove route registration. Read-only probes by stack: [seam probes](references/seam-probes.md).
 
-Then keep the outcome's meaning. A check ends in one of three states:
+A check ends in one of three states:
 
-- **PASS** requires a completed relevant check and an observed expected result. For merge, require evidence at the exact head being merged.
+- **PASS**: a completed relevant check with the expected result observed; for a merge, at the exact head being merged.
 - **FAIL**: it ran and the result is a failure.
-- **NO_VERDICT**: everything else — zero collection, timeout, xfail, skip, a deselection that leaves no relevant test executed (an intentional `-k` that still runs the relevant tests is not one), an unreadable result, a dispatch-only exit, a collect on a head that has moved, a stopped machine, a CPU refusal, an absent required real integration, an exhausted budget, an unavailable checker. Report it as UNVERIFIED (<reason>), with the claim it leaves open and the read-only check that would settle it; never describe the check as passed.
+- **NO_VERDICT**: everything else: zero collection, timeout, xfail, skip, a deselection that leaves no relevant test executed, an unreadable result, a dispatch-only exit, a head that has moved, a stopped machine, a CPU refusal, an exhausted budget, an unavailable checker. Report it as UNVERIFIED (<reason>), with the claim it leaves open and the read-only check that would settle it; never describe the check as passed.
 
-A fallback of zero, an empty list or a success badge must not erase a failure. The counterexample is the cheapest proof — the same empty payload after a completed run and after a failed run must produce different consumer behaviour.
+A fallback of zero, an empty list or a success badge must not erase a failure. The cheapest proof is the counterexample: the same empty payload after a completed run and after a failed run must produce different consumer behaviour.
 
 ## Escalate or finish
-Investigate a failure at the smallest responsible seam instead of adding a heavier suite. Widen for an uncovered contract, cross-cutting effect, concurrency/data risk, known escape or explicit gate—not merely because a generic file category matched. Unrelated blocked checks need not stop independent safe work, but still prevent the completion claim that depends on them.
+Investigate a failure at the smallest responsible seam instead of adding a heavier suite. Widen only for an uncovered contract, a cross-cutting effect, a concurrency or data risk, a known escape or an explicit gate. An unrelated blocked check does not stop independent work, but still blocks the claim that depends on it.
 
-Record command, rc, revision, verdict and gaps once in the existing work record. Group identical skip causes. See [selection examples](references/test-selection.md) for ambiguous cases and evidence reuse. For browser journeys, use `testing-e2e-playwright`.
+Record command, rc, revision, verdict and gaps once in the existing work record. For ambiguous cases and evidence reuse, see [selection examples](references/test-selection.md).
