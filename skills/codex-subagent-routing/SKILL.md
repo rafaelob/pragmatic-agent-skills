@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Codex CLI with [features.multi_agent] and <home>/agents/*.toml
 metadata:
   author: rafael
-  version: "3.8.3"
+  version: "3.8.4"
   category: ai-agents
   subcategory: orchestration
   vendor: openai-codex
@@ -46,7 +46,9 @@ You choose a subagent type, never a model or an effort: each card carries its ow
 
 ## The brief is the mission
 
-The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix. Children that only read share your checkout; two children writing at once each need their own separately provisioned worktree (the project's agent protocol says how): provision each before its brief and name it in it. When that provisioning goes through the tracker tooling, every house belongs to its own row, and a second house for the same row is refused unless the first holds an open PR.
+The child starts without your conversation. Whether AGENTS.md reaches it is UNVERIFIED. Include the §7 brief (goal, scope, constraints, acceptance, delivery) and restate every binding rule, security limit and cleanup keep-set. Put no secrets in the brief. Tell reviewers to report findings and not fix.
+
+Readers can share your checkout. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Follow the project's protocol for sequential worktrees.
 
 ## Dispatch
 

@@ -17,7 +17,7 @@
     "skills/codebase-design/NOTICE.txt": "68203ecb790b7f0ee4f28fd43f07ea845d4c0998d36787e8d8bf6d4e60110a30",
     "skills/codebase-design/SKILL.md": "6c5c169c184481e44910e1c8beeca885aece00eb3dafc8880fc4e418a9f6e8af",
     "skills/codebase-design/references/deepening.md": "c448723715c7e373a430d5e78af014450728a57353cf1f0b481aed57e4232676",
-    "skills/codex-subagent-routing/SKILL.md": "4e6e4c66aa3802f2e06c3cb9e525a1d7ae2c3e796ad4b93d94e7f140c1e37815",
+    "skills/codex-subagent-routing/SKILL.md": "c11fa04748ceb08f627abb2136c81225082ef24e057bc73d40b00e828b8145d9",
     "skills/codex-subagent-routing/references/codex-agents-config.md": "4144349126b3f6441abb6c4db9a6d739b11cb0b29779a261d03baae095095f78",
     "skills/diagnosing-bugs/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/diagnosing-bugs/LICENSE-mattpocock-skills.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "3c5e6e9a21945f19e3ac1a150f1fd0a3489ed72b"
+  "source_commit": "a3194cfc0c060d72e9ff770555c3b8c24ad503a0"
 }
