@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.6.6"
+  version: "1.6.7"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -69,7 +69,7 @@ This skill keeps the identifier `gemini-cli-orchestrator`. The body is Antigravi
 2. Keep working after dispatch; let the runtime's concurrency limit bound what you launch.
 3. Review returned files against acceptance, interfaces and risk within the child's brief. Accept evidence tied to the exact final artifact or configuration; rerun only when proof is missing, unbound or invalidated by a later change.
 4. One mission per child. A child re-awakens on a message and continues in the session it already has, so send one only to correct or clarify THAT delivery — never for status, an acknowledgement, or work the acceptance did not cover. New work is a fresh `invoke_subagent`, even when a finished child already knows the project.
-5. Close the dispatch: integrate the child's work into your tree and dispose of what it created (scratch, branch, tree) with your own cleanup tooling. Two children writing at once each need their own linked worktree, provisioned before the brief and named in it; with the tracker tooling each house is bound to its own row, and a second house for the same row is refused unless the first holds an open PR.
+5. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Integrate the child's work, then use your cleanup tools to remove its scratch files, branch and worktree.
 
 ## Do not
 - Route Antigravity children through another runtime's spawn surface
