@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.6.5"
+  version: "1.6.6"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -58,7 +58,7 @@ Source for this table: moonshotai.github.io/kimi-code (customization/agents and 
 1. Spawn only through Kimi's own child surface. Confirm the installed command first. Keep working after dispatch; let the concurrency limit bound what you launch.
 2. One mission per child: its delivery and the evidence with it close the mission, and work the acceptance did not cover is a fresh spawn with its own brief.
 3. Review the final artifact against acceptance, interfaces and risk within the child's brief. Accept reported check output when it proves the exact final artifact or configuration; rerun only when evidence is missing, unbound or invalidated by a later change.
-4. Close the dispatch: integrate the child's work into your tree and dispose of what it created (scratch, branch, tree) with your own cleanup tooling. Two children writing at once each need their own linked worktree, provisioned before the brief and named in it; with the tracker tooling each house is bound to its own row, and a second house for the same row is refused unless the first holds an open PR.
+4. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Integrate the child's work, then use your cleanup tools to remove its scratch files, branch and worktree.
 
 ## Do not
 - Use another runtime's spawn surface as if it were Kimi's

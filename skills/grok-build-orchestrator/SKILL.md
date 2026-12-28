@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.7.6"
+  version: "1.7.7"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -61,7 +61,7 @@ Source for this table: github.com/xai-org/grok-build docs, subagents and config 
 2. An implementing child works in the parent's checkout. Keep working after dispatch; let the `[subagents]` limits bound what you launch.
 3. Trust the report only within the child's brief. Review the final diff or output against acceptance, interfaces and risk; accept checks tied to the exact final artifact or configuration, and rerun only missing, unbound or invalidated checks.
 4. One mission per child. Its delivery and the evidence with it close the mission: accept or reject that artifact. `resume_from` only to correct that same delivery; anything the acceptance did not cover goes to a fresh `spawn_subagent` with its own brief.
-5. Close the dispatch: integrate the child's work into your tree and dispose of what it created (scratch, branch, tree) with your own cleanup tooling. Two children writing at once each need their own linked worktree, provisioned before the brief and named in it; with the tracker tooling each house is bound to its own row, and a second house for the same row is refused unless the first holds an open PR.
+5. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Integrate the child's work, then use your cleanup tools to remove its scratch files, branch and worktree.
 
 ## Do not
 - Use another runtime's spawn surface or agent definitions as the spawn API. Definitions Grok reads from another product's home are compatibility, never the spawn: spawn remains `spawn_subagent`, and custom agents live in `.grok/agents/` and `~/.grok/agents/`

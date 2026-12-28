@@ -36,13 +36,13 @@
     "skills/docker-compose/references/freshness-sources.md": "019a1efd927fc83bf84a3a513d9fc10247cb6b26d9edfcc72d827fcde03a03c1",
     "skills/docker-compose/references/production/COMPOSE_HARDENING_CHECKLIST.md": "418fcdaae7fb8c155042ae49a0999ed95e651b1b5f1e51ec6463412da63dedcf",
     "skills/exhaustive-repo-cleanup-audit/SKILL.md": "472ae512b0f9ec61ceb65779cb52026298dc58c1ad1e8a31c0c8f7179c41cd8e",
-    "skills/gemini-cli-orchestrator/SKILL.md": "cfddfd447978700c9acb4d64f3efd34f9edd03c6d794a3a7aadfa20e837a4c1e",
-    "skills/grok-build-orchestrator/SKILL.md": "287fd199be93d24ba370516abc20d57bb30028e010e9aad572431d2f1018bfc4",
+    "skills/gemini-cli-orchestrator/SKILL.md": "34f431c70a0b8a3e0cf43a7f8333321d4e198cb7646ed9132a5e32d839380147",
+    "skills/grok-build-orchestrator/SKILL.md": "b93b5de0fc35ea783363c3f64ba97793285b406b07a97408623f932c6435d521",
     "skills/kill-slop/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/kill-slop/LICENSE-icodecraft-anti-slop.txt": "317f16d49c7571f1c3b77736ba51a55339142bbc564efd67f7bd3eefc367d6e3",
     "skills/kill-slop/NOTICE.txt": "ca00314f004555b9533f027bfecf1b181549fbc8d763754a1afe2dfe45224cbb",
     "skills/kill-slop/SKILL.md": "868c97f6bac70acf169d850ed56bbb5c243ee5cb28227a03b8f895733709fce8",
-    "skills/kimi-cli-orchestrator/SKILL.md": "ed6b2b8a2b3530adbc24b995db10bdf66127330c55c42fe95049e2d33e611bee",
+    "skills/kimi-cli-orchestrator/SKILL.md": "1a13b76926908c08c93332cb7d3a0007a5f820a7ff992a2330b80de0ff7470e0",
     "skills/layered-testing-executor/SKILL.md": "add6fb6b348e19a4c3a4ba7bc3eccbe11272e7859a52f0d59f6d77f25c34878f",
     "skills/layered-testing-executor/assets/evidence-note.md": "93759f9d4219c4646b123eddc96c0115228d1d1aa1959ca3e09fd8cbeebcc294",
     "skills/layered-testing-executor/references/seam-probes.md": "bc6c4edacf82316e01181162dd0127dba3e5767872805af15ebca3188f1e4583",
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "a3194cfc0c060d72e9ff770555c3b8c24ad503a0"
+  "source_commit": "49a7b7180e0629c7d1d0874de262c1cfe248bc9d"
 }
