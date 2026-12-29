@@ -17,7 +17,7 @@
     "skills/codebase-design/NOTICE.txt": "68203ecb790b7f0ee4f28fd43f07ea845d4c0998d36787e8d8bf6d4e60110a30",
     "skills/codebase-design/SKILL.md": "6c5c169c184481e44910e1c8beeca885aece00eb3dafc8880fc4e418a9f6e8af",
     "skills/codebase-design/references/deepening.md": "c448723715c7e373a430d5e78af014450728a57353cf1f0b481aed57e4232676",
-    "skills/codex-subagent-routing/SKILL.md": "24403806c6915050f077e0cb3080d47e5f0e7851d9f49fe6bed6b4cc12cc6391",
+    "skills/codex-subagent-routing/SKILL.md": "7fb0145807dd976a43e8a93b03b89153357880058cfcb59a7c33de7eb0ee43e5",
     "skills/codex-subagent-routing/references/codex-agents-config.md": "4144349126b3f6441abb6c4db9a6d739b11cb0b29779a261d03baae095095f78",
     "skills/diagnosing-bugs/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/diagnosing-bugs/LICENSE-mattpocock-skills.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -36,8 +36,8 @@
     "skills/docker-compose/references/freshness-sources.md": "019a1efd927fc83bf84a3a513d9fc10247cb6b26d9edfcc72d827fcde03a03c1",
     "skills/docker-compose/references/production/COMPOSE_HARDENING_CHECKLIST.md": "418fcdaae7fb8c155042ae49a0999ed95e651b1b5f1e51ec6463412da63dedcf",
     "skills/exhaustive-repo-cleanup-audit/SKILL.md": "472ae512b0f9ec61ceb65779cb52026298dc58c1ad1e8a31c0c8f7179c41cd8e",
-    "skills/gemini-cli-orchestrator/SKILL.md": "930e4de0f9b59efb933637d9e74d9e0e6e91d117f25567cae6c519e5778fbd8c",
-    "skills/grok-build-orchestrator/SKILL.md": "efbc69b9872997186fd9db580359f4ad95ee09af6d786cce2064e59dbdb5aad4",
+    "skills/gemini-cli-orchestrator/SKILL.md": "1afbd9ecc3c18a734ea8d39c9bdeadc62b6f3931eecb03006b22f5ddc232bdc7",
+    "skills/grok-build-orchestrator/SKILL.md": "a09fe861dba4c67d95ad5cdeed1c3eced884c33bf764323c032348a5c927482b",
     "skills/kill-slop/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/kill-slop/LICENSE-icodecraft-anti-slop.txt": "317f16d49c7571f1c3b77736ba51a55339142bbc564efd67f7bd3eefc367d6e3",
     "skills/kill-slop/NOTICE.txt": "ca00314f004555b9533f027bfecf1b181549fbc8d763754a1afe2dfe45224cbb",
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "1a1ff5404c15edc672858ae2f9910914114a0c24"
+  "source_commit": "21d81cbe1a1d8bfdd65bea8fea925f7970075ebe"
 }

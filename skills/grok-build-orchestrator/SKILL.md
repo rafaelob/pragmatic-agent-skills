@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.7.8"
+  version: "1.7.9"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -52,8 +52,8 @@ See the subagent and configuration guides in `github.com/xai-org/grok-build`. Ch
 | Child identity | None of its own, and an identity variable inherited from the parent's environment is not one. Whatever the brief grants it does as you |
 
 ## When to delegate
-- Delegate per §7 within the `[subagents]` limits. Serialize overlapping edits. Choose a role from the live schema by task and complexity, never a model or an effort. Omit `subagent_type` only if the schema allows omission and the default role fits.
-- Brief per §7. Tell a reviewer to report findings and not fix; a cleanup brief names the keep-set.
+- Follow the project's delegation rules and stay within the `[subagents]` limits. Serialize overlapping edits. Choose a role from the live schema by task and complexity, never a model or an effort. Omit `subagent_type` only if the schema allows omission and the default role fits.
+- Give the child one goal, its scope and constraints, the acceptance check and what to return. Tell a reviewer to report findings and not fix. For cleanup, name the keep-set.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## Playbook

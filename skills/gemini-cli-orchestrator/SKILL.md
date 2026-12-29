@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Antigravity (Gemini family) with invoke_subagent
 metadata:
   author: rafael
-  version: "1.6.8"
+  version: "1.6.9"
   category: ai-agents
   subcategory: orchestration
   vendor: gemini-cli
@@ -53,8 +53,8 @@ metadata:
 | Child identity | None of its own; whatever the brief grants it does as you |
 
 ## When to delegate
-- Delegate per §7, up to the concurrency limit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier; never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
-- Brief per §7. Tell a reviewer to report findings and not fix; a cleanup brief names the keep-set.
+- Follow the project's delegation rules and stay within the runtime's concurrency limit. A child runs on the tier its card names, so choosing the role chooses both the specialization and the tier; never escalate by writing `pro` or another tier into a card. Use a clone of yourself only when no listed specialist fits.
+- Give the child one goal, its scope and constraints, the acceptance check and what to return. Tell a reviewer to report findings and not fix. For cleanup, name the keep-set.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## Model routing
