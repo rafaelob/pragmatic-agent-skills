@@ -1,11 +1,11 @@
 ---
 name: codex-subagent-routing
-description: "Use when delegating on Codex: select an eligible role, brief it as the mission (goal, scope, acceptance) and reconcile the delivery. Not peers or other CLIs. Slicing -> pragmatic-engineering."
+description: "Use when you delegate a task in Codex CLI, choose a role, spawn parallel subagents, resume a finished child or reconcile changes. For example, 'Qual agente uso para delegar a subagentes em paralelo?'"
 license: Apache-2.0
 compatibility: Codex CLI with [features.multi_agent] and <home>/agents/*.toml
 metadata:
   author: rafael
-  version: "3.8.4"
+  version: "3.8.5"
   category: ai-agents
   subcategory: orchestration
   vendor: openai-codex
@@ -35,6 +35,8 @@ metadata:
 
 ## When to delegate
 
+Peers and other CLIs are out of scope. For task boundaries see `pragmatic-engineering`.
+
 Keep sequential work and shared small edits inline. Delegate for disjoint parallel work, isolated context or required independence. Choose the best cost-benefit from live cards by failure cost and open decisions. If a role is missing, use the nearest one that has the tools and say so; if none fits, do eligible work inline and flag unmet requirements.
 
 ## Choose the type by cost and benefit
@@ -52,8 +54,12 @@ Readers can share your checkout. Give each concurrent writer a separate linked w
 
 ## Dispatch
 
-Continue independent work. On timeout inspect status and the artifact. Never wake a child for status or acknowledgement. Use `send_message` for a running child and `followup_task` only to finish the same delivery. For new work start fresh to avoid replaying a finished child's history.
+Continue independent work. On timeout inspect status and the artifact. Never wake a child for status or acknowledgement.
+
+Use `send_message` to redirect a running child. It does not start a new turn. Use `followup_task` to wake an idle child only to finish the same delivery. For new work start fresh to avoid replaying a finished child's history.
 
 ## Verification before promoting any claim
 
 Check the actual artifact against the brief and reconcile shared interfaces before integration. Reuse evidence tied to the delivered code, inputs and environment. A SHA bump from unrelated work does not invalidate evidence. Contract, dependency or environment changes do. Recheck gaps and invalidated results, honoring exact-revision gates. A required check that was skipped, unavailable or mocked remains a BLOCKER. So does a missing independent reviewer when required.
+
+After integration, the parent removes its own scratch files and uses the project's tools to confirm release of each dedicated worktree for cleanup or reuse. Preserve unmerged work and other writers' files. See `worktree-lifecycle` if a tree stays behind.

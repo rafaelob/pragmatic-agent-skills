@@ -18,7 +18,7 @@ installing a skill does not provide those tools or grant permission to use them.
 - [`claude-code-orchestrator`](skills/claude-code-orchestrator/SKILL.md): Use when delegating on Claude Code: select a subagent role, brief the task, and start, stop, resume or reconcile a child. Not for peer sessions or other CLIs. Slicing -> pragmatic-engineering.
 - [`code-review`](skills/code-review/SKILL.md): Use when asked to review a diff, PR or uncommitted change for correctness and regressions. Not OWASP/authz -> security-review. Not deleting extras -> kill-slop.
 - [`codebase-design`](skills/codebase-design/SKILL.md): Use when designing a module interface (deep modules, seams) or deciding if a shallow module is deleted, inlined or deepened. Removal -> kill-slop. Moves -> refactoring-catalog
-- [`codex-subagent-routing`](skills/codex-subagent-routing/SKILL.md): Use when delegating on Codex: select an eligible role, brief it as the mission (goal, scope, acceptance) and reconcile the delivery. Not peers or other CLIs. Slicing -> pragmatic-engineering.
+- [`codex-subagent-routing`](skills/codex-subagent-routing/SKILL.md): Use when you delegate a task in Codex CLI, choose a role, spawn parallel subagents, resume a finished child or reconcile changes. For example, 'Qual agente uso para delegar a subagentes em paralelo?'
 - [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md): Use when something crashes, fails intermittently, returns the wrong result or becomes slow and the cause is unknown.
 - [`docker-compose`](skills/docker-compose/SKILL.md): Use when a change must run against the repo's own Compose project (service won't start, ports, volumes). Reuse `docker compose -p <project>`. Test selection -> layered-testing-executor.
 - [`exhaustive-repo-cleanup-audit`](skills/exhaustive-repo-cleanup-audit/SKILL.md): Use when asked to audit or clean up a repository, or identify files safe to delete. Audit every file; delete proven junk only when removal is requested. Dead code -> kill-slop.
@@ -35,7 +35,7 @@ installing a skill does not provide those tools or grant permission to use them.
 - [`test-audit`](skills/test-audit/SKILL.md): Use when a test's value is in doubt or to prune low-value, implementation-coupled or duplicate tests already in the suite. New test -> tdd.
 - [`testing-e2e-playwright`](skills/testing-e2e-playwright/SKILL.md): Use when writing, fixing or de-flaking a Playwright/e2e browser test: fixtures, locators, waits, user-visible assertions. Not the pre-delivery UI pass.
 - [`windows-shell-interop`](skills/windows-shell-interop/SKILL.md): Use for UnicodeEncodeError, console mojibake (cp1252), PowerShell 5.1 vs 7, or a path or quoting trap across PowerShell, Git Bash, cmd and Windows paths.
-- [`worktree-lifecycle`](skills/worktree-lifecycle/SKILL.md): Use when a second concurrent writer needs an isolated tree, or a git worktree needs census, ownership check or disposal. Merge conflicts and repo cleanup are out of scope.
+- [`worktree-lifecycle`](skills/worktree-lifecycle/SKILL.md): Use when concurrent writers or project rules require isolation, or a git worktree needs census, ownership checks or disposal. Merge conflicts and repo cleanup are out of scope.
 
 ## License
 

@@ -1,12 +1,12 @@
 ---
 name: worktree-lifecycle
-description: "Use when a second concurrent writer needs an isolated tree, or a git worktree needs census, ownership check or disposal. Merge conflicts and repo cleanup are out of scope."
+description: "Use when concurrent writers or project rules require isolation, or a git worktree needs census, ownership checks or disposal. Merge conflicts and repo cleanup are out of scope."
 license: MIT
 compatibility: Any coding agent on a git repository. Uses the worktree and cleanup tooling the
   repository declares (AGENTS.md or README); without any, plain git.
 metadata:
   author: coding-agent
-  version: "1.5.12"
+  version: "1.5.15"
   category: ci-cd
   subcategory: build-pipelines
   vendor: universal
@@ -27,24 +27,23 @@ metadata:
 
 # Isolate only the work that needs it
 
-Read the project's concurrency policy (its AGENTS.md or README) and run `git worktree list` first. When the project's agent protocol declares verbs to open, close, census and reap trees, use them; the raw git below is the fallback for a repository without them.
+Read the concurrency rules in AGENTS.md or README and run `git worktree list` first. Use project worktree tools where provided. Plain Git is the fallback.
 
 ## Open a second tree
-- **Only when two sessions write at once**: each takes its own linked worktree, never a clone. A session that only reads, or the only one writing, uses the existing tree. Never one per micro-task, and never because a task feels big.
-- Where the project's agent protocol gives each tree its own row (a work item), its rules decide when a second tree for that row may open and when it closes.
-- **Price it.** The checkout plus the build and dependency output, times the number of trees, against the free disk. When it does not fit, serialize the writes in one tree: a full disk fails writes silently, the saving commit included. A runtime's `isolation` flag may write a clone and call it a worktree: read what it produced.
-- **Let the creation finish.** Reuse your own clean tree first. In a large repository run the creation in the background and never kill it midway: a half-created tree stays locked. If it was interrupted, confirm the process has stopped and rerun the same command.
+- Readers and sole writers reuse the current tree by default. Honor explicit isolation requests and project rules for second tasks. Where each tree has its own row in the tracker, project rules govern when it opens and closes.
+- Each concurrent writer needs a separate linked worktree, never a clone. Verify what `isolation` created. Budget disk for each checkout, build and dependencies. If space is tight, serialize writes in one tree where allowed. Otherwise report the shortage before writing.
+- Reuse your own clean tree if it meets those rules. Let large checkouts finish in the background. Interruptions can leave locks.
+- **After interruption**, confirm the process stopped. Check `git worktree list --porcelain`, path, branch and ownership. Preserve and report anything uncertain or unowned. Reuse your clean, complete tree at the expected branch and commit. Follow documented project recovery, including prescribed retries. With plain Git, retry only if nothing changed. A branch alone blocks `-b`. Report partial results without forcing repairs.
 - Before you write a file another writer also edits, re-read it and keep your diff narrow.
 
 ## Close and clean
-Commit through the project's declared path. After integration or explicit abandonment, close the tree with the declared verb, from outside it. The fallback: commit what is yours, `git worktree remove <absolute path>` without `--force`, then `git branch -d <branch>`.
+After integration or explicit abandonment, close the tree from outside it with the project's tool. If the project has none, first check ownership, integration and `git status --short --ignored` in the worktree. Only for your own clean, integrated tree without links or leftovers, run `git worktree remove <absolute path>` without `--force`, then `git branch -d <branch>`.
 
-- **A junction or symlink inside the tree** (a linked `node_modules`, a shared venv), or any leftover, goes through the repository's ONE declared cleanup route, which unlinks first and preserves before it removes. A raw `git worktree remove` or a recursive delete can descend through a junction and delete its target.
-- Your own trees, ownerless ones and loose residue need no extra order on that route. Another seat's retired tree leaves the same way only where the project's agent protocol or the USER's quoted order (`--order`) allows it.
-- With no supported tool for a leftover, ask the cleanup door's dry run what keeps the house (`<cleanup door> reap --only <house>`), then delete file by file, naming each path. If it names a link or cannot judge the tree, preserve it and report it.
-- Stop when the readback confirms the transition. Report path, branch, what was removed, and what stayed because its ownership was not established.
+- A junction to shared dependencies or an ignored file may point to work someone still needs. Use the project's cleanup preview to check what stays. Preserve links and uncertain files if the tool cannot safely handle them.
+- Release another writer's tree only through the project tool with explicit authorization under the project's rules. If the owner is active and the tool requires `--order`, quote the user's instruction authorizing release of that specific tree. Without it, preserve the tree.
+- At delivery, verify through the project's tooling that each worktree opened for your task was reused or released. If you delegated, this check stays with you. Report the path, branch and outcome. If cleanup is blocked, preserve the tree and report why.
 
-**Boundary:** never touch a tree you do not own, discard another writer's uncommitted work or force a removal git refused: git refuses an unmerged branch or a dirty tree on purpose. Old, ownerless-looking or without a running process does not mean disposable. When you preserve another writer's uncommitted work, open an Issue in that repo with the ref, SHA, files and restore commands, in the same act. A refusal that names a real loss (bytes, ownership, a secret) is a finding to report; one that names none is a defect of the tool, reported verbatim to its owner.
+**Boundary:** Never edit or manually remove another writer's tree, discard their uncommitted work or force a removal Git refused. An old tree, an unknown owner or a missing process does not imply permission. When you preserve another writer's uncommitted work, open an Issue in that repo with the ref, SHA, files and restore commands, in the same act. Report refusals that identify a real loss (bytes, ownership, a secret). Otherwise report the refusal verbatim to the tool's owner.
 
 ## What the tooling cannot decide
 - On a shallow checkout, `git log` stops at the shallow boundary and cannot show whether an older merge landed: ask the forge's compare API (base and head SHAs).
