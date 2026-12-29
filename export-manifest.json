@@ -2,7 +2,7 @@
   "exporter_version": "1",
   "files": {
     "NOTICE": "f569f433002248a9a4273e2ce52db85da0a83e19f18db5560ad500e65730905c",
-    "README.md": "7018f718acafefda46e3369456904e0f99573685fa4ea298ec6b216b95dc736a",
+    "README.md": "bca70b4f880df68c3a70b281f781f5b7b79021024083a81f2f6910a01a2ddac0",
     "skills/claude-code-orchestrator/SKILL.md": "38dca4c20203e529acf09bdaa559a2266dc8a627bed3c9aa2a39f215ba0e9c05",
     "skills/claude-code-orchestrator/references/child-brief-checklist.md": "2fed487868abef53e447fe273227c31c990ce30c1b3c87bd9b5e47ee902727fa",
     "skills/code-review/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
@@ -17,7 +17,7 @@
     "skills/codebase-design/NOTICE.txt": "68203ecb790b7f0ee4f28fd43f07ea845d4c0998d36787e8d8bf6d4e60110a30",
     "skills/codebase-design/SKILL.md": "6c5c169c184481e44910e1c8beeca885aece00eb3dafc8880fc4e418a9f6e8af",
     "skills/codebase-design/references/deepening.md": "c448723715c7e373a430d5e78af014450728a57353cf1f0b481aed57e4232676",
-    "skills/codex-subagent-routing/SKILL.md": "c11fa04748ceb08f627abb2136c81225082ef24e057bc73d40b00e828b8145d9",
+    "skills/codex-subagent-routing/SKILL.md": "7fb0145807dd976a43e8a93b03b89153357880058cfcb59a7c33de7eb0ee43e5",
     "skills/codex-subagent-routing/references/codex-agents-config.md": "4144349126b3f6441abb6c4db9a6d739b11cb0b29779a261d03baae095095f78",
     "skills/diagnosing-bugs/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/diagnosing-bugs/LICENSE-mattpocock-skills.txt": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -36,13 +36,13 @@
     "skills/docker-compose/references/freshness-sources.md": "019a1efd927fc83bf84a3a513d9fc10247cb6b26d9edfcc72d827fcde03a03c1",
     "skills/docker-compose/references/production/COMPOSE_HARDENING_CHECKLIST.md": "418fcdaae7fb8c155042ae49a0999ed95e651b1b5f1e51ec6463412da63dedcf",
     "skills/exhaustive-repo-cleanup-audit/SKILL.md": "472ae512b0f9ec61ceb65779cb52026298dc58c1ad1e8a31c0c8f7179c41cd8e",
-    "skills/gemini-cli-orchestrator/SKILL.md": "34f431c70a0b8a3e0cf43a7f8333321d4e198cb7646ed9132a5e32d839380147",
-    "skills/grok-build-orchestrator/SKILL.md": "b93b5de0fc35ea783363c3f64ba97793285b406b07a97408623f932c6435d521",
+    "skills/gemini-cli-orchestrator/SKILL.md": "1afbd9ecc3c18a734ea8d39c9bdeadc62b6f3931eecb03006b22f5ddc232bdc7",
+    "skills/grok-build-orchestrator/SKILL.md": "a09fe861dba4c67d95ad5cdeed1c3eced884c33bf764323c032348a5c927482b",
     "skills/kill-slop/LICENSE": "27d5a571915eec5f6a580f5e178a67d58d6e674740678e1bcf8df6a63dce4bdf",
     "skills/kill-slop/LICENSE-icodecraft-anti-slop.txt": "317f16d49c7571f1c3b77736ba51a55339142bbc564efd67f7bd3eefc367d6e3",
     "skills/kill-slop/NOTICE.txt": "ca00314f004555b9533f027bfecf1b181549fbc8d763754a1afe2dfe45224cbb",
     "skills/kill-slop/SKILL.md": "868c97f6bac70acf169d850ed56bbb5c243ee5cb28227a03b8f895733709fce8",
-    "skills/kimi-cli-orchestrator/SKILL.md": "1a13b76926908c08c93332cb7d3a0007a5f820a7ff992a2330b80de0ff7470e0",
+    "skills/kimi-cli-orchestrator/SKILL.md": "4fa2853432a45012b9255b0a27d63388d8a066f03c7af3db330ad0bdadbafe4c",
     "skills/layered-testing-executor/SKILL.md": "add6fb6b348e19a4c3a4ba7bc3eccbe11272e7859a52f0d59f6d77f25c34878f",
     "skills/layered-testing-executor/assets/evidence-note.md": "93759f9d4219c4646b123eddc96c0115228d1d1aa1959ca3e09fd8cbeebcc294",
     "skills/layered-testing-executor/references/seam-probes.md": "bc6c4edacf82316e01181162dd0127dba3e5767872805af15ebca3188f1e4583",
@@ -87,7 +87,7 @@
     "skills/windows-shell-interop/SKILL.md": "32bfd10e147bf382a5d3408a489626434abb95cdfc0f786048b6e939b1f75eb5",
     "skills/windows-shell-interop/references/encoding_fix_ladder.md": "50068dec18cd95891fb1ca474337365e5a7ab86b5633025ed33a2649399ec737",
     "skills/windows-shell-interop/references/shell_equivalents_cheatsheet.md": "fbaaccc108226db9d4b0624c48716005b04162bbc756390ccd3ce102ec9af480",
-    "skills/worktree-lifecycle/SKILL.md": "7066d90181e98d80df05097d564802a145c3fa32e1c4c3099dd6634696a4209d"
+    "skills/worktree-lifecycle/SKILL.md": "c7f7cba0c99cbe7a6d3b04a798d017a378abba5ddb1419e5a3ae10894e0b4d4a"
   },
   "public_description_replacements": [
     "claude-code-orchestrator",
@@ -119,5 +119,5 @@
     "windows-shell-interop",
     "worktree-lifecycle"
   ],
-  "source_commit": "49a7b7180e0629c7d1d0874de262c1cfe248bc9d"
+  "source_commit": "21d81cbe1a1d8bfdd65bea8fea925f7970075ebe"
 }

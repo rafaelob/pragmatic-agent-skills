@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Grok Build TUI with spawn_subagent
 metadata:
   author: rafael
-  version: "1.7.7"
+  version: "1.7.9"
   category: ai-agents
   subcategory: orchestration
   vendor: grok
@@ -33,43 +33,42 @@ metadata:
 - Do **not** load another runtime's orchestrator: its spawn surface does not exist here
 
 ## Identity and the brief
-- A subagent is an extension of you, running under your identity, through your tools and your checkout. The one thing a brief cannot grant is authority; accountability comes from the global agent rules, and this skill adds the mechanics.
+- A subagent is an extension of you, running under your identity in the checkout you assign. The one thing a brief cannot grant is authority. You remain accountable for the child's work.
 - The brief is the grant. The card keeps the role's specialization; the brief decides the scope, including whether the child implements.
 - Create a child; never fork your turn. The child gets the `prompt` you pass and no parent history — not your conversation — so the brief carries everything it needs and no secrets.
 - Roles, what each is best at, and their limits come from the runtime, read live; this skill states no number.
 - MCP servers are inherited from your session by default, but the read-only built-in roles cannot edit, so a brief that asks for changes goes to a role that can make them. This skill adds no tool limit; the brief sets the scope.
 
 ## Native primitives (this runtime only)
-Source for this table: github.com/xai-org/grok-build docs, subagents and config reference, read 2026-09-26.
+See the subagent and configuration guides in `github.com/xai-org/grok-build`. Check the live schema for your version.
 
 | Primitive | What it is |
 |---|---|
 | `spawn_subagent` | Child of this turn: `prompt` (the brief), a short `description`, `run_in_background`, `resume_from`, `cwd`. `subagent_type` is a role from the live schema, not an identity. The live schema is the authority for the arguments it accepts — pass nothing it does not list |
-| Concurrency | `[subagents]` in config: `max_concurrent` (the docs state no default), `limit_behavior` (`queue` or `fail` when full), `max_depth`. Read the values live |
+| Concurrency | Read `max_concurrent`, `limit_behavior` (`queue` or `fail` when full) and `max_depth` from the live `[subagents]` configuration. |
 | `resume_from` | Continues a prior child with its transcript, tool state and model: every resume re-reads that history at your cost |
 | Child output | The runtime's bounded wait or snapshot on a child. Do not poll in a loop |
-| `isolation: worktree` | Never passed to a child. **It writes a full CLONE, not a linked worktree** (each child copies the whole `.git`), and a subagent gets no tree and no clone: it works in your checkout. Serialize children whose files overlap. A second writer needing its own checkout gets a linked worktree the parent provisions before the brief (Playbook step 5), never this flag |
+| `isolation: worktree` | The flag alone does not guarantee a linked worktree. The result depends on configuration. Omit it here and assign the checkout before dispatch (Playbook steps 2 and 5). |
 | Child identity | None of its own, and an identity variable inherited from the parent's environment is not one. Whatever the brief grants it does as you |
 
 ## When to delegate
-- Delegate per §7, within the `[subagents]` limits; overlap serializes. Pick the role the live schema lists; you choose the role, never a model or an effort.
-- Brief per §7. Tell a reviewer to report findings and not fix; a cleanup brief names the keep-set.
+- Follow the project's delegation rules and stay within the `[subagents]` limits. Serialize overlapping edits. Choose a role from the live schema by task and complexity, never a model or an effort. Omit `subagent_type` only if the schema allows omission and the default role fits.
+- Give the child one goal, its scope and constraints, the acceptance check and what to return. Tell a reviewer to report findings and not fix. For cleanup, name the keep-set.
 - Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
 
 ## Playbook
 1. Do not hand the child the parent's session tokens or a separate identity. It never registers or claims work as itself, and it keeps no roster or plan of its own.
-2. An implementing child works in the parent's checkout. Keep working after dispatch; let the `[subagents]` limits bound what you launch.
+2. Keep one writer per checkout. Readers and a single child writer can reuse your checkout. While the child writes there, continue with read-only work. For parallel edits, follow step 5 before dispatch.
 3. Trust the report only within the child's brief. Review the final diff or output against acceptance, interfaces and risk; accept checks tied to the exact final artifact or configuration, and rerun only missing, unbound or invalidated checks.
 4. One mission per child. Its delivery and the evidence with it close the mission: accept or reject that artifact. `resume_from` only to correct that same delivery; anything the acceptance did not cover goes to a fresh `spawn_subagent` with its own brief.
-5. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Integrate the child's work, then use your cleanup tools to remove its scratch files, branch and worktree.
+5. Before dispatch, use the project's tools to give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. After integration, use the project's cleanup tools only for scratch files, branches and worktrees created for that task.
 
 ## Do not
 - Use another runtime's spawn surface or agent definitions as the spawn API. Definitions Grok reads from another product's home are compatibility, never the spawn: spawn remains `spawn_subagent`, and custom agents live in `.grok/agents/` and `~/.grok/agents/`
 - Give a child an identity of its own because the parent has one
-- Pass `isolation: worktree` to a child, or use it to coordinate writers
 - Invent model ids on Grok
 
 ## Validation
-- Every spawn used `spawn_subagent` with a typed role
+- Every `spawn_subagent` used the intended role, explicit or verified default
 - Every child acted only within its brief, as you; none was given an identity of its own
 - Lead verified each promoted claim

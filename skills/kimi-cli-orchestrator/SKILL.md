@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Kimi Code CLI
 metadata:
   author: rafael
-  version: "1.6.6"
+  version: "1.6.7"
   category: ai-agents
   subcategory: orchestration
   vendor: kimi-code
@@ -26,44 +26,27 @@ metadata:
 
 # Kimi Code Orchestrator
 
-## When to use
-- This session is Kimi Code CLI and you will delegate
-- Do **not** load another runtime's orchestrator: its spawn surface does not exist here
+Use Kimi Code CLI's native subagents for a bounded assignment such as an independent review or a change with separate ownership. Peers and other CLIs are outside this skill.
 
-## Identity and the brief
-- A subagent is an extension of you, running under your identity, through your tools and your checkout. The one thing a brief cannot grant is authority; accountability comes from the global agent rules, and this skill adds the mechanics.
-- The brief is the grant. The card keeps the child's specialization; the brief decides the scope, including whether the child implements.
-- Create a child; never fork your turn. The child sees only the task description you pass — not your conversation — and only its final result comes back, so the brief carries everything it needs and no secrets.
-- Roles, what each is best at, and their limits come from the runtime, read live; this skill states no number.
-- Permission rules are inherited from your session. This skill adds no tool limit; the brief sets the scope.
+## Choose the child
 
-## Native primitives (this runtime only)
-Source for this table: moonshotai.github.io/kimi-code (customization/agents and configuration/config-files), read 2026-09-26.
+Roles, tools and limits come from the runtime, read live. Check the installed `Agent` schema and choose a profile by task and complexity. Inspect project overrides in `.kimi-code/agents/` and `.agents/agents/` as well as user profiles in `$KIMI_CODE_HOME/agents/` (default `~/.kimi-code/agents/`).
 
-| Primitive | What it is |
-|---|---|
-| Child spawn | The runtime's own child tool spawns a focused sub-agent for a bounded subtask. Its live schema on the **installed** CLI is the authority for the arguments it accepts; confirm them there before promising them |
-| Child types | Agent files in `.kimi-code/agents/`, `.agents/agents/` and `~/.kimi-code/agents/`, plus whatever the installed CLI lists, are the catalogue; each one's own description says what it is for. Read them live |
-| Nesting | Off by default; only an agent whose card declares its own `subagents` list can dispatch further |
-| Concurrency | `[background] max_running_tasks` in `config.toml` (env `KIMI_CODE_BACKGROUND_MAX_RUNNING_TASKS`); the docs publish no default. Child timeout: `[subagent] timeout_ms`. Read the values live |
-| Continue | No resume of a finished child is documented; follow-up work is a fresh spawn |
-| Child identity | None of its own; whatever the brief grants it does as you |
+- Built-in subagents cannot delegate further. Custom agents can delegate to the built-ins by default. Check the profile's `subagents` allowlist for restrictions or deeper delegation.
+- Respect the active concurrency limits. Check the effective child timeout (`[subagent] timeout_ms`) separately. Report unavailable capabilities or blocked work.
 
-## When to delegate
-- Delegate per §7, within the background concurrency limit. Pick the child from the listed agent files; use the generic agent only when no specialist fits.
-- Brief per §7; the child's last message is its result. Tell a reviewer to report findings and not fix; a cleanup brief names the keep-set.
-- Name in the brief the skill the task calls for: `tdd` for new behavior with a failing test first, `layered-testing-executor` to verify a change, `code-review` for a review and `security-review` when a trust boundary moves, the frontend design skill and its delivery checklist for UI, and the research skill for sources outside the repo.
+## Brief and dispatch
 
-## Playbook
-1. Spawn only through Kimi's own child surface. Confirm the installed command first. Keep working after dispatch; let the concurrency limit bound what you launch.
-2. One mission per child: its delivery and the evidence with it close the mission, and work the acceptance did not cover is a fresh spawn with its own brief.
-3. Review the final artifact against acceptance, interfaces and risk within the child's brief. Accept reported check output when it proves the exact final artifact or configuration; rerun only when evidence is missing, unbound or invalidated by a later change.
-4. Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Integrate the child's work, then use your cleanup tools to remove its scratch files, branch and worktree.
+You remain accountable for every child running under your identity. The brief is the grant of scope. The one thing a brief cannot grant is authority. Stay within the session's permissions and the profile's tools.
 
-## Do not
-- Use another runtime's spawn surface as if it were Kimi's
-- Give a child an identity of its own
+Create a child, never fork your turn. Kimi gives the child an isolated context. Supply a short `description` and a self-contained `prompt` with the outcome, allowed paths, constraints, relevant skills and observable acceptance check. Omit secrets. Specify whether edits are allowed. An independent reviewer reports findings without editing.
 
-## Validation
-- Spawn used Kimi's own child surface and this home's agent files
-- Every child acted only within its brief, as you; none was given an identity of its own
+Give each concurrent writer a separate linked worktree and include its path in the brief. Where supported, use distinct names on the same work item even before a pull request opens. Serialize overlapping edits. While background work runs, advance independent work.
+
+## Continue or close
+
+- To correct the same delivery, pass the existing child ID in `Agent.resume` if supported. Omit `subagent_type` because the two fields are mutually exclusive.
+- For a new assignment, start a fresh child with its own brief and omit `resume`. Select its profile with `subagent_type`.
+- Review the result against the brief and interfaces. Reuse checks tied to the final artifact or configuration. Rerun missing, unbound or invalidated checks. Integrate accepted work before cleaning up its scratch files, branch and worktree.
+
+See Kimi Code CLI's [agents](https://github.com/MoonshotAI/kimi-code/blob/%40moonshot-ai/kimi-code%402.10.0/docs/en/customization/agents.md), [tools](https://github.com/MoonshotAI/kimi-code/blob/%40moonshot-ai/kimi-code%402.10.0/docs/en/reference/tools.md) and [configuration](https://github.com/MoonshotAI/kimi-code/blob/%40moonshot-ai/kimi-code%402.10.0/docs/en/configuration/config-files.md) for the native mechanics.
